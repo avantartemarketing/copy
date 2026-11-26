@@ -412,6 +412,16 @@ once shown, so a quick answer never flashes it, and after twelve seconds it adds
 working. Two people in the same campaign overwrite each other: the later save
 wins.
 
+**When the server does not answer.** The app answers every call the page makes in JSON, an error
+included, so a page of HTML arriving in its place means the host answered for it: the app was
+restarting or could not be reached. Where asking again does no harm, which is rendering the
+templates and everything read from Notion, the page asks twice more over a few seconds before
+saying so, and Try again sits beside the message. The rows are only ever written from the
+server's rendering, never from the page's own assembly, so Write waits for it. A draft the server
+did not take stays marked as unsaved and is sent again, ten seconds on and then at longer
+intervals, and once more on leaving the page or the campaign. A write is sent once only: if its
+answer is lost the rows are read again, and the panel says how many were written all the same.
+
 `render.yaml` describes the service, and `gunicorn.conf.py` how it runs: two workers of eight
 threads each. Nearly everything a request waits on is somewhere else, Claude for a minute or more
 and Notion for about a second a row, and with one request to a worker two of those at once left

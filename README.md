@@ -185,7 +185,7 @@ validate.py   the mechanical rules
 app.py        the page served from a small server: the templates render it, Claude is called with a server-side key, Notion is read and written
 bridge.py     the page's state as a brief, and a rendered set split into the plan's items
 notion.py     the comms plan in Notion: find the campaign's rows, write each item's Copy
-render.yaml   the Render blueprint; requirements.txt, what it installs
+render.yaml   the Render blueprint; requirements.txt, what it installs; gunicorn.conf.py, how the server runs
 prompts/      the AI slot contract
 docs/         the taxonomy of your emails, the voice rules with evidence, the brief checklist, the comms plan item by item, what the framework covers and what it never will
 out/          the three campaigns rendered, so you can compare with what was sent
@@ -412,8 +412,12 @@ once shown, so a quick answer never flashes it, and after twelve seconds it adds
 working. Two people in the same campaign overwrite each other: the later save
 wins.
 
-`render.yaml` describes the service. On Render, create a Blueprint from this repository and set
-the variables it declares:
+`render.yaml` describes the service, and `gunicorn.conf.py` how it runs: two workers of eight
+threads each. Nearly everything a request waits on is somewhere else, Claude for a minute or more
+and Notion for about a second a row, and with one request to a worker two of those at once left
+nothing to answer Render's health check. Render stops sending an instance its requests once that
+check has failed for fifteen seconds, and answers them itself with an error page. On Render,
+create a Blueprint from this repository and set the variables it declares:
 
 ```
 ANTHROPIC_API_KEY    for the two AI buttons; without it they say so and the checks still run

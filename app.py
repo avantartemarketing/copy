@@ -26,6 +26,7 @@ from urllib.parse import urlencode
 
 import requests
 from flask import Flask, Response, jsonify, redirect, render_template_string, request, send_from_directory, session
+from werkzeug.exceptions import HTTPException, InternalServerError
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from bridge import brief_from_state, split_set
@@ -108,6 +109,24 @@ def gate():
     if auth and auth.password == PASSWORD:
         return None
     return Response("Copy Generator", 401, {"WWW-Authenticate": 'Basic realm="Copy Generator"'})
+
+
+# ---------------------------------------------------------------- errors, in the shape the page reads
+# Under /api/ every answer is JSON, an error included, so the page can say what went wrong. An
+# HTML page reaching it then only ever means the host answered in the app's place.
+@app.errorhandler(HTTPException)
+def http_error(e):
+    if request.path.startswith("/api/"):
+        return jsonify(error=f"{e.code} {e.name}: {e.description}"), e.code
+    return e
+
+
+@app.errorhandler(Exception)
+def unexpected_error(e):
+    app.logger.exception("Unhandled error on %s %s", request.method, request.path)
+    if request.path.startswith("/api/"):
+        return jsonify(error=f"The server hit an error it did not expect ({type(e).__name__}: {e})."), 500
+    return InternalServerError()
 
 
 LOGIN_PAGE = """<!doctype html>

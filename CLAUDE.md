@@ -20,6 +20,8 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Render a sample brief: `.venv/bin/python render.py briefs/<slug>.yaml all`
 - The tweet eval (live, costs money, needs `ANTHROPIC_API_KEY`): `.venv/bin/python tools/eval_tweets.py --out eval.md`;
   `--fake` runs the same plumbing on the fake Claude.
+- A real campaign end to end, writing nothing to Notion: `.venv/bin/python tools/dry_run.py "<campaign name>"`
+  (needs `NOTION_TOKEN` and `NOTION_DATABASE_ID`; `--fake` for the fake Claude).
 - Rebuild the fixtures: `.venv/bin/python tools/make_fixtures.py states`, and `rows`, which reads
   Notion and never writes.
 

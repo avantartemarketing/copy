@@ -1,5 +1,5 @@
 # Intent: Copy Generator V2
-Author: Tom Lloyd. Status: draft, not yet confirmed. Date: 2026-11-27.
+Author: Tom Lloyd. Status: draft, not yet confirmed. Date: 2026-11-27, updated 2026-11-30.
 
 ## Problem
 In V1 the writer writes the announcement email "in three isolated blocks" rather than as an
@@ -30,6 +30,17 @@ in the comms plan".
 6. The interface "will feel quite different from how it currently is" and can borrow from the
    BI Dashboard's.
 
+Decided while reviewing the mock, between 27 and 30 November 2026. The mock is the design canvas
+"Copy Generator V2: every screen" in Tom's claude.ai artifacts,
+https://claude.ai/artifact/38kXUevUrwjhp9CmpqtEry, which is private until he shares it.
+
+7. Of the two versions drawn, one screen per step or one conversation, "I like B", the one
+   "structured around a chat flow with the agent, with a clean chat interface from start to end".
+8. On the plan inside that conversation: "you need the user to be able to review each piece of
+   comms and approve. and they need to be able to navigate back to previous bits of comms too."
+9. Asked whether the pieces that come straight from the templates could be approved a phase at
+   a time instead: "yes approve one by one".
+
 ## Affected users and systems
 - The writers who produce a release's copy, and whoever reviews it.
 - The comms plan and the campaigns database in Notion, which V1 reads and writes.
@@ -43,6 +54,8 @@ in the comms plan".
 - The agent never fully rewrites a piece of copy. It tweaks.
 - The inputs are fixed at three: the details, the product descriptions, the announcement email.
 - Every edit a person makes to the proposed plan is recorded.
+- Every piece of comms is reviewed and approved one by one, and any earlier piece can be
+  reached again.
 
 ## Open questions
 1. What prompted V2: what does V1 cost a writer today, and what would show, a month in, that

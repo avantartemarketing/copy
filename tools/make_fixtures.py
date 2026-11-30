@@ -45,7 +45,7 @@ def _pages(paths):
     return {**out[0], "more": out[1:]}
 
 
-def state_from_brief(slug, page_titles):
+def state_from_brief(slug, page_titles=()):
     b = yaml.safe_load((ROOT / "briefs" / f"{slug}.yaml").read_text(encoding="utf-8"))
     rel, art, ed, ctx, works = b["release"], b["artist"], b["edition"], b["context"], b["artworks"]
     feats = list(ed.get("features") or []) + [""] * 5
@@ -81,7 +81,8 @@ def state_from_brief(slug, page_titles):
     }
     blocks = {"opener": "", "qualifier": ctx.get("qualifier") or "", "hook": ctx.get("hook") or "",
               "making": ctx.get("making") or "", **{f"card_{i + 1}": w.get("card_line") or "" for i, w in enumerate(works)}}
-    return {"facts": facts, "blocks": blocks, "page": _pages(page_titles), "lead": 0}
+    page = _pages(page_titles) if page_titles else {"description": "", "medium": "", "more": []}
+    return {"facts": facts, "blocks": blocks, "page": page, "lead": 0}
 
 
 def states():

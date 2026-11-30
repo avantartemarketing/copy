@@ -9,13 +9,15 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Set up: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`
 - Check everything: `./check.sh` (exits non-zero on any failure). Healthy output ends:
   ```
-  41 passed in 1.13s
+  141 passed in 15s
   check: ok
   ```
 - Run locally: `.venv/bin/python app.py`, then http://127.0.0.1:8000 for V1 and `/v2` for V2.
   `V2_FAKES=1` runs V2 on the releases in `tests/fixtures/` with no keys; `V2_DRY_RUN=1` reads the
   real Notion and keeps every write in memory.
 - Render a sample brief: `.venv/bin/python render.py briefs/<slug>.yaml all`
+- The tweet eval (live, costs money, needs `ANTHROPIC_API_KEY`): `.venv/bin/python tools/eval_tweets.py --out eval.md`;
+  `--fake` runs the same plumbing on the fake Claude.
 - Rebuild the fixtures: `.venv/bin/python tools/make_fixtures.py states`, and `rows`, which reads
   Notion and never writes.
 

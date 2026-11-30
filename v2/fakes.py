@@ -10,6 +10,9 @@ import json
 import pathlib
 import threading
 import uuid
+from collections import defaultdict, deque
+
+from . import claude as C
 
 FIXTURES = pathlib.Path(__file__).resolve().parents[1] / "tests" / "fixtures"
 
@@ -92,3 +95,38 @@ class FakeNotion:
         lesson.setdefault("id", str(uuid.uuid4()))
         self.lessons[lesson["id"]] = lesson
         return copy.deepcopy(lesson)
+
+
+class FakeClaude:
+    """Claude as the skills see it, scripted. Answers are queued per skill and handed out in order;
+    an answer is a dict, a function of the message (for answers that depend on it), or an error from
+    claude.py to raise. `defaults` answer a skill whose queue is empty. Every call is kept in `calls`,
+    and every schema is checked as the real client checks it."""
+
+    model, effort = "fake", "fake"
+
+    def __init__(self, defaults=None):
+        self.queue, self.calls, self.defaults = defaultdict(deque), [], dict(defaults or {})
+
+    def script(self, skill, *answers):
+        self.queue[skill].extend(answers)
+        return self
+
+    def ask(self, skill, system, user, schema, max_tokens=4000):
+        problems = C.schema_problems(schema)
+        if problems:
+            raise ValueError(f"{skill}: schema not fit for structured outputs: {problems}")
+        self.calls.append({"skill": skill, "system": system, "user": user, "schema": schema})
+        if self.queue[skill]:
+            answer = self.queue[skill].popleft()
+        elif skill in self.defaults:
+            answer = self.defaults[skill]
+        else:
+            raise C.Unavailable(f"The fake Claude has no answer for {skill}.")
+        if isinstance(answer, Exception):
+            raise answer
+        if isinstance(answer, type) and issubclass(answer, Exception):
+            raise answer(f"{skill}: scripted {answer.__name__}")
+        if callable(answer):
+            answer = answer(user)
+        return copy.deepcopy(answer)

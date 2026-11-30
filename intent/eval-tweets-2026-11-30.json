@@ -1,0 +1,1443 @@
+{
+ "summary": {
+  "claude-fable-5-2 (high)": {
+   "drafts": 54,
+   "errors": 47,
+   "in_band": 7,
+   "over_ceiling": 0,
+   "over_x": 0,
+   "missed_checklist": 0,
+   "shown": 7,
+   "mean_length": 218,
+   "seconds": 110,
+   "cost_usd": 1.97
+  },
+  "claude-opus-5-5 (medium)": {
+   "drafts": 54,
+   "errors": 54,
+   "in_band": 0,
+   "over_ceiling": 0,
+   "over_x": 0,
+   "missed_checklist": 0,
+   "shown": 0,
+   "mean_length": 0,
+   "seconds": 1,
+   "cost_usd": 0.0
+  },
+  "claude-fable-5-1 (high) · V1 prompt": {
+   "drafts": 54,
+   "errors": 54,
+   "in_band": 0,
+   "over_ceiling": 0,
+   "over_x": 0,
+   "missed_checklist": 0,
+   "shown": 0,
+   "mean_length": 0,
+   "seconds": 1,
+   "cost_usd": 0.0
+  }
+ },
+ "drafts": [
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude's answer was cut off before the end."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 217,
+    "floor": 132,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my latest collaboration with Avant Arte – ‘Self-Portrait Embroidery’, a new limited edition embroidery that pixelates my portrait.\n\nLaunches 28 January at 14:00 UK time for one week: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 217,
+    "floor": 132,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my latest collaboration with Avant Arte – ‘Self-Portrait Embroidery’, a new limited edition embroidery that pixelates my portrait.\n\nLaunches 28 January at 14:00 UK time for one week: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 217,
+    "floor": 129,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Self-Portrait Embroidery’, a new limited edition embroidery by Ai Weiwei (@aiww) that pixelates a defiant, scarred self-portrait.\n\nLaunches 28 January at 14:00 UK time for one week: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude's answer was cut off before the end."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 219,
+    "floor": 129,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Self-Portrait Embroidery’, a new limited edition embroidery by Ai Weiwei (@aiww) that pixelates a defiant self-portrait in textile.\n\nLaunches 28 January at 14:00 UK time for one week: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude's answer was cut off before the end."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude's answer was cut off before the end."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude's answer was cut off before the end."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 219,
+    "floor": 158,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, a new limited edition print by Glenn Ligon that abstracts James Baldwin's words.\n\nDraw closes 9 September at 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 219,
+    "floor": 158,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, a new limited edition print by Glenn Ligon that abstracts James Baldwin's words.\n\nDraw closes 9 September at 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 219,
+    "floor": 158,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, a new limited edition print by Glenn Ligon that abstracts James Baldwin's words.\n\nDraw closes 9 September at 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude's answer was cut off before the end."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-2 (high)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  },
+  {
+   "run": "claude-fable-5-1 (high) · V1 prompt",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": null,
+   "error": "Claude answered 400; try again in a moment."
+  }
+ ]
+}

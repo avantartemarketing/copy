@@ -42,7 +42,8 @@ November. It is one conversation with an agent:
    - `answer`: a question about the current piece or step, answered from the state and the rules.
      It changes nothing. Any change it suggests comes back as a button for one of the step's actions.
    - `route_message`: whatever the writer types, mapped to one of the current step's actions (listed
-     below), to `answer`, or to a refusal that says who can change the rule.
+     below), to `answer`, or to a refusal that says who can change the rule. Built as one call that
+     also writes the answer, so a question costs one call, not two.
 
    Placing rows, grouping identical rows, finding repetition and sense problems, and every check are
    done in code, not by Claude.

@@ -130,3 +130,96 @@ class FakeClaude:
         if callable(answer):
             answer = answer(user)
         return copy.deepcopy(answer)
+
+
+def _data(user):
+    """The data block every skill's message ends with."""
+    import re
+    m = re.search(r"```json\n(.*?)\n```", user, re.S)
+    return json.loads(m.group(1)) if m else {}
+
+
+def _versions(user):
+    d = _data(user)
+    artist, ed, works, n = d.get("artist", "the artist"), d.get("edition_phrase") or "a new limited edition print", d.get("works") or [], d.get("n", 3)
+    ben = f", released in support of {d['beneficiary']}" if d.get("beneficiary") else ""
+    making = ("To create the edition, printmakers at Make-Ready translated the design into a silkscreen, layer by layer."
+              if d.get("made_at_mr", "yes") != "no" else "The edition was printed by hand, layer by layer, from the original design.")
+    lines = ["turns a familiar story towards the present, drawn with care and printed in bold, even colour",
+             "sets a quiet figure against a crowded ground, with every line kept as the artist drew it",
+             "holds two moods at once, playful at first sight and unsettling the longer it is looked at"]
+    named = f"‘{works[0]}’" if len(works) == 1 else "the edition"
+
+    def cards(k):
+        return [f"A work that {lines[(k + i) % 3]}." for i in range(len(works) or 1)]
+    base = [
+        {"angle": "What happens in the work", "shape": "classic", "qualifier": "", "opener": "",
+         "hook": f"{named[:1].upper() + named[1:]} turns a familiar story towards the present. Its figures are drawn with care, and the colour is bold and even.",
+         "making": making, "cards": cards(0)},
+        {"angle": "How it was made", "shape": "presents", "qualifier": "",
+         "opener": f"In our latest collaboration, {artist} presents {ed}, drawn by hand and printed layer by layer{ben}.",
+         "hook": f"Every line in {named} was drawn by hand before it was printed. The colour sits flat and bright across the sheet.",
+         "making": making, "cards": cards(1)},
+        {"angle": "Why it matters now", "shape": "image", "qualifier": "",
+         "opener": f"Familiar stories turn strange in {ed} by {artist}{ben}.",
+         "hook": f"{named[:1].upper() + named[1:]} takes an old story and asks what it means now. The answer is playful at first, and unsettling after.",
+         "making": making, "cards": cards(2)},
+    ]
+    return {"versions": (base * 3)[:n]}
+
+
+def _rewrite(user):
+    import re
+    must = dict(re.findall(r"^- (The work|The edition|The artist|In support of|How to act): (.*)$", user, re.M))
+    lead = re.search(r"It begins “([^”]+)”", user)
+    act = must.get("How to act", "")
+    link = act.rsplit(" ", 1)[-1] if act else "https://avantarte.com"
+    date = re.search(r"(?:launches on|closing on) (\d{1,2} [A-Z][a-z]+) at (\d\d:\d\d UK time)", act)
+    artist = must.get("The artist", "the artist").rstrip(".")
+    who = "with Avant Arte" if artist == "in the first person" else f"by {artist}"
+    ben = f" in support of {must['In support of'].rstrip('.')}" if "In support of" in must else ""
+    first = f"{lead[1] if lead else 'Announcing'} {must.get('The work', 'the work').rstrip('.')}, {must.get('The edition', 'a new limited edition print').rstrip('.')} {who}{ben}, which turns a familiar story towards the present."
+    second = f"{'Closes' if 'draw' in act else 'Launches'} {date[1] + ' at ' + date[2] if date else ''}: {link}"
+    return {"tweet": first + "\n\n" + second}
+
+
+def _voice(user):
+    import re
+    d = user.split("THE PARAGRAPH AS IT STANDS:\n", 1)[-1].split("\n\nNOTES", 1)[0].split("\n\nTHE SAME", 1)[0]
+    name = re.search(r"THE ARTIST: (.*?) \(after the first mention, (.*?)\)", user)
+    text = d
+    if name:
+        for n in (name[1], name[2]):
+            text = re.sub(rf"\b{re.escape(n)}'s\b", "my", text)
+            text = re.sub(rf"\b{re.escape(n)}\b (\w+?)s\b", r"I \1", text)
+            text = re.sub(rf"\b{re.escape(n)}\b", "I", text)
+    text = re.sub(r"\b(his|her|their)\b", "my", text)
+    text = re.sub(r"\b(His|Her|Their)\b", "My", text)
+    return {"text": text}
+
+
+def _route(user):
+    d = _data(user)
+    text, actions = d.get("text", ""), d.get("actions", [])
+    hit = next((a for a in actions if a.replace("_", " ") in text.lower()), "")
+    if hit:
+        return {"kind": "action", "action": hit, "detail": "", "answer": ""}
+    if text.strip().endswith("?"):
+        return {"kind": "answer", "action": "", "detail": "", "answer": "Each piece says which rule shaped it, under the copy."}
+    return {"kind": "refuse", "action": "", "detail": "", "answer": ""}
+
+
+def default_claude():
+    """A fake Claude with an answer for every skill, each within the rules, for running V2 locally
+    and end to end with no key. Its copy is deliberately plain: it tests the flow, not the writing."""
+    return FakeClaude(defaults={
+        "suggest_versions": _versions,
+        "rewrite_tweet": _rewrite,
+        "voice": _voice,
+        "read_details": {"fields": [], "unclear": []},
+        "explain_changes": lambda user: {"changes": [{"i": i, "reason": "", "question": f"Why did you change “{c['was']}”?"}
+                                                     for i, c in enumerate(_data(user).get("changes", []))]},
+        "propose_lesson": lambda user: {"lesson": f"{_data(user).get('reason', 'Keep it plain').rstrip('.')}, for {_data(user).get('artist', 'this artist')}.",
+                                        "row_kind": "", "mechanic": ""},
+        "route_message": _route,
+    })

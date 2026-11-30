@@ -133,3 +133,16 @@ def test_the_backend_follows_the_mode(monkeypatch):
     monkeypatch.delenv("V2_FAKES")
     monkeypatch.setenv("V2_DRY_RUN", "1")
     assert isinstance(backends.backend(), backends.DryRunNotion)
+
+
+def test_a_dry_run_reads_a_missing_v2_property_as_nothing_saved(monkeypatch):
+    import notion
+
+    def missing(self, cid):
+        raise notion.NotionError("V2 needs a text property called “Copy generator V2” on the campaigns database.")
+    monkeypatch.setattr(backends.RealNotion, "read_state", missing)
+    dry = backends.DryRunNotion()
+    assert dry.read_state(CID) is None
+    monkeypatch.setattr(backends.RealNotion, "read_state", lambda self, cid: (_ for _ in ()).throw(notion.NotionError("Notion 502")))
+    with pytest.raises(notion.NotionError):
+        dry.read_state(CID)

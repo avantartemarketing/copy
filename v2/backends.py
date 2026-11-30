@@ -98,7 +98,14 @@ class DryRunNotion(RealNotion):
         return {"written": [r["id"] for r in rows], "failed": []}
 
     def read_state(self, campaign_id):
-        return self.states.get(campaign_id) or super().read_state(campaign_id)
+        if campaign_id in self.states:
+            return self.states[campaign_id]
+        try:
+            return super().read_state(campaign_id)
+        except notion.NotionError as e:
+            if "needs a text property" in str(e):
+                return None                            # nothing is ever written to Notion in a dry run
+            raise
 
     def write_state(self, campaign_id, text):
         self.states[campaign_id] = text

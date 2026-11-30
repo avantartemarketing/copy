@@ -387,7 +387,11 @@ Nothing reaches `main`, and so Render, until Tom says.
   output goes in `CLAUDE.md`.
 - **Screenshots** of each screen, beside its board on the canvas.
 - **Live:** the tweet eval's report, then one real campaign end to end in dry-run mode, before V2 goes
-  live.
+  live. A first dry run, on 30 November, read five real upcoming campaigns' plans with the fake
+  Claude (`V2_DRY_RUN=1 V2_FAKE_CLAUDE=1`) and wrote nothing to Notion: each placed 6 to 15 pieces
+  and ran from the details to Write. On the four timed releases the ticked rows already held copy
+  people wrote, so Write kept it all, as V1 would, until the writer says Replace; on Man Ray's draw
+  it wrote 9 rows, in memory. The run with Claude waits for the key.
 
 ## Before building: Tom's decisions
 1. Fold the two unmerged server fixes into this work, at one process? They fix V1 too, and would go

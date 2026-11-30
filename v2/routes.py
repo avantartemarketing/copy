@@ -9,6 +9,7 @@ allowed action, which the writer presses like any other.
 """
 import copy
 import json
+import os
 import pathlib
 import queue
 import threading
@@ -59,8 +60,8 @@ class Service:
         self.backend = backend()
         self.store = Store(self.backend)
         self.rows, self.lessons = {}, {"at": 0.0, "list": []}
-        if mode() == "fake":
-            from .fakes import default_claude
+        if mode() == "fake" or os.environ.get("V2_FAKE_CLAUDE") == "1":
+            from .fakes import default_claude          # the fake's answers: for runs with no key
             self.claude = default_claude()
         else:
             self.claude = Claude()

@@ -17,14 +17,47 @@ DEFAULT_EFFORT = "medium"
 
 
 def settings():
-    """What V2 is running on, as the health check reports it. No secrets: only names and switches."""
+    """What V2 is running on, as the health check reports it. No secrets: only names and switches,
+    and, once checked, whether the live Notion token reaches V2's property and the lessons."""
+    _start_check()
     return {
         "model": os.environ.get("CLAUDE_MODEL_V2") or DEFAULT_MODEL,
         "effort": os.environ.get("CLAUDE_EFFORT_V2") or DEFAULT_EFFORT,
         "state_property": os.environ.get("NOTION_PROP_STATE_V2") or "Copy generator V2",
         "lessons": bool(os.environ.get("NOTION_LESSONS_DATABASE_ID")),
         "mode": mode(),
+        "notion": dict(_CHECK["result"]),
     }
+
+
+# Whether the Notion token this server holds reaches what V2 needs: checked once, in the background,
+# the first time the health check asks, so the answer shows on /api/health without signing in.
+_CHECK = {"started": False, "result": {}}
+
+
+def _start_check():
+    import threading
+    if _CHECK["started"] or mode() != "live" or not os.environ.get("NOTION_TOKEN"):
+        return
+    _CHECK["started"] = True
+
+    def run():
+        import notion
+        out = {}
+        try:
+            notion.text_property(os.environ.get("NOTION_PROP_STATE_V2") or "Copy generator V2")
+            out["state_property"] = True
+        except Exception:
+            out["state_property"] = False
+        db = os.environ.get("NOTION_LESSONS_DATABASE_ID")
+        if db:
+            try:
+                notion._call("POST", f"/databases/{db}/query", json={"page_size": 1})
+                out["lessons"] = True
+            except Exception:
+                out["lessons"] = False
+        _CHECK["result"] = out
+    threading.Thread(target=run, daemon=True).start()
 
 
 def mode():

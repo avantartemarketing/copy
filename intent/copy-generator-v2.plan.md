@@ -402,6 +402,9 @@ Nothing reaches `main`, and so Render, until Tom says.
 3. In Notion: add a Text property "Copy generator V2" to the campaigns database. Then create the
    lessons database, with the fields under Lessons, connected to the "Campaign Dashboard"
    integration. Until then, V2 runs on the fake Notion, and the fixtures are captured with reads only.
+   Done on 30 November at Tom's word: the property is on Campaigns, and "Copy Generator lessons"
+   (428e6526-5ca2-81b3-b197-cfaae268636d) sits in Marketing Hub beside it, set on Render as
+   NOTION_LESSONS_DATABASE_ID. The health check reports whether the live token reaches both.
 4. The model. The eval runs `claude-fable-5-2` ($8 / $40 per million tokens in and out) and
    `claude-opus-5-5` ($4 / $20), with V1's `claude-fable-5-1` as the baseline, and Tom picks from the
    results.

@@ -1,5 +1,5 @@
 # Intent: Copy Generator V2
-Author: Tom Lloyd. Status: design approved, Version B. Date: 2026-11-27, updated 2026-11-30.
+Author: Tom Lloyd. Status: design approved, Version B; build plan approved 30 November 2026 (copy-generator-v2.plan.md). Date: 2026-11-27, updated 2026-11-30.
 
 ## Problem
 In V1 the writer writes the announcement email "in three isolated blocks" rather than as an

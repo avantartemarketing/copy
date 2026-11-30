@@ -1,5 +1,5 @@
 # Intent: Copy Generator V2
-Author: Tom Lloyd. Status: draft, not yet confirmed. Date: 2026-11-27, updated 2026-11-30.
+Author: Tom Lloyd. Status: design approved, Version B. Date: 2026-11-27, updated 2026-11-30.
 
 ## Problem
 In V1 the writer writes the announcement email "in three isolated blocks" rather than as an
@@ -40,6 +40,10 @@ https://claude.ai/artifact/38kXUevUrwjhp9CmpqtEry, which is private until he sha
    comms and approve. and they need to be able to navigate back to previous bits of comms too."
 9. Asked whether the pieces that come straight from the templates could be approved a phase at
    a time instead: "yes approve one by one".
+10. Asked whether Version B, with its fifth row for the plan, is the design to build from: "yes".
+11. On tweets, where the mock had only cut and joined the writer's words: "I still think Claude
+    needs to rewrite. But often the rewrite it does is too long."
+12. On what the agent learns: "shared", one set for every writer.
 
 ## Affected users and systems
 - The writers who produce a release's copy, and whoever reviews it.
@@ -51,7 +55,8 @@ https://claude.ai/artifact/38kXUevUrwjhp9CmpqtEry, which is private until he sha
 ## Constraints
 - "It should follow the same rules as the current V1."
 - "The rules the agent has to operate within should be quite strict."
-- The agent never fully rewrites a piece of copy. It tweaks.
+- The agent never fully rewrites a piece of copy. It tweaks. The one exception is a tweet too
+  long for X, which Claude writes again whole, and which has to come out short.
 - The inputs are fixed at three: the details, the product descriptions, the announcement email.
 - Every edit a person makes to the proposed plan is recorded.
 - Every piece of comms is reviewed and approved one by one, and any earlier piece can be
@@ -60,10 +65,8 @@ https://claude.ai/artifact/38kXUevUrwjhp9CmpqtEry, which is private until he sha
 ## Open questions
 1. What prompted V2: what does V1 cost a writer today, and what would show, a month in, that
    V2 had worked?
-2. Where should what the agent learns be kept, who can read and correct it, and is it shared by
-   every writer or kept per writer?
-3. V1 has Claude write an over-long tweet again whole, for approval. Does "never fully rewrite"
-   end that, or is the tweet the one exception?
+2. Answered: shared by every writer (item 12). Still open: who can correct a lesson.
+3. Answered: the tweet is the exception, and its rewrite must be shorter (item 11).
 4. How firmly is the email held to opener, story, production? Can a writer add or merge
    paragraphs, and what should happen further down the plan when they do?
 5. Do the card lines count as part of the announcement email the writer writes, as in V1?

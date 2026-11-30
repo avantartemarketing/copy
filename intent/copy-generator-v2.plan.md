@@ -221,7 +221,10 @@ ports the page's rules to Python, each with a test. Line numbers below are in
 - `v2/agent.py` and `v2/prompts/*.md`.
 - `v2/claude.py`: the one place that calls Anthropic. It handles structured output, fallback,
   refusal and `max_tokens`, sets a timeout, and logs timings, never the copy.
-- `v2/store.py`: the state, its lock, cache and revision.
+- `v2/store.py`: the state, its lock, cache and revision; `v2/backends.py`: Notion live, as a dry
+  run, or the fake, behind one face.
+- `v2/release.py`: the release's state and what each of the writer's actions does to it (build the
+  plan, approve, edit, choose, put back, write).
 - `v2/lessons.py`.
 - `v2/fakes.py`: a fake Claude and a fake Notion. It also provides a dry-run mode that reads the real
   Notion and stubs every write, V2's own saves included.
@@ -310,7 +313,9 @@ Nothing reaches `main`, and so Render, until Tom says.
    and a row placed by hand.
 4. **State and lessons.**
    - The store, with its lock, cache and revision, measured on Perry and on a seven-work state
-     against Notion's cap.
+     against Notion's cap. Measured on 30 November with every piece approved, then edited, and a
+     long thread: Perry 28 of the 100 pieces a property holds, seven works with long product pages
+     50, once the log keeps each edit's changed words rather than whole pieces.
    - The lessons database.
    - Rendering again after a change, as described above.
 5. **A thin slice through the front end.** Open the campaign, give the inputs, pick a version,

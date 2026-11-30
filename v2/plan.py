@@ -238,7 +238,7 @@ def row_same(row, text):
 
 
 # ------------------------------------------------------------------ placing rows, and the pieces
-def place(rows, state, by_hand=None, show_all=False):
+def place(rows, state, by_hand=None, show_all=False, placing=None):
     """Each visible row with what the plan does with it:
     placed   - a shape, and the rendered item for it;
     question - its name fits several shapes, and the writer chooses (`choices`);
@@ -248,11 +248,16 @@ def place(rows, state, by_hand=None, show_all=False):
     items = rendered(state)
     rows = visible(rows, show_all)
     out = []
+    from .lessons import placed_by_lesson
     for row in rows:
         chosen = (by_hand or {}).get(row["id"])
+        learned = placed_by_lesson(row, placing or {}) if chosen is None else None
+        if learned in BY_KEY:
+            chosen = learned                             # a shared lesson places it, as a person once did
         g = guesses(row, rows, facts) if chosen is None else ([chosen] if chosen else [])
         with_item = [k for k in g if item_for(k, items)]
-        p = {"row": row, "key": "", "status": "yours", "text": "", "item": None, "choices": [], "by_hand": chosen is not None}
+        p = {"row": row, "key": "", "status": "yours", "text": "", "item": None, "choices": [],
+             "by_hand": chosen is not None and not learned, "by_lesson": bool(learned)}
         if len(with_item) > 1:
             p.update(status="question", choices=with_item)
         elif with_item:
@@ -301,14 +306,21 @@ def _kind(fam):
     return {"twitter": "tweet", "artist-twitter": "tweet", "email": "email", "ig": "caption", "artist-ig": "caption"}.get(fam, "")
 
 
-def propose(pieces, state, claude, sources, lessons=(), parallel=True):
+def propose(pieces, state, claude, sources, lessons=(), parallel=True, memo=None):
     """Each piece's proposed text: the templates' text with the agent's changes, and a record of each
     change ({kind, before, after, why}). The changes, in order:
     voice   - on the artist's own channels, the story in the first person (one call for all of them);
     rewrite - a tweet over X's limit, written again short (one call each, run side by side);
     repetition and sense - found by rule, never on a rewritten tweet.
     A rewrite that fails twice leaves the piece over the limit with its findings, for the writer.
-    Claude's own errors (refused, cut off, unreachable) are recorded on the piece, not raised."""
+    Claude's own errors (refused, cut off, unreachable) are recorded on the piece, not raised.
+
+    `memo` keeps Claude's answers between runs ({"voiced": {for, text}, "rewrites": {piece id: {for,
+    text, length, target}}}) and is updated in place: an answer whose source is unchanged is used
+    again without a call, and an approved rewrite whose tweet changed is kept if it still meets the
+    checklist (V1's carry, 1780), else written again with the old one to keep wording from."""
+    memo = memo if memo is not None else {}
+    memo.setdefault("rewrites", {})
     facts, blocks = state.get("facts") or {}, state.get("blocks") or {}
     brief = brief_from_state(state)
     hook = (blocks.get("hook") or "").strip()
@@ -316,12 +328,18 @@ def propose(pieces, state, claude, sources, lessons=(), parallel=True):
     fam_of = {p["id"]: BY_KEY[p["key"]]["family"] for p in out}
     voiced = None
     if needs_voice(state) and any(fam_of[p["id"]] in ARTIST and hook in p["text"] for p in out):
-        try:
-            v = A.voice(claude, hook, facts, sources, lessons)
-            voiced = v["text"]
-            failed = None if voiced else v["findings"]
-        except Exception as e:                  # claude.ClaudeError, kept on the pieces it touches
-            failed = [R.finding("claude", str(e))]
+        known = memo.get("voiced") or {}
+        if known.get("for") == hash_text(hook) and known.get("text"):
+            voiced, failed = known["text"], None
+        else:
+            try:
+                v = A.voice(claude, hook, facts, sources, lessons)
+                voiced = v["text"]
+                failed = None if voiced else v["findings"]
+            except Exception as e:              # claude.ClaudeError, kept on the pieces it touches
+                failed = [R.finding("claude", str(e))]
+            if voiced:
+                memo["voiced"] = {"for": hash_text(hook), "text": voiced}
         for p in out:
             if fam_of[p["id"]] in ARTIST and hook in p["proposed"]:
                 if voiced:
@@ -330,20 +348,37 @@ def propose(pieces, state, claude, sources, lessons=(), parallel=True):
                                          "why": "The artist's own channel, so the story is in the first person."})
                 else:
                     p["waiting"] = {"kind": "voice", "findings": failed}
-    jobs = [p for p in out if fam_of[p["id"]] in TWEETS and x_len(p["proposed"]) > R.X_LIMIT]
+    jobs, results = [], []
+    for p in out:
+        if fam_of[p["id"]] not in TWEETS or x_len(p["proposed"]) <= R.X_LIMIT:
+            continue
+        known = memo["rewrites"].get(p["id"]) or {}
+        artist = fam_of[p["id"]] == "artist-twitter"
+        if known.get("text") and known.get("for") == hash_text(p["proposed"]):
+            results.append((p, dict(known, tweet=known["text"]), None))
+        elif known.get("text") and known.get("approved") and not R.blocking(
+                R.check_rewrite(known["text"], facts, blocks, p["proposed"], sources, artist)):
+            known.update(**{"for": hash_text(p["proposed"])})
+            results.append((p, dict(known, tweet=known["text"]), None))    # carried: it still says it all
+        else:
+            p["_last"] = known.get("text") if known.get("approved") else None
+            jobs.append(p)
 
     def rewrite(p):
         try:
-            return p, A.rewrite_tweet(claude, p["proposed"], facts, blocks, sources, fam_of[p["id"]] == "artist-twitter", lessons=lessons), None
+            return p, A.rewrite_tweet(claude, p["proposed"], facts, blocks, sources, fam_of[p["id"]] == "artist-twitter",
+                                      last=p.pop("_last", None), lessons=lessons), None
         except Exception as e:
             return p, None, str(e)
     if parallel and len(jobs) > 1:
         with concurrent.futures.ThreadPoolExecutor(min(8, len(jobs))) as pool:
-            results = list(pool.map(rewrite, jobs))
+            results += list(pool.map(rewrite, jobs))
     else:
-        results = [rewrite(p) for p in jobs]
+        results += [rewrite(p) for p in jobs]
     for p, r, err in results:
         if r and r["tweet"]:
+            memo["rewrites"][p["id"]] = dict(memo["rewrites"].get(p["id"]) or {}, **{
+                "for": hash_text(p["proposed"]), "text": r["tweet"], "length": r["length"], "target": r["target"]})
             p["changes"].append({"kind": "rewrite", "before": p["proposed"], "after": r["tweet"], "length": r["length"],
                                  "target": r["target"], "why": f"The templates make this tweet {x_len(p['proposed'])}, too long for X."})
             p["proposed"] = r["tweet"]

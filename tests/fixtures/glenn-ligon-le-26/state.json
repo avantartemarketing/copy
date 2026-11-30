@@ -1,0 +1,56 @@
+{
+ "facts": {
+  "advisor": "Sam",
+  "artist": "Glenn Ligon",
+  "artist_voice": "first person",
+  "artworks": 2,
+  "beneficiary": "",
+  "beneficiary_handle": "",
+  "bio": "For more than two decades, Glenn Ligon has returned to James Baldwin's Stranger in the Village, building repeated passages into layered compositions that reward a closer look. His text-based paintings and prints have made him one of the defining conceptual artists of his generation.",
+  "closes_at": "2026-09-09T17:00",
+  "collab_with": "Glenn Ligon",
+  "early_access_code": "813-889",
+  "edition_phrase": "a new limited edition print",
+  "f1": "Signed by the artist",
+  "f2": "Individually numbered",
+  "f3": "An edition of 75",
+  "f4": "Free worldwide shipping",
+  "f5": "",
+  "framing_code": "",
+  "framing_percent": 10,
+  "handle": "glennligon",
+  "is_series": "no",
+  "launch_at": "2026-08-17T13:00",
+  "link": "https://avantarte.co/glennligon-x",
+  "made_at_mr": "yes",
+  "mechanic": "draw",
+  "ordinal": "debut",
+  "quote": "The legibility and illegibility of the text is what the work is about – the struggle to decipher something and find meaning.",
+  "series_name": "",
+  "surname": "",
+  "title_1": "Untitled (White on White)",
+  "title_2": "Untitled (Black on Black)",
+  "unit": "print",
+  "window": "one week",
+  "x_handle": ""
+ },
+ "blocks": {
+  "opener": "",
+  "qualifier": ", Untitled (White on White) and Untitled (Black on Black)",
+  "hook": "Revisiting Ligon's landmark Stranger series, the editions translate passages from James Baldwin's renowned essay, Stranger in the Village, into layered compositions where language becomes pure abstraction. Originally made with coal dust and oil stick, the compositions give Baldwin's words a tangible physical weight.",
+  "making": "Each print was produced by printmakers at Make-Ready as a 26-layer silkscreen, capturing the depth and materiality of the original coal dust and oil stick compositions.",
+  "card_1": "Baldwin's words in white on white, the text dissolving into the surface until reading becomes an act of looking.",
+  "card_2": "The same passage in black on black, coal dust and oil stick giving Baldwin's sentences a physical weight that resists easy reading."
+ },
+ "page": {
+  "description": "Glenn Ligon's new limited edition print revisits one of the defining bodies of work in his career.\n\nUntitled (White on White) belongs to the seminal series, Stranger, where Ligon transcribed James Baldwin's 1953 essay Stranger in the Village onto the canvas again and again. Over time, Ligon transforms Baldwin's reflections on race, history and estrangement into dense, pulsating fields of text, using oilstick, gesso and oil paint to give Baldwin's words literal, physical weight.\n\nProduced as a limited edition of just 75, this silkscreen print captures the depth and materiality of Ligon's layered, text-based compositions.",
+  "medium": "26 layer silkscreen on Somerset Tub Sized Radiant White 410gsm paper, finished with hand-applied Sennelier Titanium White oil stick and matte varnish.",
+  "more": [
+   {
+    "description": "Glenn Ligon's new limited edition print revisits one of the defining bodies of work in his career.\n\nUntitled (Black on Black) belongs to the seminal series, Stranger, where Ligon transcribed James Baldwin's 1953 essay Stranger in the Village onto the canvas again and again. Over time, Ligon transforms Baldwin's reflections on race, history and estrangement into dense, pulsating fields of text, famously using coal dust as a material to give Baldwin's words literal, physical weight.\n\nProduced as a limited edition of just 75, this silkscreen print captures the depth and materiality of Ligon's layered, text-based compositions.",
+    "medium": "5-colour silkscreen print, printed in 5 layers on Somerset Tub Sized Radiant White 410gsm paper and finished with a fine-grade dusted layer of real coal and matte varnish"
+   }
+  ]
+ },
+ "lead": 0
+}

@@ -490,6 +490,16 @@ How it would grow into the tool you described:
 6. **Example library.** A script over the archive that extracts, for each slot type, the
    most recent published examples. That is the few-shot material and it refreshes itself.
 
+### V2, being built
+
+V2 is one conversation with an agent, at `/v2` beside the page above. The writer gives the details and
+the product descriptions, picks one of three email versions and edits it, and answers a short
+debrief whose reasons become lessons shared by every writer. The agent then proposes the rest of the
+plan, within strict rules enforced in code, and the writer approves every piece one at a time before
+anything is written into Notion. What was asked for is in `intent/copy-generator-v2.md`, and how it is
+being built is in `intent/copy-generator-v2.plan.md`. To run it with no keys, against three real
+releases kept in `tests/fixtures/`, start the app with `V2_FAKES=1`.
+
 ## 6. Rollout
 
 | Phase | Scope | AI | What it buys |

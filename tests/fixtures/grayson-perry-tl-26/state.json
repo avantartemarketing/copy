@@ -1,0 +1,49 @@
+{
+ "facts": {
+  "advisor": "Sam",
+  "artist": "Grayson Perry",
+  "artist_voice": "first person",
+  "artworks": 1,
+  "beneficiary": "the Foundling Museum",
+  "beneficiary_handle": "foundlingmuseum",
+  "bio": "Grayson Perry has long been one of the most distinctive voices in contemporary British art.\n\nWorking across ceramics, tapestry, print and sculpture, his practice examines identity, class, and gender in modern society. Drawing on autobiography as well as social observation, Grayson often pairs the decorative language of traditional craft with direct commentary on the structures and contradictions that shape everyday life.",
+  "closes_at": "2026-05-07T14:00",
+  "collab_with": "Grayson Perry",
+  "early_access_code": "000-000",
+  "edition_phrase": "a new limited edition silkscreen print",
+  "f1": "Signed by the artist",
+  "f2": "Individually numbered",
+  "f3": "Free worldwide shipping",
+  "f4": "",
+  "f5": "",
+  "framing_code": "",
+  "framing_percent": 10,
+  "handle": "alanmeasles",
+  "is_series": "no",
+  "launch_at": "2026-04-30T14:00",
+  "link": "https://avantarte.co/grayson-perry",
+  "made_at_mr": "yes",
+  "mechanic": "timed",
+  "ordinal": "latest",
+  "quote": "Beauty and seriousness are perhaps the most shocking tactics left to artists these days.",
+  "series_name": "",
+  "surname": "Perry",
+  "title_1": "The Changeling",
+  "unit": "print",
+  "window": "one week",
+  "x_handle": ""
+ },
+ "blocks": {
+  "opener": "",
+  "qualifier": "",
+  "hook": "The Changeling portrays a child as a symbol of modern youth, exploring how technology shapes today's generations. It reimagines changeling folklore for the digital age, and is intended to be 'quite disturbing'.",
+  "making": "To create the edition, printmakers at Make-Ready translated a new design into a 9-colour silkscreen, capturing the vivid detail of the original drawing.",
+  "card_1": "Collect a limited edition print by Grayson Perry, exploring modern youth shaped by technology, produced in vivid detail through a 9-colour silkscreen print."
+ },
+ "page": {
+  "description": "Grayson Perry turns his inimitable hand to a new silkscreen print launched in support of the Foundling Museum.\n\nThe Changeling is a vivid artwork that portrays changeling folklore when a child is swapped by malevolent spirits – reinterpreted by the artist for the digital age. Grayson Perry describes the artwork as intentionally “quite disturbing”, reflecting on how digital culture and AI are callously shaping our sense of self. His newly imagined changeling challenges us to rethink identity, belonging, and what truly makes us human. It sits in contrast to the stories and lives of foundlings, children ‘found’ and cared for by supportive communities.\n\nThis 9-colour silkscreen print was carefully produced at our London studio, Make-Ready, in close collaboration with the artist to capture the vivid detail of his world-renowned drawing style, exemplified in this new design.\n\nFor each artwork sold, a minimum of €195 will be donated to the Foundling Museum. The total donation made to the charity will depend on the final number of artworks sold in the edition",
+  "medium": "9 colour silkscreen on bespoke 410gsm Somerset White Rough Textured M-R 100% cotton paper.",
+  "more": []
+ },
+ "lead": 0
+}

@@ -228,8 +228,10 @@ ports the page's rules to Python, each with a test. Line numbers below are in
 
 **New proof:**
 - `tests/` (pytest).
-- `tests/fixtures/`: Perry, an LE release with several works, and a draw release. Each has its plan
-  rows as Notion returns them, captured with reads only, and canned Claude answers.
+- `tests/fixtures/`: Perry (TL, timed, one work), Ligon (LE, a draw, two works) and Dalí (LE, a
+  draw, three works). Each has its campaign and plan rows as Notion returns them, captured with reads
+  only, and its details and product pages in V1's draft format, built from `briefs/` and `data/`;
+  `tools/make_fixtures.py` rebuilds them. Canned Claude answers sit beside the tests that use them.
 - `tests/e2e/v2.cjs`: a Node script on the `playwright` library already installed here.
 - `tools/eval_tweets.py`.
 - `check.sh`, `requirements-dev.txt` and `CLAUDE.md`.
@@ -281,10 +283,12 @@ Nothing reaches `main`, and so Render, until Tom says.
    - none over 240 where the floor allows;
    - at least four in five inside their target;
    - every checklist item kept.
-3. **The plan engine.** For Perry, it gives:
-   - 34 rows, 28 pieces to approve, two rows left to the writer, and the writer's own email;
-   - nine rows changed by the agent, the voice ones from the fake Claude's canned answers;
-   - three pairs of identical rows, each pair approved once.
+3. **The plan engine.** The mock counted 34 rows for Perry: 28 pieces to approve, two rows left to
+   the writer, the writer's own email, nine rows changed by the agent, and three pairs of identical
+   rows each approved once. Perry's plan in Notion now holds 82 rows, three of them scheduling and 47
+   already written, so this step establishes the real counts from V1's shapes, records them in the
+   tests, and says where they differ from the mock. The voice rows come from the fake Claude's canned
+   answers.
 
    It also covers the LE and draw fixtures, a row that two shapes fit (which becomes a question),
    and a row placed by hand.
@@ -355,7 +359,7 @@ Nothing reaches `main`, and so Render, until Tom says.
   4. Reopen piece 6 from the list, edit it, and approve it again.
   5. Go back to 13, finish, and write.
 
-  It asserts the 32 rows' text, and that the two rows left to the writer were not touched. Its healthy
+  It asserts the text of every row written, and that the rows left to the writer were not touched. Its healthy
   output goes in `CLAUDE.md`.
 - **Screenshots** of each screen, beside its board on the canvas.
 - **Live:** the tweet eval's report, then one real campaign end to end in dry-run mode, before V2 goes

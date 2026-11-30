@@ -33,6 +33,7 @@ from bridge import brief_from_state, split_set
 from render import render
 from validate import validate
 import notion
+import v2
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
@@ -237,7 +238,8 @@ def favicon_svg():
 def health():
     return jsonify(ok=True, claude=bool(os.environ.get("ANTHROPIC_API_KEY")), notion=notion.configured(), model=MODEL,
                    commit=os.environ.get("RENDER_GIT_COMMIT", "")[:7],      # which push is live; Render sets it
-                   login="google" if GOOGLE_ID else "password" if PASSWORD else "open", user=signed_in())
+                   login="google" if GOOGLE_ID else "password" if PASSWORD else "open", user=signed_in(),
+                   v2=v2.settings())
 
 
 # ------------------------------------------------------------------ the templates, as the page sees them
@@ -400,6 +402,10 @@ def api_notion_push():
     except notion.NotionError as e:
         return jsonify(error=str(e)), 502
     return jsonify(result)
+
+
+# ------------------------------------------------------------------ V2, beside V1 at /v2
+app.register_blueprint(v2.bp)
 
 
 if __name__ == "__main__":

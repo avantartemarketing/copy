@@ -231,13 +231,14 @@ ports the page's rules to Python, each with a test. Line numbers below are in
   Notion and stubs every write, V2's own saves included.
 
 **New in the front end**, `tool/v2/`:
-- `index.html`.
-- `app.js`: the routes (`/v2`, `/v2/c/<id>/<name>`, `/v2/learned`, `/v2/rules`) and the state.
+- `index.html`, with an import map for the vendored modules.
+- `app.js`: the routes (`/v2`, `/v2/c/<id>/<name>`, `/v2/learned`, `/v2/rules`), the shell, and a
+  release's conversation; `stages.js` (details to debrief), `review.js` (the plan's review and
+  Write), `pages.js` (Learned and Rules), `util.js` (what they share). Grouped by stage rather than
+  one file per element, since each stage's cards are only used there.
 - `api.js`: one reader for every call and the queue of actions.
-- `components/`: one per element on the boards.
-- `pages/`.
-- `css/`: the canvas's `ui.css` and `chat.css`.
-- `vendor/`: Preact, its hooks and htm, pinned.
+- `css/`: the canvas's `ui.css` and `chat.css`, and `v2.css` for what the boards styled inline.
+- `vendor/`: Preact 11.2.0, its hooks and htm 3.1.1, pinned and unchanged.
 
 **New proof:**
 - `tests/` (pytest).
@@ -245,7 +246,8 @@ ports the page's rules to Python, each with a test. Line numbers below are in
   draw, three works). Each has its campaign and plan rows as Notion returns them, captured with reads
   only, and its details and product pages in V1's draft format, built from `briefs/` and `data/`;
   `tools/make_fixtures.py` rebuilds them. Canned Claude answers sit beside the tests that use them.
-- `tests/e2e/v2.cjs`: a Node script on the `playwright` library already installed here.
+- `tests/e2e/v2.cjs`: a Node script on the `playwright` library already installed here. It reads
+  what reached the fake Notion from `/api/v2/fake/writes`, which answers only in fake mode.
 - `tools/eval_tweets.py`.
 - `check.sh`, `requirements-dev.txt` and `CLAUDE.md`.
 

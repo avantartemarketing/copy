@@ -7,9 +7,11 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 
 ## Commands
 - Set up: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`
-- Check everything: `./check.sh` (exits non-zero on any failure). Healthy output ends:
+- Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
+  `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  141 passed in 15s
+  223 passed in 24s
+  e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```
 - Run locally: `.venv/bin/python app.py`, then http://127.0.0.1:8000 for V1 and `/v2` for V2.
@@ -45,3 +47,5 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
   name only the writer gave.
 - Notion's campaign dates arrive as text, sometimes a Python dict's repr: take the first YYYY-MM-DD.
 - Python here may be newer than Render's 3.11: no syntax newer than 3.11.
+- Preact 11's `render` adds to what's in the container; `tool/v2/app.js` empties it first.
+- The canvas CSS puts an email zone's labels outside it absolutely, so `.zone .er .x` needs `grid-column: 2`.

@@ -188,8 +188,12 @@ def view(svc, state, build=True):
         framed = D.opener_framed(f, v["blocks"], state.get("lead", 0))
         v["email_checks"] = {k: RL.R.check_email_part(k, v["blocks"][k], f, v["blocks"], src, framed)
                              for k in v["blocks"] if v["blocks"][k] or k != "qualifier"}
-    if build and state.get("pieces"):
+    v["built_at"] = state.get("built_at")
+    if build and state.get("built_at"):
         rows = svc.plan_rows(state["campaign"]["id"])
+        visible = PL.visible(rows, state.get("show_all"))
+        v["rows_note"] = {"rows": len(rows), "visible": len(visible),
+                          "unticked": not state.get("show_all") and any(r.get("needs_copy") is not None for r in rows) and not visible}
         st = copy.deepcopy(state)
         proposed, placements = RL.build(st, rows, NoCalls(), svc.all_lessons(), parallel=False)
         from bridge import brief_from_state
@@ -359,6 +363,7 @@ def apply(svc, state, action, args, who_, say=lambda s: None):
         say(f"Placing the plan's {len(PL.visible(rows, state.get('show_all')))} rows…")
         say("Writing what needs Claude: tweets too long for X, the artist's first person…")
         RL.build(state, rows, svc.claude, lessons)
+        state["built_at"] = RL.now()
         state["stage"] = "plan" if state["stage"] != "done" else "done"
         say("Checking every piece against the rules…")
     elif action in ("piece.approve", "piece.edit", "piece.choose", "piece.put_back"):
@@ -555,3 +560,11 @@ def api_lesson_save():
     saved = svc.backend.save_lesson(x)
     svc.all_lessons(fresh=True)
     return jsonify(lesson=saved)
+
+
+@bp.get("/api/v2/fake/writes")
+def api_fake_writes():
+    """In fake mode only: every row the fake Notion was asked to write, for the end-to-end test."""
+    if mode() != "fake":
+        abort(404)
+    return jsonify(writes=[{"id": rid, "text": text} for rid, text in service().backend.writes])

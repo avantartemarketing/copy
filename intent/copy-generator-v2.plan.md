@@ -300,7 +300,11 @@ Nothing reaches `main`, and so Render, until Tom says.
    rows each approved once. Perry's plan in Notion now holds 82 rows, three of them scheduling and 47
    already written, so this step establishes the real counts from V1's shapes, records them in the
    tests, and says where they differ from the mock. The voice rows come from the fake Claude's canned
-   answers.
+   answers. Established on 30 November: nothing in Perry's plan is ticked "Needs copy" (it is a past
+   release), so it is read with every row shown: 79 rows, 33 placed into 28 pieces (five of them
+   pairs of identical rows), two whose shape the templates don't make for a timed release, and 44
+   left to the writer. Ligon and Dalí, which are ticked, place 12 of 18 rows into 11 pieces and 7
+   of 10 into 6.
 
    It also covers the LE and draw fixtures, a row that two shapes fit (which becomes a question),
    and a row placed by hand.
@@ -367,7 +371,7 @@ Nothing reaches `main`, and so Render, until Tom says.
 - **The end-to-end script** drives a local server with the fake Claude and Notion through Perry:
   1. Open the campaign, confirm the details, and paste the pages.
   2. Take version B, edit it, and answer the debrief.
-  3. Approve all 28 pieces one at a time.
+  3. Approve every piece one at a time (27, with the writer's own email already approved).
   4. Reopen piece 6 from the list, edit it, and approve it again.
   5. Go back to 13, finish, and write.
 

@@ -95,3 +95,30 @@ def rewrite_tweet(claude, orig, facts, blocks, sources, artist_tweet=False, last
                     "WHAT WAS WRONG, to put right:\n" + "\n".join(f"- {w}" for w in wrong))
     return {"tweet": None, "length": drafts[-1]["length"], "target": [low, high, ceiling], "floor": floor,
             "attempts": 2, "findings": findings, "drafts": drafts}
+
+
+# ------------------------------------------------------------------ voice
+TEXT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["text"],
+               "properties": {"text": {"type": "string"}}}
+
+
+def voice(claude, paragraph, facts, sources, lessons=()):
+    """The writer's paragraph in the artist's first person, for the artist's own channels.
+
+    Only the swaps the Rules board allows may differ from the paragraph, which rules.check_tweak
+    checks word by word; a draft that does more goes back once with what was wrong. Returns
+    {"text", "attempts", "findings"}, with text None when both drafts failed."""
+    f, d = D.tidy(facts), D.derived(facts)
+    message = (f"THE ARTIST: {f['artist']} (after the first mention, {d['surname']}).\n\n"
+               f"THE PARAGRAPH AS IT STANDS:\n{paragraph}" + _notes(lessons))
+    segs = [{"text": paragraph, "src": "writer:hook"}]
+    feedback, findings = "", []
+    for attempt in (1, 2):
+        answer = claude.ask("voice", prompt("voice"), message + feedback, TEXT_SCHEMA, max_tokens=4000)
+        text = D.fix_dashes(str(answer.get("text") or "").strip())
+        findings = R.check_tweak("voice", paragraph, text, segs, facts, sources) + R.check_voiced(text, paragraph, facts)
+        if not R.blocking(findings):
+            return {"text": text, "attempts": attempt, "findings": findings}
+        feedback = (f"\n\nYOUR LAST DRAFT:\n{text}\n\nWHAT WAS WRONG, to put right:\n"
+                    + "\n".join(f"- {x['message']}" for x in R.blocking(findings)))
+    return {"text": None, "attempts": 2, "findings": findings}

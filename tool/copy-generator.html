@@ -1065,6 +1065,26 @@ if (HTTP) { const rawFetch = window.fetch.bind(window); window.fetch = async (ur
   const r = await rawFetch(url, opts);
   if (r.status === 401 && String(url).startsWith("/api/") && !String(url).startsWith("/api/health")) location.href = "/login?next=" + encodeURIComponent(location.pathname + location.hash);
   return r; }; }
+// One way to ask the server and read what it says. The app answers every /api/ call in JSON, so
+// anything else is its host answering for it while the app restarts or cannot be reached. That is
+// worth asking again where asking twice does no harm, and is said in plain words where it lasts.
+const AGAIN = [1000, 3000];                          // the waits before a second and a third try, for calls that are safe to repeat
+async function api(url, opts, waits = []){
+  for (let i = 0; ; i++) {
+    let r = null, j = null, why = "The server could not be reached.";
+    try { r = await fetch(url, opts); } catch (_) {}
+    if (r) {
+      try { j = JSON.parse(await r.text()); } catch (_) {}
+      if (j && typeof j === "object") {
+        if (r.ok) return j;
+        throw Object.assign(new Error(j.error || `The server answered ${r.status}.`), {status: r.status});   // the app's own answer: asking again would get the same
+      }
+      why = r.ok ? "The server's answer could not be read." : `The server did not answer (${r.status}). It may be restarting.`;
+    }
+    if (i >= waits.length) throw Object.assign(new Error(why), {status: r ? r.status : 0, down: true});
+    await new Promise(ok => setTimeout(ok, waits[i]));
+  }
+}
 let SERVED = false;                                  // true once /api/health has answered: app.py is serving the page
 // ---------- the holding card: up whenever the page is waiting on Notion, the server or Claude ----------
 // It appears only once a wait has run a quarter of a second, and stays up half a second once
@@ -1541,15 +1561,18 @@ async function serverRender(){
   S.server.busy = true;
   const done = hold("Rendering the templates on the server…");
   try {
-    const r = await fetch("/api/render", {method:"POST", headers:{"content-type":"application/json"},
-      body: JSON.stringify({facts:S.facts, blocks:S.blocks, page:S.page, lead:S.lead, opener:openerText(), dates:planDates()})});
-    const j = await r.json();
-    if (!r.ok) throw new Error(j.error || r.statusText);
+    const j = await api("/api/render", {method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({facts:S.facts, blocks:S.blocks, page:S.page, lead:S.lead, opener:openerText(), dates:planDates()})}, AGAIN);
     S.server = {stamp, out: j, busy:false};
-  } catch (e) { S.server = {stamp, err: String(e.message || e), busy:false}; }
+  } catch (e) { S.server = {stamp, err: String(e.message || e), down: !!e.down, busy:false}; }
   finally { done(); }
   return S.server.out;
 }
+// why the server's copy is missing, as it reads on the page: the server was away, or it refused this release
+const fullStop = t => /[.!?…]$/.test(t) ? t : t + ".";
+const serverErrText = () => S.server.down ? `The templates could not be rendered just now. ${S.server.err}` : fullStop(`The server could not render this release: ${S.server.err}`);
+// asked for again by hand: after a failure the page does not keep asking on its own
+function retryServerRender(){ S.server = {}; ensureServerRender(); render(); }
 let HEALTH;                                          // the one probe, shared
 function serverHealth(){
   if (!HTTP) return Promise.resolve(null);
@@ -1942,7 +1965,7 @@ function renderOut(){
     ? (() => { const pv = parity(srv), warns = srv.warnings.filter(w => !(cutOK && /^tweet of \d+ characters/.test(w)));
         return `<p class="live" id="band">Rendered on the server${srv.errors.length ? `: <b>${srv.errors.length} validator error${srv.errors.length===1?"":"s"}</b>` : ""}${warns.length ? `${srv.errors.length ? "," : ":"} ${warns.length} warning${warns.length===1?"":"s"}` : ""}.${pv.diffs.length ? ` The page's own version <b>differs in ${pv.diffs.length}</b> of ${pv.n} items.` : ""}</p>`
         + ((srv.errors.length || warns.length || pv.diffs.length) ? `<details class="out"><summary><b>Detail</b></summary><pre>${esc([...srv.errors.map(x=>"error: "+x), ...warns.map(x=>"warning: "+x), ...pv.diffs.map(x=>"assembly: "+x)].join("\n"))}</pre></details>` : ""); })()
-    : S.server.err ? `<p class="live">The server could not render this release: ${esc(S.server.err)}. Showing the page's own assembly.</p>`
+    : S.server.err ? `<p class="live">${esc(serverErrText())} Showing the page's own assembly. <button class="act ghost" id="srvagain" style="width:auto;padding:2px 8px;font-size:11.5px">Try again</button></p>`
     : "";
   const first = !String(S.facts.artist_voice || "").startsWith("third");
   const block = (title, list, meta, set) => `<div class="groupline"><span class="lbl">${esc(title)}</span></div>
@@ -1961,6 +1984,7 @@ function renderOut(){
     ${block("The artist's X", sets.artistTweets, "x", "artistTweets")}
     ${block("Broadcast channel", sets.broadcast, true, "broadcast")}`;
   wireRedo(); wireStale();
+  const again = $("#srvagain"); if (again) again.onclick = retryServerRender;
 }
 // the copy has moved on since it was generated: what to do about the approved rewrites
 function staleBandHTML(){
@@ -2008,7 +2032,7 @@ async function notionPanel(){
   const html = `<section><h3>Notion</h3>
     <p class="note">The rows of <b>${esc(S.campaign.name)}</b>${S.plan ? `, read ${esc((S.plan.at || "").slice(11, 16))}` : ""}. <button class="act ghost" id="nrefresh" style="width:auto;padding:2px 8px;font-size:11.5px"${S.planBusy ? " disabled" : ""}>Read again</button></p>
     ${N.err ? `<p class="note">${esc(N.err)}</p>` : ""}
-    ${S.plan && !srv ? `<p class="note">${S.server.err ? `The server could not render this release: ${esc(S.server.err)}` : "Rendering the templates on the server first…"}</p>` : ""}
+    ${S.plan && !srv ? `<p class="note">${S.server.err ? `${esc(serverErrText())} <button class="act ghost" id="nrender" style="width:auto;padding:2px 8px;font-size:11.5px">Try again</button>` : "Rendering the templates on the server first…"}</p>` : ""}
     ${S.plan && !genReady() ? `<p class="note">The copy has changed since it was generated, so writing checks the approved tweets first.</p>` : ""}
     ${S.plan ? `<button class="act" id="npush"${(N.busy || !srv || !toWrite.length) ? " disabled" : ""}>${toWrite.length ? `Write ${toWrite.length} row${toWrite.length === 1 ? "" : "s"} into Copy` : "Nothing to write"}</button>
       ${kept.length ? `<p class="note">${kept.length === 1 ? "One row keeps its Notion copy." : kept.length + " rows keep their Notion copy."} <button class="act ghost" id="nreplace" style="width:auto;padding:2px 8px;font-size:11.5px">Replace ${kept.length === 1 ? "it" : "them all"}</button></p>` : ""}` : ""}
@@ -2018,22 +2042,33 @@ async function notionPanel(){
   const panel = $("#aside .panel"); if (!panel) return;
   const old = $("#notion"); const wrap = old || document.createElement("div"); wrap.id = "notion"; wrap.innerHTML = html; if (!old) panel.appendChild(wrap);
   const rf = $("#nrefresh"); if (rf) rf.onclick = async () => { await holding("Reading the plan's rows from Notion…", () => loadPlan(true)); render(); };
+  const rr = $("#nrender"); if (rr) rr.onclick = retryServerRender;
   const rp = $("#nreplace"); if (rp) rp.onclick = () => { kept.forEach(p => S.keep[p.row.id] = false); persist(); render(); };
   const push = $("#npush"); if (push) push.onclick = async () => {
     if (!genReady()) {                                   // the copy moved on: the approved tweets are checked against it first
       await generate("keep");
       if (!(S.gen && S.gen.done && genReady())) return;  // one came back for approval; the review is up, and Write waits
     }
+    if (!S.server.out) { render(); return; }             // the templates did not run just now: the panel says so, and the page's own assembly is never what is written
     const rows = planItems(finalSets()).filter(p => p.item && !p.keep && !rowSame(p)).map(p => ({id: p.row.id, text: p.text}));
     if (!rows.length) { render(); return; }
-    N.busy = true; N.err = null; notionPanel();
+    N.busy = true; N.err = null; N.result = null; notionPanel();
     const done = hold(`Writing ${rows.length === 1 ? "one row" : rows.length + " rows"} into Copy, one row at a time…`);
-    try { const r = await fetch("/api/notion/write", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({rows})});
-          const j = await r.json(); if (!r.ok) throw new Error(j.error); N.result = j;
-          S.wrote = S.wrote || {}; rows.forEach(x => { if ((j.written || []).includes(x.id)) S.wrote[x.id] = hashText(x.text); }); }
-    catch (e) { N.err = String(e.message || e); }
+    let lost = false;                                    // the answer never came, so what was written is not known until the rows are read
+    S.wrote = S.wrote || {};
+    try { const j = await api("/api/notion/write", {method:"POST", headers:{"content-type":"application/json"}, body: JSON.stringify({rows})});   // asked once: a second ask would write while the first may still be writing
+          N.result = j;
+          rows.forEach(x => { if ((j.written || []).includes(x.id)) S.wrote[x.id] = hashText(x.text); }); }
+    catch (e) { N.err = String(e.message || e); lost = !!e.down; }
     finally { done(); }
-    N.busy = false; persist(); await holding("Reading the rows again…", () => loadPlan(true)); render();                          // the rows again, now carrying the copy
+    N.busy = false; persist(); await holding("Reading the rows again…", () => loadPlan(true));                                    // the rows again, now carrying the copy
+    if (lost && !S.planErr) {                            // the rows say which were written all the same; those are the tool's own copy, like any other it wrote
+      const now = new Map(S.plan.rows.map(r => [r.id, r.copy])), landed = rows.filter(x => now.get(x.id) && normText(now.get(x.id)) === normText(x.text));
+      landed.forEach(x => S.wrote[x.id] = hashText(x.text));
+      N.err += landed.length === rows.length ? " The rows were written all the same." : landed.length ? ` ${landed.length} of the ${rows.length} rows were written all the same. Write again for the rest.` : " No row was written. Try again.";
+      persist();
+    }
+    render();
   };
   async function check(){
     N.busy = true; N.err = null; notionPanel();
@@ -2069,7 +2104,7 @@ function restore(snap){
 const hasContent = () => !!((S.facts.artist || "").trim() || (S.facts.title_1 || "").trim() || (S.blocks.hook || "").trim() || (S.blocks.making || "").trim());
 function localGet(id){ try { const t = localStorage.getItem(LS.key(id)); return t ? JSON.parse(t) : null; } catch (_) { return null; } }
 function saveLocal(){ try { localStorage.setItem(LS.key(S.campaign && S.campaign.id), JSON.stringify(snapshot())); localStorage.setItem(LS.last, S.campaign ? S.campaign.id : ""); } catch (_) {} }
-let saveT = null;
+let saveT = null, saveTries = 0;                        // the save to come, and how many in a row the server has been away for
 // an edit: the templates will need to run again, and the draft is kept
 function touch(){ S.server = {}; persist(); }
 function persist(){
@@ -2084,21 +2119,29 @@ async function saveRemote(keepalive){
   const id = S.campaign.id, body = JSON.stringify({state: snapshot()});
   S.saved = {status: "saving"}; showSaved();
   try {
-    const r = await fetch(`/api/notion/draft/${id}`, {method: "PUT", headers: {"content-type": "application/json"}, body, keepalive: !!keepalive});
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || r.statusText);
+    const j = await api(`/api/notion/draft/${id}`, {method: "PUT", headers: {"content-type": "application/json"}, body, keepalive: !!keepalive});
+    saveTries = 0;
     if (S.campaign && S.campaign.id === id) S.saved = {status: "saved", at: new Date(j.saved_at)};
     if (S.camps && S.camps.list) { const c = S.camps.list.find(x => x.id === id); if (c) { c.has_draft = true; c.saved_at = j.saved_at; } }
-  } catch (e) { S.saved = {status: "error", err: String(e.message || e)}; }
+  } catch (e) {
+    const err = String(e.message || e);
+    // the server was away, not unwilling: the draft still counts as unsaved, so leaving the page or the
+    // campaign tries once more, and so does the page itself, with the draft as it then stands and
+    // only while this campaign is still the one open
+    if (e.down && S.campaign && S.campaign.id === id) {
+      S.saved = {status: "pending", err};
+      if (!saveT) saveT = setTimeout(() => { saveT = null; if (S.campaign && S.campaign.id === id) saveRemote(); }, Math.min(60000, 10000 * 2 ** saveTries++));
+    } else S.saved = {status: "error", err};
+  }
   showSaved();
 }
 function showSaved(){
   const el = $("#saved"); if (!el) return;
   const s = S.saved || {};
   el.textContent = !S.campaign ? (SERVED ? "Kept in this browser only" : "")
-    : s.status === "saving" ? "Saving to Notion…" : s.status === "pending" ? "Unsaved changes" : s.status === "saved" ? `Saved to Notion ${fmtTime(s.at)}`
+    : s.status === "saving" ? "Saving to Notion…" : s.status === "pending" ? (s.err ? `Not saved yet: ${s.err} Trying again shortly.` : "Unsaved changes") : s.status === "saved" ? `Saved to Notion ${fmtTime(s.at)}`
     : s.status === "error" ? `Not saved: ${s.err}` : s.status === "loaded" && s.at ? `Draft from ${s.at}` : "";
-  el.dataset.k = s.status || "";
+  el.dataset.k = s.err ? "error" : s.status || "";
   const b = $("#camp"); if (b) b.textContent = S.campaign ? S.campaign.name : "Choose a campaign";
 }
 // the campaign's name carries the artist, the title and the mechanic: "Grayson Perry - The Changeling TL 2026"
@@ -2123,7 +2166,7 @@ async function loadCampaigns(force){
   const had = S.camps;
   if (had) { had.loading = true; if (S.view === "campaigns") renderCampaigns(); }
   const done = had && had.list ? null : hold("Reading the campaigns from Notion…");
-  try { const r = await fetch("/api/notion/campaigns" + (force ? "?force=1" : "")); const j = await r.json(); S.camps = r.ok ? {list: j.campaigns, took: j.took} : (had ? Object.assign(had, {err: j.error, loading: false, cached: false}) : {list: [], err: j.error}); }
+  try { const j = await api("/api/notion/campaigns" + (force ? "?force=1" : ""), undefined, AGAIN); S.camps = {list: j.campaigns, took: j.took}; }
   catch (e) { S.camps = had ? Object.assign(had, {err: String(e.message || e), loading: false, cached: false}) : {list: [], err: String(e.message || e)}; }
   if (done) done();
   try { if (S.camps.list && S.camps.list.length) localStorage.setItem("cg:camps", JSON.stringify({list: S.camps.list})); } catch (_) {}
@@ -2134,7 +2177,7 @@ async function searchCampaigns(q){                       // the list holds the h
   clearTimeout(searchT);
   if (q.length < 3) { S.campHits = null; return; }
   searchT = setTimeout(async () => {
-    try { const r = await fetch("/api/notion/campaigns?q=" + encodeURIComponent(q)); const j = await r.json(); S.campHits = r.ok ? {q, list: j.campaigns} : {q, list: [], err: j.error}; }
+    try { const j = await api("/api/notion/campaigns?q=" + encodeURIComponent(q), undefined, AGAIN); S.campHits = {q, list: j.campaigns}; }
     catch (e) { S.campHits = {q, list: [], err: String(e.message || e)}; }
     if (S.view === "campaigns" && (S.campQ || "").toLowerCase() === q) renderCampaigns();
   }, 400);
@@ -2147,7 +2190,7 @@ async function openCampaignNow(c, nav){
   const carry = (!S.campaign && hasContent()) ? snapshot() : null;   // work begun outside a campaign travels into an empty one
   let snap = null, err = null;
   if (c && SERVED) {
-    try { const r = await fetch(`/api/notion/draft/${c.id}`); const j = await r.json(); if (!r.ok) throw new Error(j.error); snap = j.state; }
+    try { snap = (await api(`/api/notion/draft/${c.id}`, undefined, AGAIN)).state; }
     catch (e) { err = String(e.message || e); snap = localGet(c.id); }
   } else snap = localGet(c ? c.id : null);
   S.campaign = c; S.saved = {};
@@ -2185,7 +2228,7 @@ async function campaignByID(id){
   const local = localGet(id); if (local && local.campaign && local.campaign.id === id) return local.campaign;
   return holding("Finding the campaign…", async () => {
     await loadCampaigns(); c = find(); if (c) return c;
-    try { const r = await fetch(`/api/notion/draft/${encodeURIComponent(id)}`); const j = await r.json(); if (r.ok && j.state && j.state.campaign && j.state.campaign.id === id) return j.state.campaign; } catch (_) {}
+    try { const j = await api(`/api/notion/draft/${encodeURIComponent(id)}`, undefined, AGAIN); if (j.state && j.state.campaign && j.state.campaign.id === id) return j.state.campaign; } catch (_) {}
     return null;
   });
 }
@@ -2343,8 +2386,8 @@ async function loadPlan(force){
   if (!SERVED || !S.campaign) return;
   if (S.plan && !force && S.plan.campaign === S.campaign.id) return;
   S.planBusy = true; S.planErr = null;
-  try { const r = await fetch("/api/notion/rows", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({campaign_id: S.campaign.id, campaign: S.campaign.name})});
-        const j = await r.json(); if (!r.ok) throw new Error(j.error); S.plan = {rows: j.rows, at: new Date().toISOString(), campaign: S.campaign.id}; }
+  try { const j = await api("/api/notion/rows", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({campaign_id: S.campaign.id, campaign: S.campaign.name})}, AGAIN);
+        S.plan = {rows: j.rows, at: new Date().toISOString(), campaign: S.campaign.id}; }
   catch (e) { S.planErr = String(e.message || e); }
   S.planBusy = false; afterShapeChange(); saveLocal();     // dates that moved show up as a stale generation; a new tweet asks for one
 }

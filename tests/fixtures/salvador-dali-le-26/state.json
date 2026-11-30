@@ -1,0 +1,62 @@
+{
+ "facts": {
+  "advisor": "Sam",
+  "artist": "Salvador Dalí",
+  "artist_voice": "first person",
+  "artworks": 3,
+  "beneficiary": "",
+  "beneficiary_handle": "",
+  "bio": "Salvador Dalí (1904–1989) was the showman of Surrealism, a painter of dreams, desire and the subconscious whose double images and melting forms made him one of the most recognised artists of the twentieth century.",
+  "closes_at": "2026-09-11T14:00",
+  "collab_with": "the Salvador Dalí Estate",
+  "early_access_code": "557-659",
+  "edition_phrase": "a new limited edition print",
+  "f1": "Individually numbered",
+  "f2": "Authenticated with a bespoke debossed Salvador Dalí Estate stamp",
+  "f3": "An edition of 400",
+  "f4": "Free worldwide shipping",
+  "f5": "",
+  "framing_code": "",
+  "framing_percent": 10,
+  "handle": "",
+  "is_series": "no",
+  "launch_at": "2026-08-21T13:00",
+  "link": "https://avantarte.co/salvadordaliestate-x",
+  "made_at_mr": "yes",
+  "mechanic": "draw",
+  "ordinal": "debut",
+  "quote": "",
+  "series_name": "",
+  "surname": "",
+  "title_1": "The Spectre of Sex Appeal",
+  "title_2": "Millet's Architectonic Angelus",
+  "title_3": "The Phantom Cart",
+  "unit": "print",
+  "window": "one week",
+  "x_handle": ""
+ },
+ "blocks": {
+  "opener": "",
+  "qualifier": "bringing together some of Dalí's most renowned paintings",
+  "hook": "Originally painted between 1933 and 1934, Millet's Architectonic Angelus, The Spectre of Sex Appeal and The Phantom Cart are prime examples of Dalí's fascination with dreams, desire and the subconscious. Each is charged with surreal and erotic suggestion.",
+  "making": "Each print was created in close collaboration with the Salvador Dalí Estate by printmakers at Make-Ready, and is finished with a bespoke debossed estate stamp.",
+  "card_1": "The human form made strange and architectural, a swollen body held up by crutches on an empty shore.",
+  "card_2": "Millet's painting of quiet piety rebuilt as two monumental stone forms; Dalí's original hangs in Madrid's Reina Sofía.",
+  "card_3": "A wagon crossing an empty plain towards a distant city, its passengers and the city's towers merging into one shifting illusion."
+ },
+ "page": {
+  "description": "Salvador Dalí Estate, Fundació Gala Salvador Dalí, presents a Surrealist masterpiece as a new limited edition print.\n\nPainted around 1934, this enigmatic work is among Dalí's most celebrated Surrealist images. A towering biomorphic figure, balanced on fragile crutches, emerges from an expansive landscape, embodying the artist's fascination with dreams, desire and the subconscious.\n\nExecuted on a small wood panel with extraordinary precision, the painting exemplifies Dalí's meticulous technique and the psychological complexity of his paranoiac-critical method.",
+  "medium": "Archival pigment print on 330gsm Somerset Enhanced Radiant White paper.",
+  "more": [
+   {
+    "description": "Salvador Dalí Estate, Fundació Gala Salvador Dalí, presents a Surrealist masterpiece as a new limited edition print.\n\nOriginally painted in 1933, Millet's Architectonic Angelus is Dalí's surreal reimagining of Jean-François Millet's famous nineteenth-century painting The Angelus. Inspired by the original, Dalí reworked its quiet rural scene into a dreamlike composition filled with mystery, replacing its religious calm with an atmosphere of ambiguity, desire and illusion.\n\nThe original painting is held in the collection of the Museo Reina Sofía, Madrid.",
+    "medium": "Archival pigment print on 330gsm Somerset Enhanced Radiant White paper."
+   },
+   {
+    "description": "Salvador Dalí Estate, Fundació Gala Salvador Dalí, presents a Surrealist masterpiece as a new limited edition print.\n\nPainted in 1933, The Phantom Cart is a prime example of Dalí's fascination with illusion and double imagery. Set within the sunlit landscape of his native Catalonia, a cart appears to merge seamlessly with a distant city, creating an optical illusion encouraging the viewer to see multiple images within a single composition.\n\nOnce owned by the British poet and renowned Surrealist patron Edward James, the original painting is now housed in the Treasure Room of the Dalí Theatre-Museum in Figueres, Spain.",
+    "medium": "Archival pigment print on 330gsm Somerset Enhanced Radiant White paper."
+   }
+  ]
+ },
+ "lead": 0
+}

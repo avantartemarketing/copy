@@ -58,8 +58,19 @@ def _h():
     return {"Authorization": f"Bearer {os.environ['NOTION_TOKEN']}", "Notion-Version": VERSION, "Content-Type": "application/json"}
 
 
+RETRIES = 3                                             # Notion allows about three requests a second
+
+
 def _call(method, path, **kw):
-    r = requests.request(method, API + path, headers=_h(), timeout=30, **kw)
+    for attempt in range(RETRIES + 1):
+        r = requests.request(method, API + path, headers=_h(), timeout=30, **kw)
+        if r.status_code != 429 or attempt == RETRIES:
+            break
+        try:                                            # rate limited: Notion says when to come back
+            wait = float(r.headers.get("Retry-After") or 1)
+        except ValueError:
+            wait = 1.0
+        time.sleep(min(max(wait, 0.5), 10))
     if r.status_code >= 400:
         try:
             msg = r.json().get("message", r.text)
@@ -178,10 +189,23 @@ _CAMPS = {"at": 0.0, "list": None, "lock": threading.Lock(), "refreshing": False
 CAMPS_FRESH, CAMPS_STALE = 120, 3600                    # served as is for two minutes; refreshed behind the answer for an hour
 
 
+STATE_PROP_V2 = "NOTION_PROP_STATE_V2"                  # the property that holds a V2 release's state
+
+
+def _list_params(db):
+    """Query parameters for the campaign list: every property but V2's state, which V1's list never
+    reads and which can run to a hundred blocks of text per campaign. None while it doesn't exist."""
+    v2 = _prop(STATE_PROP_V2, "Copy generator V2")
+    if v2 not in db.get("properties", {}):
+        return None
+    return [("filter_properties", p["id"]) for k, p in db["properties"].items() if k != v2]
+
+
 def _fetch_campaigns(limit=100):
     """One request: the hundred most recently edited campaigns, which covers months of releases."""
-    db_id, _ = campaigns_db()
-    res = _call("POST", f"/databases/{db_id}/query", json={"page_size": min(100, limit), "sorts": [{"timestamp": "last_edited_time", "direction": "descending"}]})
+    db_id, db = campaigns_db()
+    res = _call("POST", f"/databases/{db_id}/query", params=_list_params(db),
+                json={"page_size": min(100, limit), "sorts": [{"timestamp": "last_edited_time", "direction": "descending"}]})
     return _campaign_rows(res)
 
 
@@ -212,8 +236,9 @@ def search_campaigns(q):
     """Every campaign whose name contains q, for the ones older than the cached hundred."""
     db_id, db = campaigns_db()
     title = next(k for k, v in db["properties"].items() if v.get("type") == "title")
-    res = _call("POST", f"/databases/{db_id}/query", json={"page_size": 50, "filter": {"property": title, "title": {"contains": q}},
-                                                            "sorts": [{"timestamp": "last_edited_time", "direction": "descending"}]})
+    res = _call("POST", f"/databases/{db_id}/query", params=_list_params(db),
+                json={"page_size": 50, "filter": {"property": title, "title": {"contains": q}},
+                      "sorts": [{"timestamp": "last_edited_time", "direction": "descending"}]})
     return _campaign_rows(res)
 
 
@@ -259,6 +284,44 @@ def save_draft(campaign_id, state, who=""):
     _call("PATCH", f"/pages/{campaign_id}", json={"properties": {name: {"rich_text": [{"type": "text", "text": {"content": c}} for c in chunks]}}})
     note_draft(campaign_id, body["savedAt"])
     return body["savedAt"]
+
+
+def text_property(name):
+    """A text property of the campaigns database, as (name, id); missing, it says what to add."""
+    _, db = campaigns_db()
+    prop = db["properties"].get(name)
+    if not prop:
+        raise NotionError(f"V2 needs a text property called “{name}” on the campaigns database. Add one in Notion (type Text), then try again; you can hide it from every view.")
+    if prop.get("type") != "rich_text":
+        raise NotionError(f"“{name}” on the campaigns database is a {prop.get('type')} property; it needs to be Text.")
+    return name, prop["id"]
+
+
+def read_text(page_id, name):
+    """A text property of a page, read whole however many pieces it is kept in; "" when empty."""
+    _, prop_id = text_property(name)
+    parts, cursor = [], None
+    item = lambda x: (x.get("rich_text") or {}).get("plain_text", "") if isinstance(x.get("rich_text"), dict) else plain(x)
+    while True:
+        res = _call("GET", f"/pages/{page_id}/properties/{prop_id}" + (f"?start_cursor={cursor}" if cursor else ""))
+        if res.get("object") == "property_item":
+            parts.append(item(res))
+            break
+        parts += [item(x) for x in res.get("results", [])]
+        if not res.get("has_more"):
+            break
+        cursor = res.get("next_cursor")
+    return "".join(parts)
+
+
+def write_text(page_id, name, text):
+    """Writes a text property of a page whole, in the pieces Notion accepts. V1's campaign list is
+    not told: this is not a V1 draft."""
+    text_property(name)
+    chunks = chunks_of(text)
+    if len(chunks) > 100:
+        raise NotionError(f"“{name}” would need {len(chunks)} pieces of text, and Notion keeps 100 at most.")
+    _call("PATCH", f"/pages/{page_id}", json={"properties": {name: {"rich_text": [{"type": "text", "text": {"content": c}} for c in chunks]}}})
 
 
 def plain(prop):

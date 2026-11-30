@@ -26,12 +26,14 @@ from urllib.parse import urlencode
 
 import requests
 from flask import Flask, Response, jsonify, redirect, render_template_string, request, send_from_directory, session
+from werkzeug.exceptions import HTTPException, InternalServerError
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from bridge import brief_from_state, split_set
 from render import render
 from validate import validate
 import notion
+import v2
 
 ROOT = pathlib.Path(__file__).resolve().parent
 
@@ -108,6 +110,24 @@ def gate():
     if auth and auth.password == PASSWORD:
         return None
     return Response("Copy Generator", 401, {"WWW-Authenticate": 'Basic realm="Copy Generator"'})
+
+
+# ---------------------------------------------------------------- errors, in the shape the page reads
+# Under /api/ every answer is JSON, an error included, so the page can say what went wrong. An
+# HTML page reaching it then only ever means the host answered in the app's place.
+@app.errorhandler(HTTPException)
+def http_error(e):
+    if request.path.startswith("/api/"):
+        return jsonify(error=f"{e.code} {e.name}: {e.description}"), e.code
+    return e
+
+
+@app.errorhandler(Exception)
+def unexpected_error(e):
+    app.logger.exception("Unhandled error on %s %s", request.method, request.path)
+    if request.path.startswith("/api/"):
+        return jsonify(error=f"The server hit an error it did not expect ({type(e).__name__}: {e})."), 500
+    return InternalServerError()
 
 
 LOGIN_PAGE = """<!doctype html>
@@ -218,7 +238,8 @@ def favicon_svg():
 def health():
     return jsonify(ok=True, claude=bool(os.environ.get("ANTHROPIC_API_KEY")), notion=notion.configured(), model=MODEL,
                    commit=os.environ.get("RENDER_GIT_COMMIT", "")[:7],      # which push is live; Render sets it
-                   login="google" if GOOGLE_ID else "password" if PASSWORD else "open", user=signed_in())
+                   login="google" if GOOGLE_ID else "password" if PASSWORD else "open", user=signed_in(),
+                   v2=v2.settings())
 
 
 # ------------------------------------------------------------------ the templates, as the page sees them
@@ -381,6 +402,10 @@ def api_notion_push():
     except notion.NotionError as e:
         return jsonify(error=str(e)), 502
     return jsonify(result)
+
+
+# ------------------------------------------------------------------ V2, beside V1 at /v2
+app.register_blueprint(v2.bp)
 
 
 if __name__ == "__main__":

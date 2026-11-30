@@ -5,7 +5,8 @@ services:
     runtime: python
     plan: starter
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    # workers, threads and timeouts are in gunicorn.conf.py, which gunicorn reads by itself
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
@@ -28,3 +29,8 @@ services:
         generateValue: true
       - key: CLAUDE_MODEL
         value: claude-fable-5-1
+      # V2, at /v2 (intent/copy-generator-v2.plan.md). Its model is picked from the tweet eval.
+      - key: CLAUDE_MODEL_V2
+        value: claude-opus-5-5
+      - key: NOTION_LESSONS_DATABASE_ID
+        sync: false

@@ -185,7 +185,7 @@ validate.py   the mechanical rules
 app.py        the page served from a small server: the templates render it, Claude is called with a server-side key, Notion is read and written
 bridge.py     the page's state as a brief, and a rendered set split into the plan's items
 notion.py     the comms plan in Notion: find the campaign's rows, write each item's Copy
-render.yaml   the Render blueprint; requirements.txt, what it installs
+render.yaml   the Render blueprint; requirements.txt, what it installs; gunicorn.conf.py, how the server runs
 prompts/      the AI slot contract
 docs/         the taxonomy of your emails, the voice rules with evidence, the brief checklist, the comms plan item by item, what the framework covers and what it never will
 out/          the three campaigns rendered, so you can compare with what was sent
@@ -412,8 +412,22 @@ once shown, so a quick answer never flashes it, and after twelve seconds it adds
 working. Two people in the same campaign overwrite each other: the later save
 wins.
 
-`render.yaml` describes the service. On Render, create a Blueprint from this repository and set
-the variables it declares:
+**When the server does not answer.** The app answers every call the page makes in JSON, an error
+included, so a page of HTML arriving in its place means the host answered for it: the app was
+restarting or could not be reached. Where asking again does no harm, which is rendering the
+templates and everything read from Notion, the page asks twice more over a few seconds before
+saying so, and Try again sits beside the message. The rows are only ever written from the
+server's rendering, never from the page's own assembly, so Write waits for it. A draft the server
+did not take stays marked as unsaved and is sent again, ten seconds on and then at longer
+intervals, and once more on leaving the page or the campaign. A write is sent once only: if its
+answer is lost the rows are read again, and the panel says how many were written all the same.
+
+`render.yaml` describes the service, and `gunicorn.conf.py` how it runs: two workers of eight
+threads each. Nearly everything a request waits on is somewhere else, Claude for a minute or more
+and Notion for about a second a row, and with one request to a worker two of those at once left
+nothing to answer Render's health check. Render stops sending an instance its requests once that
+check has failed for fifteen seconds, and answers them itself with an error page. On Render,
+create a Blueprint from this repository and set the variables it declares:
 
 ```
 ANTHROPIC_API_KEY    for the two AI buttons; without it they say so and the checks still run
@@ -475,6 +489,16 @@ How it would grow into the tool you described:
    or pushed through the Marketing Email API to create drafts with the right internal name.
 6. **Example library.** A script over the archive that extracts, for each slot type, the
    most recent published examples. That is the few-shot material and it refreshes itself.
+
+### V2, being built
+
+V2 is one conversation with an agent, at `/v2` beside the page above. The writer gives the details and
+the product descriptions, picks one of three email versions and edits it, and answers a short
+debrief whose reasons become lessons shared by every writer. The agent then proposes the rest of the
+plan, within strict rules enforced in code, and the writer approves every piece one at a time before
+anything is written into Notion. What was asked for is in `intent/copy-generator-v2.md`, and how it is
+being built is in `intent/copy-generator-v2.plan.md`. To run it with no keys, against three real
+releases kept in `tests/fixtures/`, start the app with `V2_FAKES=1`.
 
 ## 6. Rollout
 

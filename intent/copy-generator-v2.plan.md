@@ -102,14 +102,22 @@ The design greys the house's and the details' words, shows the writer's in black
 change the agent made. The tweak validators need the same map, since voice and sense may touch only
 the writer's words, and a house line may only lose a second mention.
 
-V2 renders each piece twice, once as it is and once with each slot's text replaced by a unique
-placeholder, and aligns the two renders:
-- The stretch of the first render that lines up with a placeholder is that slot's text, however a
-  filter (`first_sentence`, `cap_first`, `tag_first`) reshaped it.
-- Detail values are found by search.
+V2 aligns each finished piece against its sources (`v2/provenance.py`). The spike tried rendering
+twice with placeholders, and dropped it: templates branch on what a slot says ("in support of" is left
+out when the story already names the beneficiary), so a placeholder changes the house's text too.
+- Each detail's written forms (a title in quotes, "30 April", "14:00 UK time", "@handle") are found
+  first, by search.
+- Each of the writer's slots is then found as runs of its words in order, so a slot cut to its first
+  sentence is still found, and a word a filter put inside it ("our" before "printmakers") is left
+  between two runs as the house's. A run must start where the slot starts and reach the end of its
+  first sentence, or cover most of it, and hold three words no detail explains. Runs are taken
+  biggest first, so two slots that share a phrase can't take each other's words.
 - The agent's changes are word diffs between the templated text and the tweaked text.
 
-This is the first thing built, on all nine briefs, because the display and the validators rest on it.
+It is checked against the templates themselves: for every slot of the nine briefs and the three
+fixtures, blanking the slot and rendering again removes every word attributed to it, and leaves none
+of the writer's words grey. A slot written only in detail values, such as a qualifier that just lists
+titles, reads as those details, by design.
 
 ## What the writer can do at each step
 These are the API's actions and the boards' buttons, and they are all that `route_message` can map to.

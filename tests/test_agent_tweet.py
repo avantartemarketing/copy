@@ -98,5 +98,15 @@ def test_the_schema_is_fit_for_structured_outputs():
 
 def test_the_real_client_says_plainly_when_no_key_is_set(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("V2_ANTHROPIC_API_KEY", raising=False)
     with pytest.raises(C.NotConfigured):
         C.Claude().ask("rewrite_tweet", "system", "user", A.TWEET_SCHEMA)
+
+
+def test_the_key_can_come_under_v2s_own_name(monkeypatch):
+    """A Claude Code cloud session never sees ANTHROPIC_API_KEY, so there the key goes in as V2_ANTHROPIC_API_KEY."""
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setenv("V2_ANTHROPIC_API_KEY", "sk-test")
+    assert C.api_key() == "sk-test"
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-server")
+    assert C.api_key() == "sk-server"

@@ -1,6 +1,6 @@
 """A real campaign through V2 from the details to Write, reading the live Notion and writing nothing.
 
-    python tools/dry_run.py "Man Ray - 2027 LE"            # with Claude: needs ANTHROPIC_API_KEY
+    python tools/dry_run.py "Man Ray - 2027 LE"            # with Claude: needs the Anthropic key
     python tools/dry_run.py "Man Ray - 2027 LE" --fake     # with the fake Claude, no key
 
 Needs NOTION_TOKEN and NOTION_DATABASE_ID, as the app does. It runs V2's own API in this process with
@@ -40,10 +40,12 @@ def main():
     ap.add_argument("campaign", help="the campaign's name in Notion, or its start")
     ap.add_argument("--fake", action="store_true", help="the fake Claude's answers instead of Claude's")
     args = ap.parse_args()
+    from v2.claude import api_key
     if args.fake:
         os.environ["V2_FAKE_CLAUDE"] = "1"
-    elif not os.environ.get("ANTHROPIC_API_KEY"):
-        sys.exit("No ANTHROPIC_API_KEY: run with --fake, or in a session that has the key.")
+    elif not api_key():
+        sys.exit("No Anthropic key (ANTHROPIC_API_KEY, or V2_ANTHROPIC_API_KEY in a Claude Code cloud session): "
+                 "run with --fake, or where the key is set.")
     import notion
     import app as app_module
     from v2 import mode

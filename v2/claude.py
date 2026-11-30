@@ -68,6 +68,12 @@ def schema_problems(schema, path="$"):
     return out
 
 
+def api_key():
+    """The Anthropic key: ANTHROPIC_API_KEY where the server sets it (Render), else V2_ANTHROPIC_API_KEY,
+    the name to give it in a Claude Code cloud environment, whose sessions never see ANTHROPIC_API_KEY."""
+    return os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("V2_ANTHROPIC_API_KEY") or ""
+
+
 class Claude:
     """Claude, as the skills use it: ask(skill, system, user, schema) -> dict."""
 
@@ -80,10 +86,11 @@ class Claude:
 
     def client(self):
         if self._client is None:
-            if not os.environ.get("ANTHROPIC_API_KEY"):
+            key = api_key()
+            if not key:
                 raise NotConfigured("Claude is not configured on this server: ANTHROPIC_API_KEY is not set.")
             import anthropic
-            self._client = anthropic.Anthropic()
+            self._client = anthropic.Anthropic(api_key=key)
         return self._client
 
     def ask(self, skill, system, user, schema, max_tokens=4000):

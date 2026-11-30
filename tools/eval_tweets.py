@@ -1,6 +1,6 @@
 """The tweet eval: does Claude's rewrite come out short?
 
-    python tools/eval_tweets.py                      # the live eval; needs ANTHROPIC_API_KEY
+    python tools/eval_tweets.py                      # the live eval; needs the Anthropic key (see v2/claude.py)
     python tools/eval_tweets.py --fake               # the same run on the fake Claude, to test the plumbing
     python tools/eval_tweets.py --samples 3 --models claude-fable-5-2:high,claude-opus-5-5:medium
 

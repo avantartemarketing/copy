@@ -10,7 +10,7 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
   `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  223 passed in 24s
+  225 passed in 24s
   e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```
@@ -50,4 +50,6 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Notion's campaign dates arrive as text, sometimes a Python dict's repr: take the first YYYY-MM-DD.
 - Python here may be newer than Render's 3.11: no syntax newer than 3.11.
 - Preact 11's `render` adds to what's in the container; `tool/v2/app.js` empties it first.
+- A Claude Code cloud session never sees `ANTHROPIC_API_KEY`, even when its environment sets it:
+  give the key there as `V2_ANTHROPIC_API_KEY`, which `v2/claude.py` reads after it.
 - The canvas CSS puts an email zone's labels outside it absolutely, so `.zone .er .x` needs `grid-column: 2`.

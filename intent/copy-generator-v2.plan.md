@@ -85,7 +85,7 @@ November. It is one conversation with an agent:
 `v2/rules.py` therefore sets each rule's severity itself, runs each rule by the row's channel, and
 accepts facts from the details, the product pages and the writer's email.
 - **Blocks anything Claude wrote or tweaked:**
-  - a banned phrase (`validate.BANNED`'s 89, with the page's own 39);
+  - a banned phrase (`validate.BANNED`'s 89, which already hold all of the page's 39);
   - US spelling, an em dash, or an exclamation or question mark;
   - a number or a capitalised name that is in none of those sources;
   - ten words in a row from a product page;
@@ -216,7 +216,8 @@ ports the page's rules to Python, each with a test. Line numbers below are in
 **New on the server**, as a Flask blueprint:
 - `v2/__init__.py`.
 - `v2/routes.py`: the API under `/api/v2/` and the pages under `/v2/`.
-- `v2/rules.py`, `v2/details.py`, `v2/provenance.py` and `v2/plan.py`.
+- `v2/rules.py`, `v2/details.py`, `v2/provenance.py`, `v2/tweaks.py` (the repetition and sense
+  detectors) and `v2/plan.py`.
 - `v2/agent.py` and `v2/prompts/*.md`.
 - `v2/claude.py`: the one place that calls Anthropic. It handles structured output, fallback,
   refusal and `max_tokens`, sets a timeout, and logs timings, never the copy.
@@ -277,7 +278,10 @@ Nothing reaches `main`, and so Render, until Tom says.
      - Sense swaps a pointing word ("Here", "This", "It") that has lost the line it leaned on for what
        it points to: four words at most, from the details or the email.
    - The repetition and sense detectors, defined in code and measured on the nine briefs: how often
-     each fires, with every firing read.
+     each fires, with every firing read. Measured on 30 November: on the nine briefs and the three
+     fixtures, neither fires on any piece V2 places, once an email's labelled lines and bullet lists
+     are left out of "prose". V1's story was written to stand alone; V2's, written in an email after
+     the opener, is likely to lean on it ("It reimagines…"), and the tests cover those cases.
 2. **The tweet rewrite and its eval**, the one open risk Tom named. It runs as soon as an API key is
    in place; steps 3 and 4 go ahead until then.
    - The prompt gives the target as a number of characters.

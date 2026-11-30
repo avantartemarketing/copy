@@ -170,7 +170,10 @@ def _versions(user):
 
 def _rewrite(user):
     import re
-    must = dict(re.findall(r"^- (The work|The edition|The artist|In support of|How to act): (.*)$", user, re.M))
+    must = dict(re.findall(r"^- (The work|The edition|The artist|How to act): (.*)$", user, re.M))
+    ben_line = re.search(r"^- In support of (.*)$", user, re.M)
+    if ben_line:
+        must["In support of"] = ben_line[1]
     lead = re.search(r"It begins “([^”]+)”", user)
     act = must.get("How to act", "")
     link = act.rsplit(" ", 1)[-1] if act else "https://avantarte.com"

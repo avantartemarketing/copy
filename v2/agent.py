@@ -206,10 +206,12 @@ _CHOICES = {"is_series": ("yes", "no"), "made_at_mr": ("yes", "no"), "mechanic":
             "artist_voice": ("first person", "third person")}
 
 
-def read_details(claude, reply, facts):
-    """The writer's reply as detail fields, each checked for its form; what doesn't fit is said back."""
+def read_details(claude, reply, facts, asked=None):
+    """The writer's reply as detail fields, each checked for its form; what doesn't fit is said back.
+    `asked` is the one detail the agent had just asked for, which a bare answer is taken to be."""
     import re
     message = (f"THE DETAILS SO FAR:\n" + "\n".join(f"- {k}: {v}" for k, v in D.tidy(facts).items() if v not in ("", None) and k not in D.HOUSE_KEYS)
+               + (f"\n\nTHE AGENT HAD JUST ASKED FOR: {asked}\n{D.question(asked, facts)}" if asked else "")
                + f"\n\nWHAT THE WRITER TYPED:\n{reply}")
     answer = claude.ask("read_details", prompt("read_details"), message, DETAILS_SCHEMA, max_tokens=4000)
     fields, unclear = {}, list(answer.get("unclear") or [])

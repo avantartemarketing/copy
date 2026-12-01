@@ -32,3 +32,8 @@ textarea.ed:focus, input.ed:focus { outline: none; box-shadow: 0 0 0 3px var(--i
 @media (max-width: 720px) { .kvform { grid-template-columns: 1fr; } }
 /* the zone's labels sit outside it, absolutely, so its text must be put in the second column by hand */
 .zone .er .x { grid-column: 2; }
+
+/* the details, a section at a time */
+.wcard.sec.past { background: transparent; }
+.wcard.sec.past .kv .v { color: var(--text); }
+.say.ask { font-weight: 500; }

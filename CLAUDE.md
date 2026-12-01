@@ -10,7 +10,7 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
   `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  241 passed in 24s
+  251 passed in 24s
   e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```

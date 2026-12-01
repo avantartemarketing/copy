@@ -172,6 +172,22 @@ def piece_view(state, entry, d, brief, voiced, src):
     return out
 
 
+def details_view(state):
+    """The details a section at a time: which are confirmed, which one the writer is on, and the one
+    thing to ask for next (the first detail still missing from that section)."""
+    done = set(state.get("details_done") or [])
+    secs = D.sections(state["facts"], state.get("details_kept"))
+    for s in secs:
+        s["done"] = s["key"] in done or state.get("stage") != "details"
+    cur = next((s for s in secs if not s["done"]), None)
+    ask = None
+    if cur and cur["missing"]:
+        key = cur["missing"][0]
+        ask = {"key": key, "question": D.question(key, state["facts"]),
+               "stand_in": str(D.tidy(state["facts"]).get(key) or "").strip()}       # "TBC", which the writer may leave for now
+    return {"sections": secs, "current": cur["key"] if cur else None, "ask": ask, "missing": [k for s in secs for k in s["missing"]]}
+
+
 def view(svc, state, build=True):
     """The release as the page shows it. With build, the plan's pieces are worked out again from the
     saved answers, with no call to Claude."""
@@ -180,6 +196,7 @@ def view(svc, state, build=True):
                                     "email_done", "debrief", "show_all", "written_at", "lead")}
     v["facts"] = f
     v["fields"] = [{"key": k, "label": lab, "value": f.get(k, "")} for k, lab in FIELDS]
+    v["details"] = details_view(state)
     v["thread"] = state.get("thread", [])[-60:]
     v["log"] = state.get("log", [])[-30:]
     v["blocks"] = RL.blocks(state)
@@ -252,13 +269,56 @@ def apply(svc, state, action, args, who_, say=lambda s: None):
         state["facts"] = D.tidy({**state["facts"], **fields})
         RL.log(state, who_, "details", fields=sorted(fields))
     elif action == "details.read":
+        reply = (args.get("reply") or "").strip()
+        if not reply:
+            raise ActError("Nothing to read.")
+        dv = details_view(state)
+        ask, sec = dv["ask"], dv["current"]
+        thread = state.setdefault("thread", [])
+        if ask:                                  # what was asked, kept beside its answer
+            thread.append({"who": "agent", "text": ask["question"], "at": RL.now(), "stage": "details", "section": sec, "kind": "ask"})
+        thread.append({"who": "me", "text": reply, "at": RL.now(), "stage": "details", "section": sec})
         say("Reading what you wrote…")
-        out = A.read_details(svc.claude, args.get("reply", ""), state["facts"])
+        out = A.read_details(svc.claude, reply, state["facts"], asked=ask["key"] if ask else None)
         state["facts"] = D.tidy({**state["facts"], **out["fields"]})
+        if out["unclear"] or not out["fields"]:
+            text = ("I wasn't sure about this: " + "; ".join(f"“{u.strip().rstrip('.')}”" for u in out["unclear"]) + "."
+                    if out["unclear"] else "I couldn't find a detail in that.")
+            thread.append({"who": "agent", "text": text + " Say it another way, or change it in the form.",
+                           "at": RL.now(), "stage": "details", "section": sec, "kind": "unclear"})
         RL.log(state, who_, "details read", fields=sorted(out["fields"]))
         return {"read": out}
     elif action == "details.confirm":
-        state["stage"] = "descriptions"
+        sec = args.get("section")
+        if not sec:                              # every section at once, as before the details were sectioned
+            state["stage"] = "descriptions"
+        else:
+            dv = details_view(state)
+            s = next((x for x in dv["sections"] if x["key"] == sec), None)
+            if s is None:
+                raise ActError("There is no such section.")
+            if s["missing"]:
+                raise ActError("Still to give: " + ", ".join(D.label(k) for k in s["missing"]) + ".")
+            done = state.setdefault("details_done", [])
+            if sec not in done:
+                done.append(sec)
+            RL.log(state, who_, "details confirmed", section=sec)
+            if all(x["key"] in done for x in dv["sections"]):
+                state["stage"] = "descriptions"
+    elif action == "details.keep":            # a stand-in the writer leaves for now: asked about, never a wall
+        dv = details_view(state)
+        ask, sec = dv["ask"], dv["current"]
+        if not ask or ask["key"] != args.get("key") or not ask["stand_in"]:
+            raise ActError("There is nothing here to leave as it is.")
+        state.setdefault("details_kept", []).append(ask["key"])
+        state.setdefault("thread", []).extend([
+            {"who": "agent", "text": ask["question"], "at": RL.now(), "stage": "details", "section": sec, "kind": "ask"},
+            {"who": "me", "text": f"Leave it as {ask['stand_in']} for now.", "at": RL.now(), "stage": "details", "section": sec}])
+        RL.log(state, who_, "details kept", fields=[ask["key"]])
+    elif action == "details.reopen":
+        if state["stage"] != "details":
+            raise ActError("The details are confirmed. Change one by telling me what to change.")
+        state["details_done"] = [k for k in state.get("details_done") or [] if k != args.get("section")]
     elif action == "pages.set":
         pg = args.get("page") or {}
         state["page"] = {"description": (pg.get("description") or "").strip(), "medium": (pg.get("medium") or "").strip(),

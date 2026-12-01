@@ -432,6 +432,13 @@ Nothing reaches `main`, and so Render, until Tom says.
    results.
 
 Assumed unless Tom says otherwise:
+- Since 1 December, at Tom's word, the details are confirmed a section at a time (the artist, the
+  work, how it is sold and when, in support of), and what a section still needs is asked for in the
+  conversation one thing at a time. What the writer types is read with the question it answers and
+  kept beside it; what couldn't be placed is said back. A stand-in such as "TBC", which a campaign's
+  name often carries for the title, is asked about like a blank, and the writer may leave it for now.
+  A release of several works is asked for each title. An earlier section can be opened again until
+  the last is confirmed.
 - Since 1 December, at Tom's word, the writer is not asked for the release's link, who signs the
   early-access email, the early access code or the framing offer. The copy carries a stand-in for
   whoever builds or schedules the piece: tweets end with `[link]`, counted as the 23 characters a link

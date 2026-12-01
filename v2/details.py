@@ -51,6 +51,75 @@ def tidy(facts):
     return out
 
 
+# ------------------------------------------------------------------ the details, a section at a time
+# The writer confirms the details a section at a time, and is asked for what is missing one thing at
+# a time. Each section: its key, what the agent calls it, its fields, and which of them it needs.
+SECTIONS = [
+    ("artist", "The artist", ["artist", "collab_with", "ordinal", "handle", "x_handle", "artist_voice", "quote", "bio"], ["artist", "handle"]),
+    ("work", "The work", ["title_1", "artworks", "edition_phrase", "unit", "made_at_mr"], ["title_1", "edition_phrase"]),
+    ("sale", "How it is sold, and when", ["mechanic", "window", "launch_at", "closes_at"], ["launch_at", "closes_at"]),
+    ("support", "In support of", ["beneficiary", "beneficiary_handle"], []),
+]
+LABELS = {"artist": "Artist", "collab_with": "Collaboration with", "ordinal": "Which collaboration", "title_1": "Title",
+          "artworks": "Works", "edition_phrase": "Edition phrase", "unit": "Unit", "mechanic": "Mechanic", "window": "Window",
+          "launch_at": "Opens", "closes_at": "Closes", "handle": "Instagram", "x_handle": "X", "beneficiary": "In support of",
+          "beneficiary_handle": "Its Instagram", "artist_voice": "The artist posts in", "made_at_mr": "Printed at Make-Ready",
+          "quote": "The artist's words", "bio": "Bio"}
+_STAND_IN = re.compile(r"^(?:(?:title|name|work|artist)\W+)?(?:tbc|tbd|tba|to be (?:confirmed|decided|announced)|n/?a|\?+|[-–—.…]+)$", re.I)
+_NTH = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
+
+
+def is_missing(value):
+    """Whether a needed detail is still to give: blank, or a stand-in such as “TBC”, which a campaign's
+    name in Notion often carries where the title will go."""
+    v = str(value if value is not None else "").strip()
+    return not v or bool(_STAND_IN.match(v))
+
+
+def label(key):
+    return LABELS.get(key) or (f"Title {key[6:]}" if key.startswith("title_") else key)
+
+
+def sections(facts, kept=()):
+    """The details in their sections, as [{key, label, fields: [{key, label, value}], missing: [keys]}].
+    A release of several works needs a title for each. `kept` are the details whose stand-in the
+    writer has said to leave for now (a title that really is still to come)."""
+    f = tidy(facts)
+    try:
+        works = max(1, min(7, int(f.get("artworks") or 1)))
+    except (TypeError, ValueError):
+        works = 1
+    out = []
+    for key, name, keys, needed in SECTIONS:
+        if key == "work" and works > 1:
+            titles = [f"title_{i}" for i in range(1, works + 1)]
+            keys, needed = titles + [k for k in keys if k != "title_1"], titles + [k for k in needed if k != "title_1"]
+        out.append({"key": key, "label": name, "fields": [{"key": k, "label": label(k), "value": f.get(k, "")} for k in keys],
+                    "missing": [k for k in needed if is_missing(f.get(k)) and not (k in (kept or ()) and str(f.get(k) or "").strip())]})
+    return out
+
+
+def question(key, facts):
+    """What the agent asks for one missing detail."""
+    f = tidy(facts)
+    had = str(f.get(key) or "").strip()
+    said = f" The campaign in Notion has it as “{had}”." if had else ""
+    if key == "artist":
+        return "Who is the artist?" + said
+    if key == "handle":
+        return f"What is {f['artist'] or 'the artist'}'s Instagram handle?"
+    if key.startswith("title_"):
+        n, works = int(key[6:]), int(f.get("artworks") or 1)
+        return (f"What is the {_NTH[n]} work called?" if works > 1 else "What is the work called?") + said
+    if key == "edition_phrase":
+        return "How should the copy name the edition? Something like “a new limited edition silkscreen print”."
+    if key == "launch_at":
+        return ("When does the draw open?" if f["mechanic"] == "draw" else "When does it launch?") + " The date and the time, in UK time."
+    if key == "closes_at":
+        return ("When does the draw close?" if f["mechanic"] == "draw" else "When does it close?") + " The date and the time, in UK time."
+    return f"What is the {label(key).lower()}?"
+
+
 # ------------------------------------------------------------------ defaults from the campaign
 def notion_date(value):
     """A date as the campaigns database gives it, which is text and sometimes a Python dict's repr

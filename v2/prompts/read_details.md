@@ -9,4 +9,6 @@ The fields, with the form each takes:
 - artist_voice ("first person" if the artist posts as "I", else "third person"), quote (the artist's words, as given), bio
 - ordinal ("latest", "debut"…)
 
+Where the message says what the agent had just asked for, an answer that names no field is that field: “Dog Days, Bogotá” after a question about the title is title_1. The writer may still give other fields in the same reply, or none of them. A handle is given without its @.
+
 Reply with the JSON asked for and nothing else.

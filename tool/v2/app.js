@@ -95,7 +95,7 @@ function Composer({ rel, pieceId, replies }) {
   };
   return html`<div class="composer">
     ${replies && replies.length ? html`<div class="replies">${replies.map(r => html`<button class=${"pillb" + (r.on ? " on" : "")} onClick=${r.do} disabled=${!!rel.busy}>${r.label}</button>`)}</div>` : null}
-    <div class="cbox"><textarea rows="1" aria-label="Message the agent" placeholder="Ask about this, or tell me what to change" value=${text}
+    <div class="cbox"><textarea rows="1" aria-label="Message the agent" placeholder=${rel.view.stage === "details" ? "Type your answer, or tell me what to change" : "Ask about this, or tell me what to change"} value=${text}
         onInput=${e => setText(e.target.value)} onKeyDown=${e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); send(); } }}></textarea>
       <div class="cf"><a href="/v2/rules" onClick=${link("/v2/rules")}>The agent works within the rules, whatever you ask</a><span class="sp"></span>
         <button class=${"sendr" + (text.trim() ? "" : " off")} aria-label="Send" onClick=${send}><svg class="ic" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 11.5v-9M3.5 6 7 2.5 10.5 6"></path></svg></button></div></div>
@@ -104,7 +104,7 @@ function Composer({ rel, pieceId, replies }) {
 
 // the writer's messages and the agent's answers for this step; an allowed action comes back as a button
 function Exchanges({ rel, stage }) {
-  const items = (rel.view.thread || []).filter(t => t.stage === stage);
+  const items = stage === "details" ? [] : (rel.view.thread || []).filter(t => t.stage === stage);   // the details' are drawn in their sections
   const label = { "details.confirm": "Confirm the details", "versions.suggest": "Write three versions", "versions.more": "Three more versions",
     "email.done": "Finish the email", "debrief.done": "Go on to the plan" };
   return items.map((t, i) => t.who === "me" ? html`<${Me}>${t.text}</${Me}>` : html`<${Agent}><p class="say">${t.text || "…"}</p>

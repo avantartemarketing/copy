@@ -168,6 +168,16 @@ def _versions(user):
     return {"versions": (base * 3)[:n]}
 
 
+def _read_details(user):
+    """The fake reads nothing but a bare answer to the one thing asked for."""
+    import re
+    asked = re.search(r"^THE AGENT HAD JUST ASKED FOR: (\S+)$", user, re.M)
+    reply = user.split("WHAT THE WRITER TYPED:\n", 1)[-1].strip()
+    if not asked or not reply:
+        return {"fields": [], "unclear": [reply] if reply else []}
+    return {"fields": [{"key": asked[1], "value": reply.lstrip("@")}], "unclear": []}
+
+
 def _rewrite(user):
     import re
     must = dict(re.findall(r"^- (The work|The edition|The artist|How to act|The time): (.*)$", user, re.M))
@@ -221,7 +231,7 @@ def default_claude():
         "suggest_versions": _versions,
         "rewrite_tweet": _rewrite,
         "voice": _voice,
-        "read_details": {"fields": [], "unclear": []},
+        "read_details": _read_details,
         "explain_changes": lambda user: {"changes": [{"i": i, "reason": "", "question": f"Why did you change “{c['was']}”?"}
                                                      for i, c in enumerate(_data(user).get("changes", []))]},
         "propose_lesson": lambda user: {"lesson": f"{_data(user).get('reason', 'Keep it plain').rstrip('.')}, for {_data(user).get('artist', 'this artist')}.",

@@ -34,15 +34,38 @@ async function main() {
 
     await p.goto(`${BASE}/v2/c/${CID}/grayson-perry`, { waitUntil: 'networkidle' });
     await p.getByRole('button', { name: 'Start this release' }).click(); await idle();
+    // the details, a section at a time: what is missing is asked for one thing at a time and answered in the chat
+    const ask = async () => (await p.locator('.say.ask').last().innerText());
+    const answer = async (text) => { await p.getByLabel('Message the agent').fill(text); await p.keyboard.press('Enter'); await idle(); };
+    const right = async (name = "That's right") => { await p.locator('.wf').getByRole('button', { name }).click(); await idle(); };
+    const current = async () => (await view()).details.current;
+    if (await current() !== 'artist' || !/Instagram handle\?$/.test(await ask())) fail(`the details did not start by asking for the handle: ${await ask()}`);
+    if (await p.locator('.wf .act').isEnabled()) fail('a section with something missing could be confirmed');
+    await answer('@' + perry.facts.handle);
+    if ((await view()).facts.handle !== perry.facts.handle || await ask() !== 'Is that right?') fail('the handle typed in the chat was not kept');
+    await right();
+    if (await current() !== 'work' || !/name the edition\?/.test(await ask())) fail(`the work did not ask for the edition phrase: ${await ask()}`);
+    await answer(perry.facts.edition_phrase);
     await p.getByRole('button', { name: 'Open as a form' }).click();
-    for (const [label, value] of [['Edition phrase', perry.facts.edition_phrase], ['Instagram', perry.facts.handle],
-      ['In support of', perry.facts.beneficiary], ['Its Instagram', perry.facts.beneficiary_handle]]) await p.getByLabel(label, { exact: true }).fill(value);
-    for (const gone of ['Link', 'Signed by', 'Early access code', 'Framing code', 'Framing discount'])
-      if (await p.getByLabel(gone, { exact: true }).count()) fail(`the form still asks for ${gone}`);
+    for (const gone of ['Link', 'Signed by', 'Early access code', 'Framing code', 'Framing discount', 'Opens', 'Instagram'])
+      if (await p.getByLabel(gone, { exact: true }).count()) fail(`the work's form asks for ${gone}`);
+    await p.getByRole('button', { name: 'Close the form' }).click();
+    await right();
+    if (await current() !== 'sale') fail('the sale did not follow the work');
+    await p.getByRole('button', { name: 'Open as a form' }).click();
     for (const date of ['Opens', 'Closes'])
       if (await p.getByLabel(date, { exact: true }).getAttribute('type') !== 'datetime-local') fail(`${date} is not a date picker`);
+    await p.getByRole('button', { name: 'Close the form' }).click();
+    await right();
+    if (await current() !== 'support' || !(await p.locator('.wf').getByRole('button', { name: 'No one' }).count())) fail('the last section did not offer “No one”');
+    await p.getByRole('button', { name: 'Open as a form' }).click();
+    for (const [label, value] of [['In support of', perry.facts.beneficiary], ['Its Instagram', perry.facts.beneficiary_handle]]) await p.getByLabel(label, { exact: true }).fill(value);
     await p.getByRole('button', { name: 'Keep these' }).click(); await idle();
-    await p.locator('.wf').getByRole('button', { name: 'These are right' }).click(); await idle();
+    await p.locator('.wcard.sec.past').first().getByRole('button', { name: 'Change' }).click(); await idle();      // an earlier section can be opened again
+    if (await current() !== 'artist') fail('“Change” did not reopen the artist');
+    await right();
+    await right();
+    if ((await view()).stage !== 'descriptions') fail('confirming the last section did not go on to the descriptions');
     await p.getByPlaceholder("Paste the product page's description").fill(perry.page.description);
     await p.getByPlaceholder('Paste its medium, as the page gives it').fill(perry.page.medium);
     await p.getByRole('button', { name: 'Write three versions' }).click(); await idle();

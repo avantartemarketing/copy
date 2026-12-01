@@ -1,9 +1,9 @@
 """The agent: a fixed set of narrow skills, each one call to Claude through claude.py.
 
 A skill builds the message from the release, asks for JSON in a schema, and checks the answer with
-rules.py before anyone sees it. An answer that fails goes back once with what was wrong; if it fails
-again the skill says so and returns nothing to show. No skill can approve, write to Notion or reword
-a house line: none is given a way to.
+rules.py before anyone sees it. An answer that fails goes back with what was wrong (once for most
+skills; a tweet's rewrite, up to three times); if it still fails the skill says so and returns nothing
+to show. No skill can approve, write to Notion or reword a house line: none is given a way to.
 """
 import pathlib
 
@@ -11,6 +11,7 @@ from validate import x_len
 
 from . import details as D
 from . import rules as R
+from .claude import ClaudeError
 
 PROMPTS = pathlib.Path(__file__).resolve().parent / "prompts"
 
@@ -44,28 +45,47 @@ def tweet_brief(orig, facts, blocks, artist_tweet=False, last=None, lessons=()):
                if first else "It is posted by the artist's studio or estate, in the third person, Avant Arte named and not tagged.")
     else:
         who = "It is Avant Arte's own tweet."
-    act = (f"it is a draw closing on {d['close_date']} at {d['close_time']}" if d["draw"]
-           else f"it launches on {d['launch_date']} at {d['launch_time']} for {f['window']}")
+    # It must say only what the checklist holds this tweet to, which is what the floor counts: the
+    # time among them only where the tweet has room for it (rules.tweet_needs_time). The rest (the
+    # time on a crowded tweet, how long it is on sale, an edition line that doesn't say "limited
+    # edition") is offered, to use only if it fits. Asked for all of it, a crowded tweet can't reach
+    # its target.
+    when, timed = R.tweet_time(facts, blocks), R.tweet_needs_time(facts, blocks, orig, artist_tweet)
+    act = (f"it is a draw closing on {d['close_date']}" if d["draw"] else f"it launches on {d['launch_date']}") \
+        + (f" at {when}" if timed else "")
+    phrase, edition = f["edition_phrase"] or "", R.tweet_edition(facts)
     must = []
     if lead:
         must.append(f"It begins “{lead}”, exactly as the tweet as written begins.")
     must.append(f"The work: {d['work']}.")
-    must.append(f"The edition: {f['edition_phrase'] or 'a new limited edition ' + f['unit']}.")
+    must.append(f"The edition: {edition}.")
     must.append("The artist: in the first person." if artist_tweet and first else f"The artist: {artist_x}.")
     if f["beneficiary"]:
         must.append(f"In support of {f['beneficiary']}.")
     must.append(f"How to act: {act}, ending with this link exactly as given: {f['link']}")
+    extra = [f"The time: {when}."] if when and not timed else []
+    if not d["draw"] and f["window"]:
+        extra.append(f"How long it is on sale: {f['window']}.")
+    if phrase and phrase != edition:
+        extra.append(f"How the release describes the edition: {phrase}.")
+    offered = ("ONLY IF IT FITS (leave any of these out rather than run over the target, and never say again what the "
+               "work's title already says):\n" + "\n".join(f"- {m}" for m in extra) + "\n\n") if extra else ""
     spare_low, spare_high = max(0, low - floor), max(0, high - floor)
+    spare = f"{spare_low} to {spare_high}" if spare_low >= 18 else f"up to {spare_high}"     # "1 to 41" tells nobody anything
     text = (f"THE TWEET AS IT STANDS ({x_len(orig)} characters as X counts them; X's limit is {R.X_LIMIT}):\n{orig}\n\n"
             f"WHO IS SPEAKING: {who}\n\n"
-            "IT MUST SAY:\n" + "\n".join(f"- {m}" for m in must) + "\n\n"
+            "IT MUST SAY:\n" + "\n".join(f"- {m}" for m in must) + "\n\n" + offered +
             f"LENGTH: aim for {low} to {high} characters as X counts them, and never more than {ceiling}. "
-            f"The fixed parts above come to about {floor}, which leaves {spare_low} to {spare_high} characters "
-            f"for the idea from the story: about {max(3, spare_low // 6)} to {max(4, spare_high // 6)} words.\n\n"
+            f"The must-haves above come to about {floor}, which leaves {spare} characters "
+            f"for the idea from the story and anything else that fits: about {max(3, spare_low // 6)} to "
+            f"{max(4, spare_high // 6)} words.\n\n"
             f"THE STORY THE IDEA COMES FROM:\n{(blocks or {}).get('hook', '').strip()}")
     if last:
         text += f"\n\nTHE VERSION APPROVED LAST TIME, before the copy changed; keep its wording wherever it still holds:\n{last}"
     return text + _notes(lessons), (low, high, ceiling), floor
+
+
+MAX_DRAFTS = 4     # in all. Measured on 1 December: of 54 tweets, 31 stood on the first draft, 22 on the second, one on the third
 
 
 def rewrite_tweet(claude, orig, facts, blocks, sources, artist_tweet=False, last=None, lessons=()):
@@ -73,28 +93,71 @@ def rewrite_tweet(claude, orig, facts, blocks, sources, artist_tweet=False, last
 
     Claude is given the target as a number of characters and the server counts, because a model
     can't count characters. A draft over the top of its band, or one that breaks a rule, goes back
-    once with its count and what was wrong. The second draft stands if it breaks no rule (the band
-    is an aim, the ceiling a rule); if it does, there is nothing to show, and the piece waits for the
-    writer. Errors from Claude itself (refusal, cut off, unreachable) are raised as claude.ClaudeError."""
+    with every draft so far, its count and what was wrong, up to MAX_DRAFTS drafts in all. The first
+    draft at or under the top of its band that breaks no rule stands. If none does, the shortest
+    draft that breaks no rule stands (the band is an aim, the ceiling a rule); if every draft breaks
+    a rule, there is nothing to show, and the piece waits for the writer. Errors from Claude itself
+    (refusal, cut off, unreachable) are raised as claude.ClaudeError, unless a draft that breaks no
+    rule is already there to stand."""
     message, (low, high, ceiling), floor = tweet_brief(orig, facts, blocks, artist_tweet, last, lessons)
-    drafts, feedback, findings = [], "", []
-    for attempt in (1, 2):
-        answer = claude.ask("rewrite_tweet", prompt("rewrite_tweet"), message + feedback, TWEET_SCHEMA, max_tokens=4000)
+    drafts = []
+    for _ in range(MAX_DRAFTS):
+        try:
+            answer = claude.ask("rewrite_tweet", prompt("rewrite_tweet"), message + _redraft_notes(drafts, low, high, floor),
+                                TWEET_SCHEMA, max_tokens=4000)
+        except ClaudeError:
+            if not any(not R.blocking(x["findings"]) for x in drafts):
+                raise
+            break
         tweet = D.fix_dashes(str(answer.get("tweet") or "").strip())
         n = x_len(tweet)
         findings = R.check_rewrite(tweet, facts, blocks, orig, sources, artist_tweet)
         drafts.append({"tweet": tweet, "length": n, "findings": findings})
-        if not R.blocking(findings) and (n <= high or attempt == 2):
-            return {"tweet": tweet, "length": n, "target": [low, high, ceiling], "floor": floor,
-                    "attempts": attempt, "findings": findings, "drafts": drafts}
-        wrong = [f["message"] for f in R.blocking(findings)]
-        if n > high:
-            wrong.insert(0, f"It runs to {n} characters as X counts them; the target is {low} to {high}. "
-                            f"Cut the idea down to about {max(3, (high - floor) // 6)} words.")
-        feedback = (f"\n\nYOUR LAST DRAFT ({n} characters as X counts them):\n{tweet}\n\n"
-                    "WHAT WAS WRONG, to put right:\n" + "\n".join(f"- {w}" for w in wrong))
-    return {"tweet": None, "length": drafts[-1]["length"], "target": [low, high, ceiling], "floor": floor,
-            "attempts": 2, "findings": findings, "drafts": drafts}
+        if not R.blocking(findings) and n <= high:
+            break
+    standing = [x for x in drafts if not R.blocking(x["findings"])]
+    best = min(standing, key=lambda x: x["length"]) if standing else None
+    shown = best or drafts[-1]
+    return {"tweet": best["tweet"] if best else None, "length": shown["length"], "target": [low, high, ceiling],
+            "floor": floor, "attempts": len(drafts), "findings": shown["findings"], "drafts": drafts}
+
+
+def _redraft_notes(drafts, low, high, floor):
+    """Every draft so far, with its count and what to put right, so that a redraft neither repeats a
+    fault nor swings back to an earlier one."""
+    if not drafts:
+        return ""
+    out = ["\n\nYOUR DRAFTS SO FAR, each with what was wrong. Write it again whole and put every point right at "
+           "once: keep every must-have, and take what you cut from the idea or from what is there only if it fits."]
+    for i, x in enumerate(drafts, 1):
+        out.append(f"\nDraft {i} ({x['length']} characters as X counts them):\n{x['tweet']}")
+        out += [f"- {w}" for w in _what_was_wrong(x, low, high, floor)]
+    return "\n".join(out)
+
+
+_MUST_SAY = (("Begins ", "it must begin "), ("Names ", "it must name "), ("Gives the ", "it must give the "))
+
+
+def _what_was_wrong(draft, low, high, floor):
+    """What to put right, said as an instruction: a checklist item's label ("Says limited edition")
+    reads as if the draft already says it, so a missing must-have is named as missing."""
+    n, out = draft["length"], []
+    if n > high:
+        out.append(f"It runs to {n} characters as X counts them; the target is {low} to {high}, so cut at least {n - high}. "
+                   f"The must-haves come to about {floor}, which leaves about {max(0, high - floor)} for everything else.")
+    for f in R.blocking(draft["findings"]):
+        if n > high and (f["rule"] == "tweet-ceiling" or f["message"].startswith("Over X's limit")):
+            continue                                   # the count above already says so
+        if f["rule"] != "tweet-checklist":
+            out.append(f["message"])
+        elif f["message"] == "Says limited edition":
+            out.append("A must-have is missing: it must say “limited edition”.")
+        elif f["message"] == "Has the link":
+            out.append("A must-have is missing: it must end with the link, exactly as given.")
+        else:
+            say = next((s + f["message"][len(p):] for p, s in _MUST_SAY if f["message"].startswith(p)), None)
+            out.append(f"A must-have is missing: {say}." if say else f["message"])
+    return out
 
 
 # ------------------------------------------------------------------ voice

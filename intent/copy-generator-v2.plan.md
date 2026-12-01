@@ -27,8 +27,8 @@ November. It is one conversation with an agent:
    `bridge.split_set` as they are. `render.py`, `bridge.py` and `validate.py` aren't edited, and
    `notion.py` changes only as listed under Files. V2 is mounted at `/v2`, beside V1 at `/`.
 3. **The agent is a fixed set of narrow skills.** Each is one Claude call answering in a JSON schema
-   (`output_config.format`). An answer that fails a check goes back once with the finding named; if
-   it fails again, it is never shown.
+   (`output_config.format`). An answer that fails a check goes back with the finding named (once; a
+   tweet's rewrite, up to three times since 1 December); if it still fails, it is never shown.
    - `read_details`: the writer's reply turned into detail fields, played back for confirmation.
    - `suggest_versions` and `version_like`: three emails (opener, story, production, card lines),
      or one written to a stated angle, from the product descriptions and the details only.
@@ -292,7 +292,13 @@ Nothing reaches `main`, and so Render, until Tom says.
    in place; steps 3 and 4 go ahead until then.
    - The prompt gives the target as a number of characters.
    - The server counts with `validate.x_len`, because a model can't count characters.
-   - A draft over the target goes back once, with its count.
+   - A draft over the target, or one that breaks a rule, goes back with every draft so far, its
+     count and what was wrong: up to four drafts in all since 1 December (two before).
+   - Since 1 December the message asks only for what the checklist needs of that tweet, and the
+     floor counts the same list: the list under Risks, and the time wherever the must-haves, the
+     time and forty characters for the idea come in under 240 (14 of the 18 sample tweets). The
+     time on a more crowded tweet, how long the release is on sale, and an edition line that
+     doesn't say "limited edition" are offered, to use only if they fit.
 
    `tools/eval_tweets.py` rewrites the brand and artist announcement tweets of all nine briefs, three
    samples each, on `claude-fable-5-2` and `claude-opus-5-5` at pinned effort, with V1's
@@ -301,6 +307,21 @@ Nothing reaches `main`, and so Render, until Tom says.
    - none over 240 where the floor allows;
    - at least four in five inside their target;
    - every checklist item kept.
+
+   Measured on 30 November (`intent/eval-tweets-2026-11-30.md`), with two drafts and every tweet
+   asked for its time and the release's own edition line: no run met the bar. `claude-fable-5-2` at
+   high effort had 23 of 54 drafts cut off at the rewrite's 4,000-token cap, and all 31 that came
+   back in band. `claude-opus-5-5` at medium had 44 of 54 in band and missed only on Robert Longo,
+   whose brief asked for his series twice (in the title and in the edition line), "limited edition"
+   and the draw's time, more than fits under 240: four drafts over 240 and five without "limited
+   edition". V1's prompt on `claude-fable-5-1` averaged 270 characters, with every draft that came
+   back over 240.
+
+   Measured again on 1 December, on `claude-opus-5-5` at medium, after the two changes above
+   (`intent/eval-tweets-2026-12-01.md`): 54 of 54 in band, none over 240, no checklist item
+   dropped; 31 stood on the first draft, 22 on the second and one on the third; and the time was
+   given on all 42 drafts that had to give it. `claude-fable-5-2` has not been measured again: its
+   cut-offs are a matter of the 4,000-token cap, which is unchanged.
 3. **The plan engine.** The mock counted 34 rows for Perry: 28 pieces to approve, two rows left to
    the writer, the writer's own email, nine rows changed by the agent, and three pairs of identical
    rows each approved once. Perry's plan in Notion now holds 82 rows, three of them scheduling and 47
@@ -341,11 +362,12 @@ Nothing reaches `main`, and so Render, until Tom says.
 ## Risks
 - **Tweets still too long, or a target some can't meet.**
   - A rewrite must keep the title or titles, the artist, "limited edition", the date, any beneficiary,
-    and the link, which X counts as 23. Estimated floors for the nine briefs run from about 115
+    and the link, which X counts as 23, and since 1 December the time wherever it leaves room for the
+    idea (step 2). Estimated floors for the nine briefs run from about 115
     characters to 185 (Dalí, with three titles).
   - The 180-220 band holds for most releases, and for the rest moves up from the floor, with the gauge
     saying why.
-  - A rewrite that fails twice can't fall back to the template, which is over 280, so the piece waits
+  - A rewrite whose every draft breaks a rule can't fall back to the template, which is over 280, so the piece waits
     for the writer to make it shorter or edit it. Approval stays blocked over 280.
 - **Checks too strict or too loose.** They are built from real examples. A tweak that fails twice
   falls back to the template's text with a note on the piece, never a silent change.
@@ -372,7 +394,7 @@ Nothing reaches `main`, and so Render, until Tom says.
   that:
   - a split tweet over 280, and a caption with a URL, are caught;
   - an invented name, or ten lifted words, in Claude's output are blocked;
-  - a rewrite that fails twice leaves approval blocked;
+  - a rewrite whose every draft breaks a rule leaves approval blocked;
   - Enter in the composer sends a message and never approves;
   - one row of a grouped pair can be edited on its own;
   - V2's saves never mark a V1 draft.

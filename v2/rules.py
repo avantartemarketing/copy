@@ -8,7 +8,8 @@ the writer's email. The checks that V1 kept only in its page (tool/copy-generato
 in brackets) are ported here too.
 
 A finding is {"rule", "severity", "message"}. "block" stops anything Claude wrote or tweaked from
-reaching the writer: it goes back once with the finding named, and is not shown if it fails again.
+reaching the writer: it goes back with the finding named (once; a tweet's rewrite, up to three
+times), and is not shown if it still fails.
 "warn" is shown and never blocks. The writer's own words run through the same rules and nothing
 blocks them; approving a piece with a "block" finding in it takes a second press that names it.
 """
@@ -24,6 +25,7 @@ from .provenance import TOKEN
 X_LIMIT = 280
 BAND = (180, 220)                 # what a rewritten tweet aims for, as X counts it
 CEILING = 240                     # what it may never pass, unless its must-haves force it
+ROOM = 40                         # what a rewrite keeps, in characters, for the idea from the story
 LIFT = 10                         # this many words in a row is a copied sentence, not a restatement (1340)
 
 # the page's own banned list (665); Claude is held to it and to validate.py's
@@ -288,7 +290,7 @@ def tweet_checklist(text, facts, blocks, orig, artist_tweet=False):
     date = d["close_date"] if d["draw"] else d["launch_date"]
     time = (d["close_time"] if d["draw"] else d["launch_time"]).replace(" UK time", "")
     out.append(item(True, has(date), f"Gives the {'closing' if d['draw'] else 'launch'} date, {date}"))
-    out.append(item(False, has(time), f"Gives the time, {time} UK time"))
+    out.append(item(tweet_needs_time(facts, blocks, orig, artist_tweet), has(time), f"Gives the time, {time} UK time"))
     if f["beneficiary"]:
         out.append(item(True, has(f["beneficiary"]), f"Names {f['beneficiary']}"))
     out.append(item(True, has(f["link"]), "Has the link"))
@@ -301,18 +303,55 @@ def tweet_checklist(text, facts, blocks, orig, artist_tweet=False):
     return out
 
 
-def tweet_floor(facts, blocks, orig, artist_tweet=False):
-    """The shortest tweet that still says what the checklist needs, as X counts it: the lead, the
-    titles, the edition, the artist, any beneficiary, the date and the link, joined as plainly as
-    a sentence allows. The idea from the story comes on top of this."""
+def tweet_edition(facts):
+    """The edition as a rewritten tweet must give it: the release's own line where that says
+    “limited edition”, which the checklist needs, and otherwise the plain form. A line that doesn't
+    say it (Robert Longo's “from his acclaimed 'Men in the Cities' series”, which also repeats his
+    title) is offered to the rewrite to use only if it fits, never asked for on top."""
+    f = D.tidy(facts)
+    phrase = f["edition_phrase"] or ""
+    return phrase if "limited edition" in phrase.lower() else f"a new limited edition {f['unit']}"
+
+
+def _must_haves_length(facts, blocks, orig, artist_tweet=False):
+    """What the checklist needs of every tweet, without the time, as X counts it: the lead, the titles,
+    the edition, the artist, any beneficiary, the date and the link, joined as plainly as a sentence
+    allows."""
     f, d = D.tidy(facts), D.derived(facts, blocks)
     mine = artist_tweet and not f["artist_voice"].startswith("third")
     date = d["close_date"] if d["draw"] else d["launch_date"]
-    parts = [tweet_lead(orig) or "Announcing", d["work"] + ",", f"a new limited edition {f['unit']}",
+    parts = [tweet_lead(orig) or "Announcing", d["work"] + ",", tweet_edition(facts),
              "with Avant Arte" if mine else f"by {f['artist']}",
              f"in support of {f['beneficiary']}." if f["beneficiary"] else "",
              ("Closes " if d["draw"] else "Launches ") + date + ":", f["link"] or "https://x.co/" + "x" * 12]
     return x_len(" ".join(p for p in parts if p))
+
+
+def tweet_time(facts, blocks):
+    """The launch or closing time as a tweet gives it (“14:00 UK time”), or "" if the release has none."""
+    d = D.derived(facts, blocks)
+    return (d["close_time"] if d["draw"] else d["launch_time"]) or ""
+
+
+def tweet_needs_time(facts, blocks, orig, artist_tweet=False):
+    """Whether a rewritten tweet must give the time: wherever the must-haves, the time and ROOM
+    characters for the idea still come in under the ceiling. A tweet more crowded than that (Robert
+    Longo's long title and beneficiary, Dalí's three titles) may leave the time out, and is offered
+    it to use only if it fits. Asked of every tweet, the time left Longo's no way under 240; asked of
+    none, two tweets in three dropped it though they had the room (measured on 1 December)."""
+    when = tweet_time(facts, blocks)
+    return bool(when) and _must_haves_length(facts, blocks, orig, artist_tweet) + x_len(f" at {when}") + ROOM <= CEILING
+
+
+def tweet_floor(facts, blocks, orig, artist_tweet=False):
+    """The shortest tweet that still says what the checklist needs of it, as X counts it: the
+    must-haves, and the time where this tweet must give it. These are all a rewrite is asked for
+    (agent.tweet_brief), so the floor counts what the brief requires; the idea from the story comes
+    on top of this."""
+    floor = _must_haves_length(facts, blocks, orig, artist_tweet)
+    if tweet_needs_time(facts, blocks, orig, artist_tweet):
+        floor += x_len(f" at {tweet_time(facts, blocks)}")
+    return floor
 
 
 def tweet_target(floor):
@@ -320,7 +359,7 @@ def tweet_target(floor):
     220 with 240 the ceiling, where the must-haves leave forty characters for the idea; otherwise
     the band moves up from the floor, and only a floor that leaves no room under 240 lifts the
     ceiling, never past X's 280."""
-    room = 40
+    room = ROOM
     if floor + room <= BAND[1]:
         return BAND[0], BAND[1], CEILING
     if floor + room <= CEILING:

@@ -10,7 +10,7 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
   `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  223 passed in 24s
+  234 passed in 24s
   e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```
@@ -20,6 +20,8 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Render a sample brief: `.venv/bin/python render.py briefs/<slug>.yaml all`
 - The tweet eval (live, costs money, needs `ANTHROPIC_API_KEY`): `.venv/bin/python tools/eval_tweets.py --out eval.md`;
   `--fake` runs the same plumbing on the fake Claude.
+- A real campaign end to end, writing nothing to Notion: `.venv/bin/python tools/dry_run.py "<campaign name>"`
+  (needs `NOTION_TOKEN` and `NOTION_DATABASE_ID`; `--fake` for the fake Claude).
 - Rebuild the fixtures: `.venv/bin/python tools/make_fixtures.py states`, and `rows`, which reads
   Notion and never writes.
 
@@ -48,4 +50,10 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Notion's campaign dates arrive as text, sometimes a Python dict's repr: take the first YYYY-MM-DD.
 - Python here may be newer than Render's 3.11: no syntax newer than 3.11.
 - Preact 11's `render` adds to what's in the container; `tool/v2/app.js` empties it first.
+- A Claude Code cloud session never sees `ANTHROPIC_API_KEY`, even when its environment sets it:
+  give the key there as `V2_ANTHROPIC_API_KEY`, which `v2/claude.py` reads after it.
+- A tweet's rewrite is asked only for what `rules.tweet_checklist` needs of that tweet, and
+  `rules.tweet_floor` counts the same list (the time only where `rules.tweet_needs_time` finds room).
+  Ask for more in `agent.tweet_brief` and a crowded tweet can't reach its target: offer it under
+  "ONLY IF IT FITS" instead.
 - The canvas CSS puts an email zone's labels outside it absolutely, so `.zone .er .x` needs `grid-column: 2`.

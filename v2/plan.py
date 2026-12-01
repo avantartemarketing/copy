@@ -312,7 +312,8 @@ def propose(pieces, state, claude, sources, lessons=(), parallel=True, memo=None
     voice   - on the artist's own channels, the story in the first person (one call for all of them);
     rewrite - a tweet over X's limit, written again short (one call each, run side by side);
     repetition and sense - found by rule, never on a rewritten tweet.
-    A rewrite that fails twice leaves the piece over the limit with its findings, for the writer.
+    A rewrite whose every draft breaks a rule leaves the piece over the limit with its findings, for
+    the writer.
     Claude's own errors (refused, cut off, unreachable) are recorded on the piece, not raised.
 
     `memo` keeps Claude's answers between runs ({"voiced": {for, text}, "rewrites": {piece id: {for,

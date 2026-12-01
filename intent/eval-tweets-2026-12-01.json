@@ -1,0 +1,1260 @@
+{
+ "summary": {
+  "claude-opus-5-5 (medium)": {
+   "drafts": 54,
+   "errors": 0,
+   "in_band": 54,
+   "over_ceiling": 0,
+   "over_x": 0,
+   "missed_checklist": 0,
+   "shown": 54,
+   "mean_length": 219,
+   "seconds": 153,
+   "cost_usd": 1.92
+  }
+ },
+ "drafts": [
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 216,
+    "floor": 148,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my latest collaboration with Avant Arte – ‘Self-Portrait Embroidery’, a new limited edition embroidery that pixelates my scarred, shaved head.\n\nLaunches 28 January at 14:00 UK time: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 216,
+    "floor": 148,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my latest collaboration with Avant Arte – ‘Self-Portrait Embroidery’, a new limited edition embroidery that pixelates my shaved, scarred head.\n\nLaunches 28 January at 14:00 UK time: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 216,
+    "floor": 148,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my latest collaboration with Avant Arte – ‘Self-Portrait Embroidery’, a new limited edition embroidery that pixelates my scarred, shaved head.\n\nLaunches 28 January at 14:00 UK time: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 220,
+    "floor": 145,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Self-Portrait Embroidery’, a new limited edition embroidery by Ai Weiwei (@aiww) that pixelates his image with the scar left by police brutality.\n\nLaunches 28 January at 14:00 UK time: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 215,
+    "floor": 145,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Self-Portrait Embroidery’, a new limited edition embroidery by Ai Weiwei (@aiww) that pixelates his scar from police brutality.\n\nLaunches 28 January at 14:00 UK time for one week: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "aiweiwei-embroidery-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 210,
+    "floor": 145,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Self-Portrait Embroidery’, a new limited edition embroidery by Ai Weiwei (@aiww) that pixelates his image, scarred by police brutality.\n\nLaunches 28 January at 14:00 UK time: https://avantarte.co/ai-weiwei-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 218,
+    "floor": 175,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, my new limited edition print that turns James Baldwin's words into abstraction.\n\nDraw closes 9 September at 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 219,
+    "floor": 175,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my collaboration with Avant Arte – ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, a new limited edition print of Baldwin's words.\n\nDraw closes 9 September, 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 220,
+    "floor": 175,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, my new limited edition print, which turns James Baldwin's words into abstraction.\n\nDraw closes 9 September at 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 216,
+    "floor": 174,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, a new limited edition print by Glenn Ligon that makes Baldwin's words abstract.\n\nDraw closes 9 September, 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 216,
+    "floor": 174,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, a new limited edition print by Glenn Ligon that makes Baldwin's words abstract.\n\nDraw closes 9 September, 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "glenn-ligon-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 218,
+    "floor": 174,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Untitled (White on White)’ and ‘Untitled (Black on Black)’, a new limited edition print by Glenn Ligon that renders Baldwin's words abstract.\n\nDraw closes 9 September, 17:00 UK time: https://avantarte.co/glennligon-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 216,
+    "floor": 178,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my collaboration with Avant Arte – ‘The Changeling’, a new limited edition silkscreen print of a digital-age child, in support of the Foundling Museum.\n\nOut 30 April, 14:00 UK time: https://avantarte.co/grayson-perry"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 218,
+    "floor": 178,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘The Changeling’, my new limited edition silkscreen print with Avant Arte, in support of the Foundling Museum, which reimagines folklore for the digital age.\n\n30 April, 14:00 UK time: https://avantarte.co/grayson-perry"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 211,
+    "floor": 178,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘The Changeling’, my new limited edition silkscreen print that reimagines folklore for the digital age, in support of the Foundling Museum.\n\nLaunches 30 April at 14:00 UK time: https://avantarte.co/grayson-perry"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 218,
+    "floor": 179,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘The Changeling’, a new limited edition silkscreen print by Grayson Perry that sets folklore in the digital age, in support of the Foundling Museum.\n\nLaunches 30 April, 14:00 UK time: https://avantarte.co/grayson-perry"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 218,
+    "floor": 179,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘The Changeling’, a new limited edition silkscreen print by Grayson Perry that sets folklore in the digital age, in support of the Foundling Museum.\n\nLaunches 30 April, 14:00 UK time: https://avantarte.co/grayson-perry"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "grayson-perry-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 219,
+    "floor": 179,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘The Changeling’, a new limited edition silkscreen print by Grayson Perry that shows how technology shapes youth, in support of the Foundling Museum.\n\nLaunches 30 April, 14:00 UK time: https://avantarte.co/grayson-perry"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 210,
+    "floor": 136,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my latest collaboration with Avant Arte – a new limited edition print from the Dream House series, which was shot inside an abandoned home.\n\nLaunches 30 June at 17:00 UK time: https://avantarte.co/gregory-crewdson-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 210,
+    "floor": 136,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my latest collaboration with Avant Arte – a new limited edition print from the Dream House series, which was shot inside an abandoned home.\n\nLaunches 30 June at 17:00 UK time: https://avantarte.co/gregory-crewdson-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 217,
+    "floor": 136,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my collaboration with Avant Arte – the Dream House series, a new limited edition print that turns suburban America into a psychological landscape.\n\nLaunches 30 June at 17:00 UK time: https://avantarte.co/gregory-crewdson-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 218,
+    "floor": 140,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing a new limited edition print by Gregory Crewdson from the Dream House series, which turns suburban America into a cinematic psychological landscape.\n\nLaunches 30 June at 17:00 UK time: https://avantarte.co/gregory-crewdson-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 218,
+    "floor": 140,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing a new limited edition print by Gregory Crewdson from the Dream House series, which turns suburban America into a cinematic psychological landscape.\n\nLaunches 30 June at 17:00 UK time: https://avantarte.co/gregory-crewdson-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "gregory-crewdson-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 219,
+    "floor": 140,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing a new limited edition print by Gregory Crewdson, from the Dream House series, which turns suburban America into a cinematic psychological landscape.\n\nLaunches 30 June at 17:00 UK time: https://avantarte.co/gregory-crewdson-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 206,
+    "floor": 125,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘I Love You’, my new limited edition print with Avant Arte, which comes in four colourways, the text changing colour across the quartet.\n\nLaunches 20 May at 17:00 UK time: https://avantarte.co/joel-mesler-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 216,
+    "floor": 125,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘I Love You’, my debut collaboration with Avant Arte: a new limited edition print in four colourways, the text changing colour across the quartet.\n\nLaunches 20 May at 17:00 UK time: https://avantarte.co/joel-mesler-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 217,
+    "floor": 125,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my debut collaboration with Avant Arte – ‘I Love You’, a new limited edition print in four colourways, the text changing colour across the quartet.\n\nLaunches 20 May at 17:00 UK time: https://avantarte.co/joel-mesler-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 204,
+    "floor": 124,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘I Love You’, a new limited edition print by Joel Mesler in four colourways, the text changing colour across the quartet.\n\nLaunches 20 May at 17:00 UK time for 48 hours: https://avantarte.co/joel-mesler-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 220,
+    "floor": 124,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘I Love You’, a new limited edition print by Joel Mesler that comes in four colourways, with the text changing colour across the quartet.\n\nLaunches 20 May at 17:00 UK time for 48 hours: https://avantarte.co/joel-mesler-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "joel-mesler-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 211,
+    "floor": 124,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘I Love You’, a new limited edition print by Joel Mesler in four colourways, the colour of the text changing across the quartet.\n\nLaunches 20 May at 17:00 UK time for 48 hours: https://avantarte.co/joel-mesler-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 209,
+    "floor": 137,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my latest collaboration with Avant Arte, ‘Portraits, 1952–2002’, a new limited edition print of four of my portraits across five decades.\n\nLaunches 14 April at 14:00 UK time: https://avantarte.co/lucianfreud-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 220,
+    "floor": 137,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Portraits, 1952–2002’, my collaboration with Avant Arte, a new limited edition print that brings together four of my portraits across five decades.\n\nLaunches 14 April at 14:00 UK time: https://avantarte.co/lucianfreud-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 208,
+    "floor": 137,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my latest collaboration with Avant Arte – ‘Portraits, 1952–2002’, a new limited edition print that brings together four of my portraits.\n\nLaunches 14 April at 14:00 UK time: https://avantarte.co/lucianfreud-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 215,
+    "floor": 137,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Portraits, 1952–2002’, a new limited edition print by Lucian Freud that brings together four works, from early intimacy to late self-scrutiny.\n\nLaunches 14 April at 14:00 UK time: https://avantarte.co/lucianfreud-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 215,
+    "floor": 137,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Portraits, 1952–2002’, a new limited edition print by Lucian Freud that brings together four works, from early intimacy to late self-scrutiny.\n\nLaunches 14 April at 14:00 UK time: https://avantarte.co/lucianfreud-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "lucian-freud-tl-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 220,
+    "floor": 137,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Portraits, 1952–2002’, a new limited edition print by Lucian Freud that gathers four works, from early intimacy to late self-scrutiny.\n\nLaunches 14 April at 14:00 UK time for 48 hours: https://avantarte.co/lucianfreud-2026"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 213,
+    "floor": 124,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my latest collaboration with Avant Arte – ‘Window’, a new limited edition print that sets my Comedian against hyper-realistic landscapes.\n\nDraw closes 20 February, 17:00 UK time: https://avantarte.co/maurizio-cattelan-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 213,
+    "floor": 124,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my collaboration with Avant Arte – ‘Window’, a new limited edition print that sets my duct-taped banana against natural landscapes.\n\nThe draw closes 20 February at 17:00 UK time: https://avantarte.co/maurizio-cattelan-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 217,
+    "floor": 124,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing my collaboration with Avant Arte – ‘Window’, a new limited edition print that sets my duct-taped banana against hyper-realistic landscapes.\n\nDraw closes 20 February at 17:00 UK time: https://avantarte.co/maurizio-cattelan-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 215,
+    "floor": 129,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Window’, a new limited edition print by Maurizio Cattelan that sets his duct-taped banana against hyper-realistic landscapes.\n\nCloses 20 February at 17:00 UK time. Enter the draw: https://avantarte.co/maurizio-cattelan-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 215,
+    "floor": 129,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Window’, a new limited edition print by Maurizio Cattelan that sets his duct-taped banana against hyper-realistic landscapes.\n\nCloses 20 February at 17:00 UK time. Enter the draw: https://avantarte.co/maurizio-cattelan-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "maurizio-cattelan-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 215,
+    "floor": 129,
+    "band": [
+     180,
+     220
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Window’, a new limited edition print by Maurizio Cattelan that sets his duct-taped banana against hyper-realistic landscapes.\n\nCloses 20 February at 17:00 UK time. Enter the draw: https://avantarte.co/maurizio-cattelan-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 235,
+    "floor": 194,
+    "band": [
+     214,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘Untitled (Sandy, from the series “Men in the Cities”)’, my new limited edition print with Avant Arte in support of Vote.org, the series’ second in silkscreen.\n\nDraw closes 29 September: https://avantarte.co/robert-longo"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 232,
+    "floor": 194,
+    "band": [
+     214,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘Untitled (Sandy, from the series “Men in the Cities”)’, my new limited edition print with Avant Arte in support of Vote.org, the series' second silkscreen.\n\nDraw closes 29 September: https://avantarte.co/robert-longo"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 230,
+    "floor": 194,
+    "band": [
+     214,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 3,
+    "tweet": "Announcing my collaboration with Avant Arte – ‘Untitled (Sandy, from the series “Men in the Cities”)’, a new limited edition silkscreen print in support of Vote.org.\n\nDraw closes 29 September: https://avantarte.co/robert-longo"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 231,
+    "floor": 194,
+    "band": [
+     214,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘Untitled (Sandy, from the series “Men in the Cities”)’, a new limited edition print by Robert Longo in support of Vote.org, the series' second silkscreen.\n\nDraw closes 29 September: https://avantarte.co/robert-longo"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 234,
+    "floor": 194,
+    "band": [
+     214,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘Untitled (Sandy, from the series “Men in the Cities”)’, a new limited edition print by Robert Longo in support of Vote.org, the series’ second in silkscreen.\n\nDraw closes 29 September: https://avantarte.co/robert-longo"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "robert-longo-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 239,
+    "floor": 194,
+    "band": [
+     214,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 2,
+    "tweet": "Announcing ‘Untitled (Sandy, from the series “Men in the Cities”)’, a new limited edition print by Robert Longo in support of Vote.org that is the series’ second silkscreen.\n\nDraw closes 29 September: https://avantarte.co/robert-longo"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 0,
+   "result": {
+    "length": 231,
+    "floor": 185,
+    "band": [
+     205,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘The Spectre of Sex Appeal’, ‘Millet's Architectonic Angelus’ and ‘The Phantom Cart’, my new limited edition print with Avant Arte, charged with dreams and desire.\n\nEnter the draw by 11 September: https://avantarte.co/salvadordaliestate-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 1,
+   "result": {
+    "length": 237,
+    "floor": 185,
+    "band": [
+     205,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my debut collaboration with Avant Arte – ‘The Spectre of Sex Appeal’, ‘Millet's Architectonic Angelus’ and ‘The Phantom Cart’, a new limited edition print charged with desire.\n\nDraw closes 11 September: https://avantarte.co/salvadordaliestate-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "artist",
+   "sample": 2,
+   "result": {
+    "length": 237,
+    "floor": 185,
+    "band": [
+     205,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing my debut collaboration with Avant Arte – ‘The Spectre of Sex Appeal’, ‘Millet's Architectonic Angelus’ and ‘The Phantom Cart’, a new limited edition print charged with desire.\n\nDraw closes 11 September: https://avantarte.co/salvadordaliestate-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 0,
+   "result": {
+    "length": 229,
+    "floor": 186,
+    "band": [
+     206,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘The Spectre of Sex Appeal’, ‘Millet's Architectonic Angelus’ and ‘The Phantom Cart’, a new limited edition print by Salvador Dalí, charged with erotic suggestion.\n\nThe draw closes 11 September: https://avantarte.co/salvadordaliestate-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 1,
+   "result": {
+    "length": 229,
+    "floor": 186,
+    "band": [
+     206,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘The Spectre of Sex Appeal’, ‘Millet's Architectonic Angelus’ and ‘The Phantom Cart’, a new limited edition print by Salvador Dalí that explores dreams and desire.\n\nThe draw closes 11 September: https://avantarte.co/salvadordaliestate-x"
+   },
+   "error": null
+  },
+  {
+   "run": "claude-opus-5-5 (medium)",
+   "brief": "salvador-dali-le-26",
+   "who": "brand",
+   "sample": 2,
+   "result": {
+    "length": 237,
+    "floor": 186,
+    "band": [
+     206,
+     240
+    ],
+    "ceiling": 240,
+    "in_band": true,
+    "over_ceiling": false,
+    "over_x": false,
+    "missed": [],
+    "shown": true,
+    "attempts": 1,
+    "tweet": "Announcing ‘The Spectre of Sex Appeal’, ‘Millet's Architectonic Angelus’ and ‘The Phantom Cart’, a new limited edition print by Salvador Dalí, charged with surreal and erotic suggestion.\n\nDraw closes 11 September: https://avantarte.co/salvadordaliestate-x"
+   },
+   "error": null
+  }
+ ]
+}

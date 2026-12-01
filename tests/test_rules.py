@@ -174,6 +174,23 @@ def test_a_rewrite_over_its_ceiling_goes_back():
     assert "tweet-ceiling" in rules_of(R.check_rewrite(long, PERRY["facts"], PERRY["blocks"], orig, sources()))
 
 
+def test_the_time_is_a_must_have_only_where_the_tweet_has_room_for_it():
+    """The must-haves, the time and forty characters for the idea must come in under 240. Perry's do;
+    Dalí's three titles don't, so his tweet may leave the time out, and its floor doesn't count it."""
+    orig = item(PERRY_BRIEF, "twitter-set", "announce")
+    dali_orig = item(brief_from_state(DALI), "twitter-set", "announce")
+    assert R.tweet_time(PERRY["facts"], PERRY["blocks"]) == "14:00 UK time"
+    assert R.tweet_needs_time(PERRY["facts"], PERRY["blocks"], orig)
+    assert not R.tweet_needs_time(DALI["facts"], DALI["blocks"], dali_orig)
+
+    def time_item(state, o):
+        return next(c for c in R.tweet_checklist("", state["facts"], state["blocks"], o) if c["text"].startswith("Gives the time"))
+    assert time_item(PERRY, orig)["need"] is True and time_item(DALI, dali_orig)["need"] is False
+    with_time = R.tweet_floor(PERRY["facts"], PERRY["blocks"], orig)
+    assert with_time + R.ROOM <= R.CEILING
+    assert R.tweet_floor(DALI["facts"], DALI["blocks"], dali_orig) + R.x_len(" at 14:00 UK time") + R.ROOM > R.CEILING
+
+
 def test_the_target_moves_up_only_where_the_must_haves_force_it():
     orig = item(PERRY_BRIEF, "twitter-set", "announce")
     assert R.tweet_target(R.tweet_floor(PERRY["facts"], PERRY["blocks"], orig)) == (180, 220, 240)

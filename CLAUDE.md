@@ -10,7 +10,7 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
   `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  225 passed in 24s
+  234 passed in 24s
   e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```
@@ -52,4 +52,8 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Preact 11's `render` adds to what's in the container; `tool/v2/app.js` empties it first.
 - A Claude Code cloud session never sees `ANTHROPIC_API_KEY`, even when its environment sets it:
   give the key there as `V2_ANTHROPIC_API_KEY`, which `v2/claude.py` reads after it.
+- A tweet's rewrite is asked only for what `rules.tweet_checklist` needs of that tweet, and
+  `rules.tweet_floor` counts the same list (the time only where `rules.tweet_needs_time` finds room).
+  Ask for more in `agent.tweet_brief` and a crowded tweet can't reach its target: offer it under
+  "ONLY IF IT FITS" instead.
 - The canvas CSS puts an email zone's labels outside it absolutely, so `.zone .er .x` needs `grid-column: 2`.

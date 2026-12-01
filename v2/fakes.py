@@ -170,19 +170,21 @@ def _versions(user):
 
 def _rewrite(user):
     import re
-    must = dict(re.findall(r"^- (The work|The edition|The artist|How to act): (.*)$", user, re.M))
+    must = dict(re.findall(r"^- (The work|The edition|The artist|How to act|The time): (.*)$", user, re.M))
     ben_line = re.search(r"^- In support of (.*)$", user, re.M)
     if ben_line:
         must["In support of"] = ben_line[1]
     lead = re.search(r"It begins “([^”]+)”", user)
     act = must.get("How to act", "")
     link = act.rsplit(" ", 1)[-1] if act else "https://avantarte.com"
-    date = re.search(r"(?:launches on|closing on) (\d{1,2} [A-Z][a-z]+) at (\d\d:\d\d UK time)", act)
+    day = re.search(r"(?:launches on|closing on) (\d{1,2} [A-Z][a-z]+)(?: at (\d\d:\d\d UK time))?", act)
+    at = (day and day[2]) or (re.match(r"\d\d:\d\d UK time", must.get("The time", "")) or [""])[0]
+    when = f"{day[1]} at {at}" if day and at else ""         # asked for, or offered only if it fits: the fake always gives it
     artist = must.get("The artist", "the artist").rstrip(".")
     who = "with Avant Arte" if artist == "in the first person" else f"by {artist}"
     ben = f" in support of {must['In support of'].rstrip('.')}" if "In support of" in must else ""
     first = f"{lead[1] if lead else 'Announcing'} {must.get('The work', 'the work').rstrip('.')}, {must.get('The edition', 'a new limited edition print').rstrip('.')} {who}{ben}, which turns a familiar story towards the present."
-    second = f"{'Closes' if 'draw' in act else 'Launches'} {date[1] + ' at ' + date[2] if date else ''}: {link}"
+    second = f"{'Closes' if 'draw' in act else 'Launches'} {when}: {link}"
     return {"tweet": first + "\n\n" + second}
 
 

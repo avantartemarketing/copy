@@ -432,6 +432,12 @@ Nothing reaches `main`, and so Render, until Tom says.
    results.
 
 Assumed unless Tom says otherwise:
+- Since 1 December, at Tom's word, the writer is not asked for the release's link, who signs the
+  early-access email, the early access code or the framing offer. The copy carries a stand-in for
+  whoever builds or schedules the piece: tweets end with `[link]`, counted as the 23 characters a link
+  takes; the code is 000-000; the email is signed Sam; and the framing sentence is always there, with
+  `[framing code]` and 10%. A release that already held one of these keeps it. The two dates in the
+  details form are date pickers.
 - V2 lives at `/v2` beside V1, and drafts saved by V1 don't open in V2 (intent question 6).
 - Every V2 release belongs to a campaign in Notion.
 - The email keeps its three parts and the card lines, and a paragraph added inside a part stays in

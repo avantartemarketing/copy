@@ -84,8 +84,7 @@ def main():
     v = client.post(f"/api/v2/c/{cid}/open").get_json()["view"]
     state["rev"] = v["rev"]
     f = v["facts"]
-    fill = {k: f[k] or placeholder for k, placeholder in (("edition_phrase", "a new limited edition print"),
-                                                          ("link", "https://avantarte.com/dry-run"), ("handle", "dryrun"))}
+    fill = {k: f[k] or placeholder for k, placeholder in (("edition_phrase", "a new limited edition print"), ("handle", "dryrun"))}
     step("details", "details.set", {"fields": fill})
     step("details confirmed", "details.confirm")
     page = page_for(camp["name"]) or {"description": f"{f['artist']} presents a new work, printed by hand in a small edition.",

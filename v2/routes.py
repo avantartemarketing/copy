@@ -107,11 +107,10 @@ class NoCalls:
 # ------------------------------------------------------------------ the view: the release as the page shows it
 FIELDS = [("artist", "Artist"), ("collab_with", "Collaboration with"), ("ordinal", "Which collaboration"), ("title_1", "Title"),
           ("artworks", "Works"), ("edition_phrase", "Edition phrase"), ("unit", "Unit"), ("mechanic", "Mechanic"),
-          ("window", "Window"), ("launch_at", "Opens"), ("closes_at", "Closes"), ("link", "Link"), ("handle", "Instagram"),
+          ("window", "Window"), ("launch_at", "Opens"), ("closes_at", "Closes"), ("handle", "Instagram"),
           ("x_handle", "X"), ("beneficiary", "In support of"), ("beneficiary_handle", "Its Instagram"),
           ("artist_voice", "The artist posts in"), ("made_at_mr", "Printed at Make-Ready"), ("quote", "The artist's words"),
-          ("bio", "Bio"), ("advisor", "Signed by"), ("early_access_code", "Early access code"), ("framing_code", "Framing code"),
-          ("framing_percent", "Framing discount")]
+          ("bio", "Bio")]
 
 
 def _marked(segments, base, text, label):
@@ -249,7 +248,7 @@ def apply(svc, state, action, args, who_, say=lambda s: None):
     w = RL.where(state)
     lessons = svc.all_lessons()
     if action == "details.set":
-        fields = {k: v for k, v in (args.get("fields") or {}).items() if k in D.DEFAULT_FACTS or k.startswith("title_")}
+        fields = {k: v for k, v in (args.get("fields") or {}).items() if (k in D.DEFAULT_FACTS and k not in D.HOUSE_KEYS) or k.startswith("title_")}
         state["facts"] = D.tidy({**state["facts"], **fields})
         RL.log(state, who_, "details", fields=sorted(fields))
     elif action == "details.read":

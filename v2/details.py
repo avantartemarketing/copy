@@ -16,6 +16,15 @@ DEFAULT_FACTS = {
     "f1": "Signed by the artist", "f2": "Individually numbered", "f3": "Free worldwide shipping", "f4": "", "f5": "",
     "quote": "", "bio": "",
 }
+# What the writer is never asked for (since 1 December): the release's link, the advisor who signs,
+# the early access code, and the framing offer. They are filled in when a piece is built or
+# scheduled, so the copy carries a stand-in: tweets end with LINK, the early access code is 000-000,
+# the advisor is Sam, and the framing offer is always there, with FRAMING_CODE for its code. A value
+# a release already holds (one started before then, or a fixture) is kept.
+LINK = "[link]"
+FRAMING_CODE = "[framing code]"
+HOUSE_KEYS = ("link", "advisor", "early_access_code", "framing_code", "framing_percent")
+
 # fields typed on one line: the page collapses their white space as they are typed (912-942)
 SINGLE_LINE = {"artist", "collab_with", "handle", "x_handle", "surname", "link", "series_name", "edition_phrase",
                "unit", "window", "beneficiary", "beneficiary_handle", "advisor", "early_access_code", "framing_code",
@@ -37,6 +46,8 @@ def tidy(facts):
     for k in SINGLE_LINE & out.keys():
         if isinstance(out[k], str):
             out[k] = re.sub(r"\s+", " ", out[k]).strip()
+    out["link"] = out["link"] or LINK
+    out["framing_code"] = out["framing_code"] or FRAMING_CODE
     return out
 
 

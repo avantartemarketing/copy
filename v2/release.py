@@ -18,7 +18,6 @@ The pieces' rules, from the plan and the Rules board:
 """
 import datetime
 
-from validate import x_len
 
 from . import details as D
 from . import lessons as L
@@ -88,7 +87,7 @@ def v1(state, rows=None):
     """The state V1's page would send for this release, for bridge.brief_from_state."""
     b = blocks(state)
     dates = PL.plan_dates(rows, state["facts"], state.get("shapes"), state.get("show_all")) if rows else {}
-    return {"facts": state["facts"], "blocks": b, "page": state["page"], "lead": state.get("lead", 0), "dates": dates,
+    return {"facts": D.tidy(state["facts"]), "blocks": b, "page": state["page"], "lead": state.get("lead", 0), "dates": dates,
             "opener": b["opener"] or D.opener_framed(state["facts"], b, state.get("lead", 0))}
 
 
@@ -196,8 +195,8 @@ def approve(state, proposed, piece_id, text_hash, who, confirm=()):
     if PL.hash_text(text) != text_hash:
         raise ActionError("This piece changed since you saw it. Look at it again before you approve it.")
     kind = kind_of(d["key"])
-    if kind == "tweet" and x_len(text) > R.X_LIMIT:
-        raise ActionError(f"This tweet is {x_len(text)} characters as X counts them, over X's limit of {R.X_LIMIT}. "
+    if kind == "tweet" and R.x_len(text) > R.X_LIMIT:
+        raise ActionError(f"This tweet is {R.x_len(text)} characters as X counts them, over X's limit of {R.X_LIMIT}. "
                           "Make it shorter before you approve it.")
     broken = R.introduced(d["proposed"], text, kind, sources(state)) if e.get("edit") else []
     if broken and not {f["rule"] for f in broken} <= set(confirm or ()):
@@ -252,7 +251,7 @@ def put_back(state, proposed, piece_id, to, who):
             raise ActionError("This piece has never been approved.")
         edit(state, proposed, piece_id, was, who)
         e = piece(state, piece_id)
-        over = kind_of(d["key"]) == "tweet" and x_len(was) > R.X_LIMIT
+        over = kind_of(d["key"]) == "tweet" and R.x_len(was) > R.X_LIMIT
         if PL.hash_text(current(e, d)) == PL.hash_text(was) and not over:
             e["approved"] = dict(e.get("previous") or {}, text=was, hash=PL.hash_text(was), by=who, at=now())
             e["status"], e["previous"] = "approved", None

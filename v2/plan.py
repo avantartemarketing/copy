@@ -12,7 +12,6 @@ import concurrent.futures
 
 from bridge import brief_from_state, split_set
 from render import render
-from validate import x_len
 
 from . import agent as A
 from . import details as D
@@ -351,7 +350,7 @@ def propose(pieces, state, claude, sources, lessons=(), parallel=True, memo=None
                     p["waiting"] = {"kind": "voice", "findings": failed}
     jobs, results = [], []
     for p in out:
-        if fam_of[p["id"]] not in TWEETS or x_len(p["proposed"]) <= R.X_LIMIT:
+        if fam_of[p["id"]] not in TWEETS or R.x_len(p["proposed"]) <= R.X_LIMIT:
             continue
         known = memo["rewrites"].get(p["id"]) or {}
         artist = fam_of[p["id"]] == "artist-twitter"
@@ -381,7 +380,7 @@ def propose(pieces, state, claude, sources, lessons=(), parallel=True, memo=None
             memo["rewrites"][p["id"]] = dict(memo["rewrites"].get(p["id"]) or {}, **{
                 "for": hash_text(p["proposed"]), "text": r["tweet"], "length": r["length"], "target": r["target"]})
             p["changes"].append({"kind": "rewrite", "before": p["proposed"], "after": r["tweet"], "length": r["length"],
-                                 "target": r["target"], "why": f"The templates make this tweet {x_len(p['proposed'])}, too long for X."})
+                                 "target": r["target"], "why": f"The templates make this tweet {R.x_len(p['proposed'])}, too long for X."})
             p["proposed"] = r["tweet"]
         else:
             p["waiting"] = {"kind": "rewrite", "findings": (r or {}).get("findings") or [R.finding("claude", err or "No rewrite.")],

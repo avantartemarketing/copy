@@ -35,8 +35,12 @@ async function main() {
     await p.goto(`${BASE}/v2/c/${CID}/grayson-perry`, { waitUntil: 'networkidle' });
     await p.getByRole('button', { name: 'Start this release' }).click(); await idle();
     await p.getByRole('button', { name: 'Open as a form' }).click();
-    for (const [label, value] of [['Edition phrase', perry.facts.edition_phrase], ['Link', perry.facts.link], ['Instagram', perry.facts.handle],
+    for (const [label, value] of [['Edition phrase', perry.facts.edition_phrase], ['Instagram', perry.facts.handle],
       ['In support of', perry.facts.beneficiary], ['Its Instagram', perry.facts.beneficiary_handle]]) await p.getByLabel(label, { exact: true }).fill(value);
+    for (const gone of ['Link', 'Signed by', 'Early access code', 'Framing code', 'Framing discount'])
+      if (await p.getByLabel(gone, { exact: true }).count()) fail(`the form still asks for ${gone}`);
+    for (const date of ['Opens', 'Closes'])
+      if (await p.getByLabel(date, { exact: true }).getAttribute('type') !== 'datetime-local') fail(`${date} is not a date picker`);
     await p.getByRole('button', { name: 'Keep these' }).click(); await idle();
     await p.locator('.wf').getByRole('button', { name: 'These are right' }).click(); await idle();
     await p.getByPlaceholder("Paste the product page's description").fill(perry.page.description);

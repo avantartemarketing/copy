@@ -7,7 +7,6 @@ to show. No skill can approve, write to Notion or reword a house line: none is g
 """
 import pathlib
 
-from validate import x_len
 
 from . import details as D
 from . import rules as R
@@ -62,7 +61,9 @@ def tweet_brief(orig, facts, blocks, artist_tweet=False, last=None, lessons=()):
     must.append("The artist: in the first person." if artist_tweet and first else f"The artist: {artist_x}.")
     if f["beneficiary"]:
         must.append(f"In support of {f['beneficiary']}.")
-    must.append(f"How to act: {act}, ending with this link exactly as given: {f['link']}")
+    must.append(f"How to act: {act}, ending with the link, which is put in when the tweet is scheduled: write its stand-in "
+                f"exactly as given, square brackets and all: {f['link']}" if f["link"] == D.LINK
+                else f"How to act: {act}, ending with this link exactly as given: {f['link']}")
     extra = [f"The time: {when}."] if when and not timed else []
     if not d["draw"] and f["window"]:
         extra.append(f"How long it is on sale: {f['window']}.")
@@ -72,7 +73,7 @@ def tweet_brief(orig, facts, blocks, artist_tweet=False, last=None, lessons=()):
                "work's title already says):\n" + "\n".join(f"- {m}" for m in extra) + "\n\n") if extra else ""
     spare_low, spare_high = max(0, low - floor), max(0, high - floor)
     spare = f"{spare_low} to {spare_high}" if spare_low >= 18 else f"up to {spare_high}"     # "1 to 41" tells nobody anything
-    text = (f"THE TWEET AS IT STANDS ({x_len(orig)} characters as X counts them; X's limit is {R.X_LIMIT}):\n{orig}\n\n"
+    text = (f"THE TWEET AS IT STANDS ({R.x_len(orig)} characters as X counts them; X's limit is {R.X_LIMIT}):\n{orig}\n\n"
             f"WHO IS SPEAKING: {who}\n\n"
             "IT MUST SAY:\n" + "\n".join(f"- {m}" for m in must) + "\n\n" + offered +
             f"LENGTH: aim for {low} to {high} characters as X counts them, and never more than {ceiling}. "
@@ -110,7 +111,7 @@ def rewrite_tweet(claude, orig, facts, blocks, sources, artist_tweet=False, last
                 raise
             break
         tweet = D.fix_dashes(str(answer.get("tweet") or "").strip())
-        n = x_len(tweet)
+        n = R.x_len(tweet)
         findings = R.check_rewrite(tweet, facts, blocks, orig, sources, artist_tweet)
         drafts.append({"tweet": tweet, "length": n, "findings": findings})
         if not R.blocking(findings) and n <= high:
@@ -194,10 +195,9 @@ def _data(obj):
 
 
 # ------------------------------------------------------------------ read_details
-DETAIL_KEYS = ["artist", "collab_with", "surname", "handle", "x_handle", "link", "artworks", "is_series", "series_name",
+DETAIL_KEYS = ["artist", "collab_with", "surname", "handle", "x_handle", "artworks", "is_series", "series_name",
                "edition_phrase", "unit", "made_at_mr", "mechanic", "window", "launch_at", "closes_at", "beneficiary",
-               "beneficiary_handle", "artist_voice", "quote", "bio", "ordinal", "advisor", "early_access_code",
-               "framing_code", "framing_percent"] + [f"title_{i}" for i in range(1, 8)]
+               "beneficiary_handle", "artist_voice", "quote", "bio", "ordinal"] + [f"title_{i}" for i in range(1, 8)]
 DETAILS_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["fields", "unclear"], "properties": {
     "fields": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["key", "value"],
                                           "properties": {"key": {"type": "string", "enum": DETAIL_KEYS}, "value": {"type": "string"}}}},
@@ -209,7 +209,7 @@ _CHOICES = {"is_series": ("yes", "no"), "made_at_mr": ("yes", "no"), "mechanic":
 def read_details(claude, reply, facts):
     """The writer's reply as detail fields, each checked for its form; what doesn't fit is said back."""
     import re
-    message = (f"THE DETAILS SO FAR:\n" + "\n".join(f"- {k}: {v}" for k, v in D.tidy(facts).items() if v not in ("", None))
+    message = (f"THE DETAILS SO FAR:\n" + "\n".join(f"- {k}: {v}" for k, v in D.tidy(facts).items() if v not in ("", None) and k not in D.HOUSE_KEYS)
                + f"\n\nWHAT THE WRITER TYPED:\n{reply}")
     answer = claude.ask("read_details", prompt("read_details"), message, DETAILS_SCHEMA, max_tokens=4000)
     fields, unclear = {}, list(answer.get("unclear") or [])

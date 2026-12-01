@@ -17,7 +17,8 @@ import re
 from difflib import SequenceMatcher
 
 import validate
-from validate import BANNED, CAPPED, HOUSE_PROPER, LOCKED_OK, LOCKED_OK_Q, x_len
+from validate import BANNED, CAPPED, HOUSE_PROPER, LOCKED_OK, LOCKED_OK_Q
+from validate import x_len as _x_len
 
 from . import details as D
 from .provenance import TOKEN
@@ -43,6 +44,11 @@ MAX_WORDS = {"opener": 35, "hook": 70, "making": 45, "card": 30, "qualifier": 10
 LINK_IN_BIO = re.compile(r"link in (our |my |the )?bio", re.I)
 # the labels an email's lines carry in the templates ("Subject:", "Kicker:", "CTA:")
 LABEL = re.compile(r"(?m)^(Subject|Preview|Kicker|Headline|CTA|Card|Quote):[ \t]*")
+
+
+def x_len(text):
+    """A tweet's length as X counts it, with the link's stand-in counted as the link it stands for (23)."""
+    return _x_len((text or "").replace(D.LINK, "https://x.co/" + "x" * 12))
 
 
 def finding(rule, message, severity="block"):

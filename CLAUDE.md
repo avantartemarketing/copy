@@ -10,7 +10,7 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
   `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  234 passed in 24s
+  241 passed in 24s
   e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```
@@ -56,4 +56,7 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
   `rules.tweet_floor` counts the same list (the time only where `rules.tweet_needs_time` finds room).
   Ask for more in `agent.tweet_brief` and a crowded tweet can't reach its target: offer it under
   "ONLY IF IT FITS" instead.
+- V2 never asks the writer for the link, the advisor, the early access code or the framing offer
+  (`details.HOUSE_KEYS`): the copy carries a stand-in (`[link]`, Sam, 000-000, `[framing code]`). Count a
+  tweet with `rules.x_len`, which counts `[link]` as the 23 a link takes; `validate.x_len` counts it as 6.
 - The canvas CSS puts an email zone's labels outside it absolutely, so `.zone .er .x` needs `grid-column: 2`.

@@ -18,7 +18,7 @@ textarea.ed:focus, input.ed:focus { outline: none; box-shadow: 0 0 0 3px var(--i
 .lent .band, .lent .cap, .lent .at { display: block; }
 .kvform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .kvform label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted, #6b6b6f); }
-.kvform label input, .kvform label select { font: inherit; font-size: 13.5px; color: var(--ink); border: 1px solid var(--border, #e5e5e8); border-radius: 6px; padding: 5px 8px; }
+.kvform label input, .kvform label select { font: inherit; font-size: 13.5px; color: var(--ink); border: 1px solid var(--border, #e5e5e8); border-radius: 6px; padding: 5px 8px; box-sizing: border-box; height: 33px; }
 .ixs { position: relative; }
 .ixr { cursor: pointer; }
 .ixr.cur { outline: 1px solid #c7cbf4; border-radius: 6px; }

@@ -4,7 +4,7 @@ import { useEffect, useState } from "preact/hooks";
 import { html, Agent, Me, Copy, Diff, Findings, longDay } from "./util.js";
 
 export const STAGE_NAMES = { details: "Details", descriptions: "Descriptions", versions: "Versions", email: "Email", debrief: "Debrief", plan: "Plan", done: "Written" };
-const NEEDED = ["artist", "title_1", "edition_phrase", "launch_at", "closes_at", "link", "handle"];
+const NEEDED = ["artist", "title_1", "edition_phrase", "launch_at", "closes_at", "handle"];
 const PARTS = [["opener", "Opener"], ["qualifier", "A few words after the frame"], ["hook", "Story"], ["making", "Production"]];
 
 const show = (f) => f.key === "launch_at" || f.key === "closes_at" ? longDay(f.value) : f.key === "mechanic" ? (f.value === "draw" ? "Draw" : "Timed") : String(f.value ?? "");
@@ -19,7 +19,8 @@ function DetailsCard({ rel, open }) {
       ${open ? html`<button class="sbtn quiet" onClick=${() => setForm(!form)}>${form ? "Close the form" : "Open as a form"}</button>` : null}</div>
     <div class="wb">${form ? html`<div class="kvform">${v.fields.map(f => html`<label>${f.label}
         ${f.key === "mechanic" ? html`<select value=${vals[f.key] ?? f.value} onChange=${e => setVals({ ...vals, [f.key]: e.target.value })}><option value="timed">Timed</option><option value="draw">Draw</option></select>`
-        : html`<input value=${vals[f.key] ?? f.value} placeholder=${f.key.endsWith("_at") ? "2026-04-30T14:00" : ""} onInput=${e => setVals({ ...vals, [f.key]: e.target.value })} />`}</label>`)}</div>
+        : f.key.endsWith("_at") ? html`<input type="datetime-local" value=${String(vals[f.key] ?? f.value ?? "").slice(0, 16)} onInput=${e => setVals({ ...vals, [f.key]: e.target.value })} />`
+        : html`<input value=${vals[f.key] ?? f.value} onInput=${e => setVals({ ...vals, [f.key]: e.target.value })} />`}</label>`)}</div>
         <div><button class="act" onClick=${save}>Keep these</button></div>`
       : html`<div class="kv2"><div>${fields.slice(0, half).map(f => html`<div class=${"kv" + (need.includes(f) ? " need" : "")}><span class="l">${f.label}</span><span class="v">${show(f) || (need.includes(f) ? "Needed" : "–")}</span></div>`)}</div>
         <div>${fields.slice(half).map(f => html`<div class=${"kv" + (need.includes(f) ? " need" : "")}><span class="l">${f.label}</span><span class="v">${show(f) || (need.includes(f) ? "Needed" : "–")}</span></div>`)}</div></div>`}</div>

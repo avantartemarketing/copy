@@ -28,7 +28,7 @@ async function main() {
     const errors = [];
     p.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     p.on('pageerror', e => errors.push(String(e)));
-    const idle = async () => { await p.waitForFunction(() => !document.querySelector('[role=status]'), null, { timeout: 60000 }); await sleep(150); };
+    const idle = async () => { await sleep(120); await p.waitForFunction(() => !document.querySelector('[data-busy]') && !document.querySelector('[role=status]') && !document.querySelector('[data-typing]'), null, { timeout: 60000 }); await sleep(150); };
     const view = async () => (await (await fetch(`${BASE}/api/v2/c/${CID}`)).json()).view;
     const pinned = async () => (await p.locator('.pinbar > span').nth(1).innerText());
 
@@ -37,10 +37,10 @@ async function main() {
     // the details, a section at a time: what is missing is asked for one thing at a time and answered in the chat
     const ask = async () => (await p.locator('.say.ask').last().innerText());
     const answer = async (text) => { await p.getByLabel('Message the agent').fill(text); await p.keyboard.press('Enter'); await idle(); };
-    const right = async (name = "That's right") => { await p.locator('.wf').getByRole('button', { name }).click(); await idle(); };
+    const right = async (name = "That's right") => { await p.locator('.choices').getByRole('button', { name }).click(); await idle(); };
     const current = async () => (await view()).details.current;
     if (await current() !== 'artist' || !/Instagram handle\?$/.test(await ask())) fail(`the details did not start by asking for the handle: ${await ask()}`);
-    if (await p.locator('.wf .act').isEnabled()) fail('a section with something missing could be confirmed');
+    if (await p.locator('.choices .act').count()) fail('a section with something missing could be confirmed');
     await answer('@' + perry.facts.handle);
     if ((await view()).facts.handle !== perry.facts.handle || await ask() !== 'Is that right?') fail('the handle typed in the chat was not kept');
     await right();
@@ -57,7 +57,7 @@ async function main() {
       if (await p.getByLabel(date, { exact: true }).getAttribute('type') !== 'datetime-local') fail(`${date} is not a date picker`);
     await p.getByRole('button', { name: 'Close the form' }).click();
     await right();
-    if (await current() !== 'support' || !(await p.locator('.wf').getByRole('button', { name: 'No one' }).count())) fail('the last section did not offer “No one”');
+    if (await current() !== 'support' || !(await p.locator('.choices').getByRole('button', { name: 'No one' }).count())) fail('the last section did not offer “No one”');
     await p.getByRole('button', { name: 'Open as a form' }).click();
     for (const [label, value] of [['In support of', perry.facts.beneficiary], ['Its Instagram', perry.facts.beneficiary_handle]]) await p.getByLabel(label, { exact: true }).fill(value);
     await p.getByRole('button', { name: 'Keep these' }).click(); await idle();

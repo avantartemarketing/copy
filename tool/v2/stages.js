@@ -1,7 +1,7 @@
 // The conversation up to the plan: the details, the product descriptions, the versions, the email as an
 // email, and the debrief that turns the writer's reasons into lessons.
-import { useEffect, useState } from "preact/hooks";
-import { html, Agent, Me, Copy, Diff, Findings, longDay } from "./util.js";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { html, Agent, Me, Say, Copy, Diff, Findings, longDay, isSettled } from "./util.js";
 
 export const STAGE_NAMES = { details: "Details", descriptions: "Descriptions", versions: "Versions", email: "Email", debrief: "Debrief", plan: "Plan", done: "Written" };
 const PARTS = [["opener", "Opener"], ["qualifier", "A few words after the frame"], ["hook", "Story"], ["making", "Production"]];
@@ -40,37 +40,51 @@ function Field({ f, vals, setVals }) {
     : html`<input value=${value} onInput=${set} />`}</label>`;
 }
 
+// a value in a card; one that has just changed is lit for a moment, so the eye finds what the answer filled in
+function Val({ text, changed }) { const lit = useRef(changed && isSettled()); return html`<span class=${"v" + (lit.current ? " lit" : "")}>${text}</span>`; }
+
 function SectionCard({ rel, sec, current }) {
   const v = rel.view, [form, setForm] = useState(false), [vals, setVals] = useState({});
+  const born = useRef(false); useEffect(() => { born.current = true; }, []);        // a value is lit when it changes, not when its card first appears
   const shown = sec.fields.filter(f => (f.key !== "bio" && f.key !== "quote") || String(f.value || "").trim());
   const need = (f) => sec.missing.includes(f.key);
   const save = async () => { const changed = Object.fromEntries(Object.entries(vals).filter(([k, x]) => x !== v.facts[k])); if (Object.keys(changed).length) await rel.act("details.set", { fields: changed }).catch(() => {}); setForm(false); setVals({}); };
-  const none = sec.key === "support" && !sec.fields.some(f => String(f.value || "").trim());
+  const text = (f) => need(f) ? (String(f.value || "").trim() ? `${show(f)} · needed` : "Needed") : show(f) || "–";
   return html`<section class=${"wcard sec" + (current ? "" : " past")} data-section=${sec.key}><div class="wh">${sec.label}
       ${sec.missing.length ? html`<span class="loz warm">${sec.missing.length} to fill</span>` : sec.done ? html`<span class="loz good"><span class="dot"></span>Confirmed</span>` : null}<span class="sp"></span>
       ${current ? html`<button class="sbtn quiet" onClick=${() => setForm(!form)}>${form ? "Close the form" : "Open as a form"}</button>`
       : v.stage === "details" ? html`<button class="sbtn quiet" disabled=${!!rel.busy} onClick=${() => rel.act("details.reopen", { section: sec.key }).catch(() => {})}>Change</button>` : null}</div>
     <div class="wb">${form && current ? html`<div class="kvform">${sec.fields.map(f => html`<${Field} f=${f} vals=${vals} setVals=${setVals} />`)}</div>
         <div><button class="act" onClick=${save}>Keep these</button></div>`
-      : html`<div class="kv2">${shown.map(f => html`<div class=${"kv" + (need(f) ? " need" : "")}><span class="l">${f.label}</span><span class="v">${need(f) ? (String(f.value || "").trim() ? `${show(f)} · needed` : "Needed") : show(f) || "–"}</span></div>`)}</div>`}</div>
-    ${current && !form ? html`<div class="wf"><span class="small">${sec.missing.length ? "Type your answer below, or open the form." : none ? "Say who below, or open the form." : "Tell me what to change below, or open the form."}</span><span class="sp"></span>
-      <button class=${"act" + (sec.missing.length ? " off" : "")} disabled=${!!sec.missing.length || !!rel.busy} onClick=${() => rel.act("details.confirm", { section: sec.key }).catch(() => {})}>${none ? "No one" : "That's right"}</button></div>` : null}
+      : html`<div class="kv2">${shown.map(f => html`<div class=${"kv" + (need(f) ? " need" : "")} key=${f.key}><span class="l">${f.label}</span><${Val} key=${text(f)} text=${text(f)} changed=${born.current} /></div>`)}</div>`}</div>
   </section>`;
 }
 
+// The details as one conversation. Each turn has a key that stays the same as it moves from "being asked"
+// to "asked and answered", so nothing is drawn twice: the question stays where it was, and the answer
+// the writer has just sent stays where they saw it appear.
 function Details({ rel }) {
   const v = rel.view, d = v.details, at = d.sections.findIndex(x => x.key === d.current);
   const upTo = d.sections.slice(0, at < 0 ? d.sections.length : at + 1);
-  const said = (key) => (v.thread || []).filter(t => t.stage === "details" && t.section === key);
-  // the newest turn comes into view: the next question, or the next section
-  useEffect(() => { const e = document.querySelector(".thread .ask"); if (e && e.scrollIntoView) e.scrollIntoView({ block: "end", behavior: "smooth" }); },
-    [d.current, d.ask && d.ask.key, (v.thread || []).length, !!rel.busy]);
-  return upTo.map((sec, i) => { const current = sec.key === d.current; return html`
-    <${Agent}><p class="say">${i === 0 ? `${v.campaign.name}. I've taken what I can from the campaign in Notion. We'll go through the details a section at a time, starting with the artist.` : INTRO[sec.key]}</p>
-      <${SectionCard} rel=${rel} sec=${sec} current=${current} /></${Agent}>
-    ${said(sec.key).map(t => t.who === "me" ? html`<${Me}>${t.text}</${Me}>` : html`<${Agent}><p class="say">${t.text}</p></${Agent}>`)}
-    ${current && !rel.busy ? html`<${Agent}><p class="say ask">${d.ask ? d.ask.question : sec.key === "support" ? "Say who, or that it's no one." : "Is that right?"}</p></${Agent}>` : null}
-    ${sec.done ? html`<${Me}>${sec.key === "support" && !sec.fields.some(f => String(f.value || "").trim()) ? "No one." : "That's right."}</${Me}>` : null}`; });
+  const out = [];
+  for (const [i, sec] of upTo.entries()) {
+    const current = sec.key === d.current, k = sec.key;
+    const none = k === "support" && !sec.fields.some(f => String(f.value || "").trim());
+    const seen = {}, nth = (t) => (seen[t] = (seen[t] || 0) + 1);
+    let mine = 0;
+    out.push(html`<${Agent} key=${"i:" + k}><${Say} text=${i === 0 ? `${v.campaign.name}. I've taken what I can from the campaign in Notion. We'll go through the details a section at a time, starting with the artist.` : INTRO[k]} />
+      <${SectionCard} rel=${rel} sec=${sec} current=${current} /></${Agent}>`);
+    for (const t of (v.thread || []).filter(t => t.stage === "details" && t.section === k))
+      out.push(t.who === "me" ? html`<${Me} key=${`m:${k}:${mine++}`}>${t.text}</${Me}>` : html`<${Agent} key=${`a:${k}:${t.text}:${nth(t.text)}`}><${Say} text=${t.text} /></${Agent}>`);
+    const ask = current && d.ask ? d.ask.question : none ? "Say who it supports, or tell me it's no one." : "Is that right?";
+    const go = (action, args, say) => () => rel.act(action, args, { say }).catch(() => {});
+    out.push(html`<${Agent} key=${`a:${k}:${ask}:${nth(ask)}`}><${Say} text=${ask} cls=${current ? "ask" : ""} />
+      ${!current || rel.busy ? null : d.ask ? (d.ask.stand_in ? html`<div class="choices"><button class="sbtn" onClick=${go("details.keep", { key: d.ask.key }, `Leave it as ${d.ask.stand_in} for now.`)}>Leave it as ${d.ask.stand_in} for now</button></div>` : null)
+        : html`<div class="choices"><button class="act" onClick=${go("details.confirm", { section: k }, none ? "No one." : "That's right.")}>${none ? "No one" : "That's right"}</button></div>`}</${Agent}>`);
+    if (sec.done) out.push(html`<${Me} key=${`m:${k}:${mine}`}>${none ? "No one." : "That's right."}</${Me}>`);
+    else if (current && rel.pending) out.push(html`<${Me} key=${`m:${k}:${mine}`} pending>${rel.pending}</${Me}>`);
+  }
+  return out;
 }
 
 function Descriptions({ rel, open }) {
@@ -100,7 +114,7 @@ function Version({ rel, x, chosen, open }) {
 
 function Versions({ rel, open }) {
   const v = rel.view, [angle, setAngle] = useState("");
-  return html`<${Agent}><p class="say">${v.versions.length ? `${v.versions.length === 3 ? "Three versions" : v.versions.length + " versions"}, each a different way in. They are written from the details and the product descriptions only, and each has passed the house's rules.` : "None of the versions passed the rules. Ask for three more."}</p>
+  return html`<${Agent}><${Say} text=${v.versions.length ? `${v.versions.length === 3 ? "Three versions" : v.versions.length + " versions"}, each a different way in. They are written from the details and the product descriptions only, and each has passed the house's rules.` : "None of the versions passed the rules. Ask for three more."} />
     ${v.versions.map(x => html`<${Version} rel=${rel} x=${x} chosen=${v.chosen === x.id} open=${open} />`)}
     ${open ? html`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="sbtn" disabled=${!!rel.busy} onClick=${() => rel.act("versions.more").catch(() => {})}>Three more</button>
@@ -118,7 +132,7 @@ function Email({ rel, open }) {
     try { await rel.act("email.done", { confirm: c || [] }); setConfirm(null); }
     catch (e) { if (e.findings) setConfirm(e.findings); }
   };
-  return html`<${Agent}><p class="say">${open ? "Here it is as the email. The parts that are yours are open to edit; the rest the templates fill in from the details." : "The email, as you finished it."}</p>
+  return html`<${Agent}><${Say} text=${open ? "Here it is as the email. The parts that are yours are open to edit; the rest the templates fill in from the details." : "The email, as you finished it."} />
     <article class="sheet" aria-label="The announcement email"><div class="zone" aria-label="Yours to write">${keys.map(([k, label]) => html`<div class="er mine"><span class="g">${label}</span>
       <span class="x">${open ? html`<textarea class="ed" rows=${k === "qualifier" ? 1 : 3} value=${vals[k] ?? b[k]} onInput=${e => setVals({ ...vals, [k]: e.target.value })} onBlur=${() => save(k)}
         placeholder=${k === "opener" && !b.opener ? "Blank: the house's frame opens the email" : k === "qualifier" ? "Blank, or a few words after the edition phrase" : ""}></textarea>
@@ -132,7 +146,7 @@ function Change({ rel, c, i, open }) {
   const label = c.part === "hook" ? "Story" : c.part === "making" ? "Production" : c.part.replace("_", " ").replace(/^./, s => s.toUpperCase());
   return html`<section class="wcard" aria-label=${"Your change to the " + label.toLowerCase()}><div class="wh">${label}<span class="n">${c.status === "skipped" ? "no reason given" : ""}</span></div>
       <div class="wb"><${Diff} was=${c.was} now=${c.now} /></div></section>
-    ${c.reason ? html`<p class="say">${c.reason}</p>` : c.question ? html`<p class="say">${c.question}</p>` : null}
+    ${c.reason ? html`<${Say} text=${c.reason} />` : c.question ? html`<${Say} text=${c.question} />` : null}
     ${open && c.status === "open" ? html`<div style="display:flex;gap:8px"><input class="ed" style="flex:1" placeholder="Why you changed it" value=${reason} onInput=${e => setReason(e.target.value)} />
       <button class="sbtn" disabled=${!(reason.trim() || c.reason) || !!rel.busy} onClick=${() => rel.act("debrief.answer", { i, reason: reason || c.reason }).catch(() => {})}>${reason.trim() ? "Tell the agent" : "That's it"}</button>
       <button class="sbtn quiet" onClick=${() => rel.act("debrief.skip", { i }).catch(() => {})}>Skip</button></div>` : null}
@@ -146,7 +160,7 @@ function Change({ rel, c, i, open }) {
 
 function Debrief({ rel, open }) {
   const v = rel.view, all = v.debrief || [], left = all.filter(c => c.status === "open" || c.draft);
-  return html`<${Agent}><p class="say">${all.length === 1 ? "You changed one thing in my draft. Why you changed it is what I learn from, for every writer." : `You changed ${all.length} things in my draft. Why you changed them is what I learn from, for every writer.`}</p>
+  return html`<${Agent}><${Say} text=${all.length === 1 ? "You changed one thing in my draft. Why you changed it is what I learn from, for every writer." : `You changed ${all.length} things in my draft. Why you changed them is what I learn from, for every writer.`} />
     ${all.map((c, i) => html`<${Change} rel=${rel} c=${c} i=${i} open=${open} />`)}
     ${open ? html`<div><button class=${"act" + (left.length ? " off" : "")} disabled=${!!rel.busy} onClick=${() => rel.act("debrief.done").catch(() => {})}>${left.length ? "Go on to the plan anyway" : "Go on to the plan"}</button></div>` : null}</${Agent}>`;
 }
@@ -155,18 +169,16 @@ export function Stages({ rel, setReplies }) {
   const v = rel.view, s = v.stage;
   const past = (k) => ["details", "descriptions", "versions", "email", "debrief", "plan", "done"].indexOf(s) > ["details", "descriptions", "versions", "email", "debrief", "plan", "done"].indexOf(k);
   useEffect(() => {
-    const d = v.details, cur = d.sections.find(x => x.key === d.current);
-    const r = { details: !cur ? [] : d.ask ? (d.ask.stand_in ? [{ label: `Leave it as ${d.ask.stand_in} for now`, do: () => rel.act("details.keep", { key: d.ask.key }).catch(() => {}) }] : [])
-        : [{ label: cur.key === "support" && !cur.fields.some(f => String(f.value || "").trim()) ? "No one" : "That's right", do: () => rel.act("details.confirm", { section: cur.key }).catch(() => {}) }],
+    const r = { details: [],
       versions: [{ label: "Three more", do: () => rel.act("versions.more").catch(() => {}) }, { label: "I'll write it myself", do: () => rel.act("versions.choose", { id: "own" }).catch(() => {}) }],
       debrief: [{ label: "Go on to the plan", do: () => rel.act("debrief.done").catch(() => {}) }] }[s];
     if (s !== "plan" && s !== "done") setReplies(r || []);
-  }, [s, v.details.current, v.details.ask && v.details.ask.key]);
+  }, [s]);
   useEffect(() => { if (s === "plan" && !v.built_at && !rel.busy) rel.act("plan.build", {}).catch(() => {}); }, [s, !!v.built_at]);
   return html`
     ${s === "details" ? html`<${Details} rel=${rel} />` : html`<${Agent}><p class="say">${v.campaign.name}. The details, from the campaign in Notion and from you:</p>
       <${DetailsCard} rel=${rel} open=${false} /></${Agent}>`}
-    ${s !== "details" ? html`<${Me}>These are right.</${Me}><${Agent}><p class="say">${s === "descriptions" ? "Now the product descriptions: paste each work's page as it is, and I'll write the email from them and the details." : "The product descriptions:"}</p>
+    ${s !== "details" ? html`<${Me}>These are right.</${Me}><${Agent}><${Say} text=${s === "descriptions" ? "Now the product descriptions: paste each work's page as it is, and I'll write the email from them and the details." : "The product descriptions:"} />
       <${Descriptions} rel=${rel} open=${s === "descriptions"} /></${Agent}>` : null}
     ${v.versions && v.versions.length && (s === "versions" || past("versions")) ? html`<${Versions} rel=${rel} open=${s === "versions"} />` : null}
     ${v.chosen && (s === "email" || past("email")) ? html`<${Me}>${v.chosen === "own" ? "I'll write it myself." : `I'll work with ${(v.versions.find(x => x.id === v.chosen) || {}).label}.`}</${Me}><${Email} rel=${rel} open=${s === "email"} />` : null}

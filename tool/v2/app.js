@@ -6,7 +6,7 @@ import * as api from "./api.js";
 import { Learned, Rules } from "./pages.js";
 import { Review, Pinbar } from "./review.js";
 import { Stages, STAGE_NAMES } from "./stages.js";
-import { html, Agent, Me, Spark, Status, day, slug } from "./util.js";
+import { html, Agent, Me, Say, Spark, Status, day, slug, settle, follow } from "./util.js";
 
 const route = () => {
   const p = location.pathname.replace(/\/+$/, "");
@@ -41,7 +41,7 @@ function Sidenav({ r, camps }) {
 
 function Home({ camps, error }) {
   return html`<main class="page chat"><div class="phead"><span class="name">The agent</span><span class="sp"></span></div>
-    <div class="thread"><${Agent}><p class="say">Which release are you writing? Pick it from the campaigns in Notion, and we'll start from its details.</p>
+    <div class="thread"><${Agent}><${Say} text="Which release are you writing? Pick it from the campaigns in Notion, and we'll start from its details." />
       ${error ? html`<p class="err">${error}</p>` : !camps ? html`<p class="small">Reading the campaigns…</p>` : html`<div class="home-list">
         ${camps.filter(c => c.group !== "written").concat(camps.filter(c => c.group === "written").slice(0, 8)).map(c => {
           const path = `/v2/c/${c.id}/${slug(c.name)}`;
@@ -51,24 +51,29 @@ function Home({ camps, error }) {
 
 // ------------------------------------------------------------------ one release
 function useRelease(cid) {
-  const [st, setSt] = useState({ view: undefined, campaign: null, error: null, status: [], busy: false, note: null });
+  const blank = { view: undefined, campaign: null, error: null, status: [], busy: false, note: null, pending: null, slow: false };
+  const [st, setSt] = useState(blank);
   const ref = useRef(st); ref.current = st;
   const load = async () => {
     try { const r = await api.get(`/api/v2/c/${cid}`); setSt(s => ({ ...s, view: r.view, campaign: r.campaign || (r.view && r.view.campaign), error: null })); }
     catch (e) { setSt(s => ({ ...s, error: e.message })); }
+    setTimeout(() => settle(true), 400);               // from here on, what the agent says is new, and is written out
   };
-  useEffect(() => { setSt({ view: undefined, campaign: null, error: null, status: [], busy: false, note: null }); load(); }, [cid]);
+  useEffect(() => { settle(false); setSt(blank); load(); }, [cid]);
+  // opts.say: the writer's words for this press, shown at once and until the server has them
   const act = async (action, args, opts = {}) => {
-    setSt(s => ({ ...s, busy: action, status: [], note: null, error: null }));
+    setSt(s => ({ ...s, busy: action, status: [], note: null, error: null, pending: opts.say || null, slow: false }));
+    if (opts.say) follow(true);
+    const waiting = setTimeout(() => setSt(s => (s.busy ? { ...s, slow: true } : s)), 350);   // a quick press never flashes "Working…"
     try {
       const r = await api.act(cid, () => ref.current.view.rev, action, args, (line) => setSt(s => ({ ...s, status: [...s.status, line] })));
-      setSt(s => ({ ...s, view: r.view, busy: false, status: [] }));
+      setSt(s => ({ ...s, view: r.view, busy: false, status: [], pending: null, slow: false }));
       return r;
     } catch (e) {
-      if (e.conflict) { await load(); setSt(s => ({ ...s, busy: false, note: e.message })); }
-      else setSt(s => ({ ...s, busy: false, status: [], error: opts.quiet ? s.error : e.message }));
+      if (e.conflict) { await load(); setSt(s => ({ ...s, busy: false, note: e.message, pending: null, slow: false })); }
+      else setSt(s => ({ ...s, busy: false, status: [], pending: null, slow: false, error: opts.quiet ? s.error : e.message }));
       throw e;
-    }
+    } finally { clearTimeout(waiting); }
   };
   const open = async () => { try { const r = await api.post(`/api/v2/c/${cid}/open`); setSt(s => ({ ...s, view: r.view })); } catch (e) { setSt(s => ({ ...s, error: e.message })); } };
   return { ...st, act, open, reload: load };
@@ -85,20 +90,23 @@ function Steps({ stage }) {
 
 function Composer({ rel, pieceId, replies }) {
   const [text, setText] = useState("");
+  const box = useRef(null);
+  useEffect(() => { const e = box.current; if (e) { e.style.height = "auto"; e.style.height = Math.min(e.scrollHeight, 180) + "px"; } }, [text]);
   const send = async () => {
     const t = text.trim(); if (!t || rel.busy) return;
     setText("");
     try {
-      if (rel.view.stage === "details") await rel.act("details.read", { reply: t });   // what's typed here is details
-      else await rel.act("say", { text: t, piece: pieceId });
-    } catch (_) {}
+      if (rel.view.stage === "details") await rel.act("details.read", { reply: t }, { say: t });   // what's typed here is details
+      else await rel.act("say", { text: t, piece: pieceId }, { say: t });
+    } catch (_) { setText(t); }
+    if (box.current) box.current.focus();
   };
   return html`<div class="composer">
     ${replies && replies.length ? html`<div class="replies">${replies.map(r => html`<button class=${"pillb" + (r.on ? " on" : "")} onClick=${r.do} disabled=${!!rel.busy}>${r.label}</button>`)}</div>` : null}
-    <div class="cbox"><textarea rows="1" aria-label="Message the agent" placeholder=${rel.view.stage === "details" ? "Type your answer, or tell me what to change" : "Ask about this, or tell me what to change"} value=${text}
+    <div class="cbox"><textarea ref=${box} rows="1" aria-label="Message the agent" placeholder=${rel.view.stage === "details" ? "Type your answer, or tell me what to change" : "Ask about this, or tell me what to change"} value=${text}
         onInput=${e => setText(e.target.value)} onKeyDown=${e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); send(); } }}></textarea>
       <div class="cf"><a href="/v2/rules" onClick=${link("/v2/rules")}>The agent works within the rules, whatever you ask</a><span class="sp"></span>
-        <button class=${"sendr" + (text.trim() ? "" : " off")} aria-label="Send" onClick=${send}><svg class="ic" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 11.5v-9M3.5 6 7 2.5 10.5 6"></path></svg></button></div></div>
+        <button class=${"sendr" + (text.trim() && !rel.busy ? "" : " off")} aria-label="Send" onClick=${send}><svg class="ic" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 11.5v-9M3.5 6 7 2.5 10.5 6"></path></svg></button></div></div>
   </div>`;
 }
 
@@ -107,7 +115,7 @@ function Exchanges({ rel, stage }) {
   const items = stage === "details" ? [] : (rel.view.thread || []).filter(t => t.stage === stage);   // the details' are drawn in their sections
   const label = { "details.confirm": "Confirm the details", "versions.suggest": "Write three versions", "versions.more": "Three more versions",
     "email.done": "Finish the email", "debrief.done": "Go on to the plan" };
-  return items.map((t, i) => t.who === "me" ? html`<${Me}>${t.text}</${Me}>` : html`<${Agent}><p class="say">${t.text || "…"}</p>
+  return items.map((t, i) => t.who === "me" ? html`<${Me}>${t.text}</${Me}>` : html`<${Agent}><${Say} text=${t.text || "…"} />
     ${t.kind === "action" && label[t.action] && i === items.length - 1 ? html`<div><button class="sbtn" onClick=${() => rel.act(t.action, {}).catch(() => {})}>${label[t.action]}</button></div>` : null}</${Agent}>`);
 }
 
@@ -116,10 +124,14 @@ function Release({ cid }) {
   const [replies, setReplies] = useState([]);
   const [pieceId, setPieceId] = useState(null);
   const v = rel.view;
+  // keep to the newest turn up to the plan, which the writer moves through by its own strip and list
+  const early = v && v.stage !== "plan" && v.stage !== "done";
+  useEffect(() => { if (early || rel.pending) follow(); },
+    [v && v.stage, v && (v.thread || []).length, v && v.details && v.details.current, v && v.details && v.details.ask && v.details.ask.key, rel.status.length, rel.slow, !!rel.busy]);
   const camp = (v && v.campaign) || rel.campaign;
   const name = camp ? camp.name.split(/\s+[-–]\s+/) : ["", ""];
   const kind = camp && /\bLE\b/.test(camp.name) ? "le" : "tl";
-  return html`<main class="page chat">
+  return html`<main class="page chat" data-busy=${rel.busy ? "1" : null}>
     <div class="phead"><span class="name">${name[0]}</span><span class="work">${(name[1] || "").replace(/\b(TL|LE)\b.*$/, "").trim()}</span>
       ${camp ? html`<span class=${"badge " + kind}>${kind.toUpperCase()}</span>` : null}<span class="sp"></span>${v ? html`<${Steps} stage=${v.stage} />` : null}</div>
     ${v && (v.stage === "plan" || v.stage === "done") && v.pieces && v.pieces.length ? html`<${Pinbar} rel=${rel} />` : null}
@@ -127,12 +139,13 @@ function Release({ cid }) {
       ${rel.error ? html`<p class="err">${rel.error}</p>` : null}
       ${rel.note ? html`<p class="small">${rel.note}</p>` : null}
       ${v === undefined && !rel.error ? html`<p class="small">Reading this release…</p>` : null}
-      ${v === null ? html`<${Agent}><p class="say">${camp ? `${camp.name}. Nothing has been written for it in V2 yet. Start from the details its campaign in Notion gives.` : ""}</p>
+      ${v === null ? html`<${Agent}><${Say} text=${camp ? `${camp.name}. Nothing has been written for it in V2 yet. Start from the details its campaign in Notion gives.` : ""} />
         <div><button class="act" onClick=${rel.open}>Start this release</button></div></${Agent}>` : null}
       ${v ? html`<${Stages} rel=${rel} setReplies=${setReplies} />` : null}
       ${v && (v.stage === "plan" || v.stage === "done") ? html`<${Review} rel=${rel} setReplies=${setReplies} setPieceId=${setPieceId} />` : null}
       ${v ? html`<${Exchanges} rel=${rel} stage=${v.stage} />` : null}
-      ${rel.busy ? html`<${Agent}><${Status} lines=${rel.status.length ? rel.status : ["Working…"]} /></${Agent}>` : null}
+      ${rel.pending && v && v.stage !== "details" ? html`<${Me} pending>${rel.pending}</${Me}>` : null}
+      ${rel.busy && (rel.status.length || rel.slow) ? html`<${Agent} busy><${Status} lines=${rel.status.length ? rel.status : ["Thinking…"]} /></${Agent}>` : null}
     </div>
     ${v ? html`<${Composer} rel=${rel} pieceId=${pieceId} replies=${replies} />` : null}
   </main>`;

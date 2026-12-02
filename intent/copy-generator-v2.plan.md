@@ -439,6 +439,11 @@ Assumed unless Tom says otherwise:
   name often carries for the title, is asked about like a blank, and the writer may leave it for now.
   A release of several works is asked for each title. An earlier section can be opened again until
   the last is confirmed.
+- Since 2 December, at Tom's word, the conversation moves as Claude's does: what the writer sends is
+  shown at once; a wait is a line that shimmers, and only once it is a wait; a line the agent hasn't
+  said before is written out a few words at a time; a value an answer filled in is lit for a moment in
+  its card; the page keeps to the newest turn until the writer scrolls up; and the composer stays at
+  the foot of the window and grows with what is typed. A section's choices sit under its question.
 - Since 1 December, at Tom's word, the writer is not asked for the release's link, who signs the
   early-access email, the early access code or the framing offer. The copy carries a stand-in for
   whoever builds or schedules the piece: tweets end with `[link]`, counted as the 23 characters a link

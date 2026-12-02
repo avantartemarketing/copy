@@ -1,7 +1,7 @@
 // The plan, reviewed one piece at a time in the order it goes out: the strip pinned above, receipts for
 // what is approved, the piece in front of you, the list of every piece, and Write.
 import { useEffect, useState } from "preact/hooks";
-import { html, Agent, Copy, Findings, day, time } from "./util.js";
+import { html, Agent, Say, Copy, Findings, day, time } from "./util.js";
 
 // where the review is: shared by the strip and the thread
 const nav = { cur: 0, index: false, back: null, write: false, subs: new Set() };
@@ -107,7 +107,7 @@ function Piece({ rel, p, i, total, prev }) {
 function Write({ rel }) {
   const w = rel.view.write || {}, done = rel.view.stage === "done";
   const [result, setResult] = useState(null);
-  return html`<${Agent}><p class="say">${done && rel.view.written_at ? `Written at ${time(rel.view.written_at)}.` : w.unapproved ? `${w.unapproved} rows are waiting for a piece to be approved; they won't be written until it is. You can write what's approved now, and the rest later.` : "Every piece is approved. Nothing goes into Notion until you press Write, and you can still go back to any piece first."}</p>
+  return html`<${Agent}><${Say} text=${done && rel.view.written_at ? `Written at ${time(rel.view.written_at)}.` : w.unapproved ? `${w.unapproved} rows are waiting for a piece to be approved; they won't be written until it is. You can write what's approved now, and the rest later.` : "Every piece is approved. Nothing goes into Notion until you press Write, and you can still go back to any piece first."} />
     <section class="wcard" aria-label="Write into Copy"><div class="wh">Write into Copy<span class="n">${w.write} rows</span></div>
       <div class="wb"><div class="kv"><span class="l">To write</span><span class="v">${w.write} rows, approved</span></div>
         <div class="kv"><span class="l">Already there</span><span class="v">${w.same} rows already hold their approved text</span></div>
@@ -128,8 +128,8 @@ export function Review({ rel, setReplies, setPieceId }) {
   if (!pieces.length) {
     if (!v.built_at) return null;
     const note = v.rows_note || {};
-    return html`<${Agent}><p class="say">${note.unticked ? `Nothing in this campaign's plan is ticked “Needs copy”, so there is nothing to place. Its ${note.rows} rows can all be shown instead.`
-      : "Nothing in this release's plan has a shape V2 can write."}</p>${note.unticked ? html`<div><button class="act" disabled=${!!rel.busy} onClick=${() => rel.act("plan.show_all", { on: true }).catch(() => {})}>Show every row</button></div>` : null}</${Agent}>`;
+    return html`<${Agent}><${Say} text=${note.unticked ? `Nothing in this campaign's plan is ticked “Needs copy”, so there is nothing to place. Its ${note.rows} rows can all be shown instead.`
+      : "Nothing in this release's plan has a shape V2 can write."} />${note.unticked ? html`<div><button class="act" disabled=${!!rel.busy} onClick=${() => rel.act("plan.show_all", { on: true }).catch(() => {})}>Show every row</button></div>` : null}</${Agent}>`;
   }
   const approved = pieces.filter(x => x.status === "approved");
   const questions = (v.yours || []).filter(r => r.status === "question");

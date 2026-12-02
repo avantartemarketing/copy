@@ -59,4 +59,7 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - V2 never asks the writer for the link, the advisor, the early access code or the framing offer
   (`details.HOUSE_KEYS`): the copy carries a stand-in (`[link]`, Sam, 000-000, `[framing code]`). Count a
   tweet with `rules.x_len`, which counts `[link]` as the 23 a link takes; `validate.x_len` counts it as 6.
+- V2's conversation moves: a turn the agent hasn't said before is written out a few words at a time
+  (`util.js` `Say`), and a press shows its words before the server answers. A browser test must wait for
+  `[data-busy]`, `[role=status]` and `[data-typing]` to go, as `tests/e2e/v2.cjs`'s `idle` does.
 - The canvas CSS puts an email zone's labels outside it absolutely, so `.zone .er .x` needs `grid-column: 2`.

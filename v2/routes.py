@@ -40,7 +40,8 @@ TOOL = pathlib.Path(__file__).resolve().parents[1] / "tool" / "v2"
 @bp.get("/learned")
 @bp.get("/rules")
 def page(cid="", slug=""):
-    """Every address is the same page (the addresses it had under /v2 are sent on from app.py); app.js reads the path and shows the right screen."""
+    """Every address is the same page; app.js reads the path and shows the right screen. The addresses
+    it had under /v2 are sent on from app.py."""
     return send_from_directory(TOOL, "index.html", max_age=0)
 
 
@@ -304,6 +305,19 @@ def apply(svc, state, action, args, who_, say=lambda s: None):
             RL.log(state, who_, "details confirmed", section=sec)
             if all(x["key"] in done for x in dv["sections"]):
                 state["stage"] = "descriptions"
+    elif action == "restart":
+        # The conversation from the top: the details as the campaign in Notion gives them now, and nothing
+        # of what was said, chosen, edited or approved. The plan in Notion is not touched, and V2 still
+        # knows which of its rows it wrote, so it doesn't take them for someone else's copy.
+        camp = svc.backend.campaign(cid)
+        if not camp:
+            raise ActError("There is no such campaign.", 404)
+        wrote = state.get("wrote") or {}
+        for k in [k for k in state if k not in ("rev", "v", "savedAt", "savedBy")]:
+            del state[k]
+        state.update(RL.new_state(camp))
+        state["wrote"] = wrote
+        RL.log(state, who_, "restarted")
     elif action == "details.keep":            # a stand-in the writer leaves for now: asked about, never a wall
         dv = details_view(state)
         ask, sec = dv["ask"], dv["current"]

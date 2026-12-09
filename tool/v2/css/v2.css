@@ -65,3 +65,12 @@ textarea.ed:focus, input.ed:focus { outline: none; box-shadow: 0 0 0 3px var(--i
   .thread > .me, .thread > .ag-turn, .choices, .kv .v.lit, .status .now, .ag-turn.busy .agmark svg, .say .caret { animation: none; }
   .status .now { color: var(--muted); background: none; }
 }
+
+/* restart, in the release's head */
+.restart { position: relative; display: inline-flex; margin-left: 6px; }
+.restart .pop { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; width: min(340px, 86vw); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.10); animation: rise .16s ease-out both; }
+.restart .pop b { color: var(--ink); font-weight: 500; }
+.restart .pop .row { display: flex; justify-content: flex-end; gap: 8px; }
+.sbtn.danger { background: #b3382c; border-color: #b3382c; color: #fff; }
+.sbtn.danger:hover { background: #9c2f25; color: #fff; }
+.cbox .cf { min-height: 28px; }

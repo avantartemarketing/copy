@@ -266,3 +266,31 @@ def test_a_tweak_may_not_make_a_piece_worse():
     after = "Released in support of the Foundling Museum. A stunning new print."
     found = tweak("repetition", before, after)
     assert "tweak-limits" in rules_of(found)
+
+
+def test_the_copy_toolkits_vocabulary_is_held_to_what_the_agent_writes():
+    def said(text, facts=None):
+        return [(f["rule"], f["severity"]) for f in R.toolkit(text, facts)]
+    for bad in ("a limited print edition by Perry", "this silkscreen print edition", "a new screenprint on paper", "each one hand-signed",
+                "available to purchase from Monday", "Buy now", "Sign up for updates", "a timed release", "releasing next week",
+                "a collaboration by Grayson Perry"):
+        assert said(bad) == [("toolkit", "block")], bad
+    for fine in ("a new limited edition silkscreen print by Grayson Perry", "signed by the artist and individually numbered",
+                 "launching on 30 April at 14:00 UK time", "a time-limited edition", "our latest collaboration with Perry",
+                 "printed on 410gsm Somerset paper", "an edition of 50", "Buy a print", "released in 1932", "Matt Black's studio"):
+        assert said(fine) == [], fine
+    for note in ("the release opens on Monday", "each edition is numbered", "one of 50 prints", "a set of 3 works", "finished in matt varnish"):
+        assert said(note) == [("toolkit-note", "warn")], note
+    # what the details themselves give is the writer's to keep
+    assert said("a new screenprint by Perry", {"edition_phrase": "a new screenprint"}) == []
+
+
+def test_a_version_or_a_rewrite_that_breaks_the_toolkit_is_stopped_and_a_whole_piece_is_not():
+    orig = item(PERRY_BRIEF, "twitter-set", "announce")
+    part = "The edition is a hand-signed screenprint, available to purchase for one week."
+    assert {"toolkit"} <= rules_of(R.check_email_part("making", part, PERRY["facts"], PERRY["blocks"], sources()))
+    tweet = ("Announcing ‘The Changeling’, a new limited edition silkscreen print by Grayson Perry in support of the Foundling Museum, "
+             "available to purchase for one week.\n\nLaunches 30 April at 14:00 UK time: https://avantarte.co/grayson-perry")
+    assert "toolkit" in rules_of(R.check_rewrite(tweet, PERRY["facts"], PERRY["blocks"], orig, sources()))
+    # the templates' own lines still say "Sign up for updates"; a piece as it goes out is not held to the toolkit
+    assert "toolkit" not in rules_of(R.check_piece(orig, "tweet", sources()))

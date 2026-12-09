@@ -441,6 +441,11 @@ Assumed unless Tom says otherwise:
   name often carries for the title, is asked about like a blank, and the writer may leave it for now.
   A release of several works is asked for each title. An earlier section can be opened again until
   the last is confirmed.
+- Since 9 December, at Tom's word: the team's copy toolkit (`docs/07-copy-toolkit.md`) is held to what
+  the agent writes, a version of the email and a rewritten tweet, by `rules.toolkit`; a phrase the
+  details themselves give is the writer's to keep. The templates' lines are not changed by it. A
+  release's conversation can be started again from its head (the plan in Notion is not touched, and
+  V2 still knows the rows it wrote). The line under the composer is gone.
 - Since 2 December, at Tom's word, the conversation moves as Claude's does: what the writer sends is
   shown at once; a wait is a line that shimmers, and only once it is a wait; a line the agent hasn't
   said before is written out a few words at a time; a value an answer filled in is lit for a moment in

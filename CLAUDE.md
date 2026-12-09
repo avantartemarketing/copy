@@ -11,7 +11,7 @@ puts it into the comms plan in Notion. V2 is the standard version: a conversatio
 - Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
   `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  253 passed in 24s
+  256 passed in 24s
   e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```
@@ -43,7 +43,9 @@ puts it into the comms plan in Notion. V2 is the standard version: a conversatio
   briefs in `briefs/` and fails on any change to V1's copy in `out/`.
 - Nothing in tests or local runs writes to the live Notion plan: use `V2_FAKES=1` or `V2_DRY_RUN=1`.
 - House style in all copy: British spelling, a spaced en dash, no exclamation marks
-  (`docs/02-voice-and-negatives.md`).
+  (`docs/02-voice-and-negatives.md`). The team's copy toolkit is `docs/07-copy-toolkit.md`: V2 holds what
+  the agent writes to its vocabulary (`rules.toolkit`), and the templates' own lines, which are V1's
+  copy, still differ from it in the ways that file lists.
 
 ## Things Claude gets wrong
 - `validate.check_email` checks tweets and captions only under their `[TWEET]` and `[CAPTION]`

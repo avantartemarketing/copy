@@ -40,6 +40,15 @@ async function main() {
     const right = async (name = "That's right") => { await p.locator('.choices').getByRole('button', { name }).click(); await idle(); };
     const current = async () => (await view()).details.current;
     if (await current() !== 'artist' || !/Instagram handle\?$/.test(await ask())) fail(`the details did not start by asking for the handle: ${await ask()}`);
+    if (await p.getByText('The agent works within the rules, whatever you ask').count()) fail('the line under the composer is still there');
+    // restart: a second press, and the conversation is back at the top with what was typed gone
+    await answer('@someone-else');
+    await p.getByRole('button', { name: 'Restart this release' }).click();
+    await p.getByRole('button', { name: 'Cancel' }).click();
+    if ((await view()).facts.handle !== 'someone-else') fail('Cancel restarted the release');
+    await p.getByRole('button', { name: 'Restart this release' }).click();
+    await p.getByRole('button', { name: 'Start again' }).click(); await idle();
+    { const v = await view(); if (v.facts.handle || v.thread.length || v.details.current !== 'artist') fail('restart did not start the release again'); }
     if (await p.locator('.choices .act').count()) fail('a section with something missing could be confirmed');
     await answer('@' + perry.facts.handle);
     if ((await view()).facts.handle !== perry.facts.handle || await ask() !== 'Is that right?') fail('the handle typed in the chat was not kept');

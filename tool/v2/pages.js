@@ -56,6 +56,7 @@ const TWEAKS = [["Voice", "voice", "The artist's own channels, when the details 
   ["Sense", "sense", "Where your paragraph lands without the line it leaned on", "A pointing word (“This”, “It”, “These”) swapped for what it points to", "Four words at most, all from the details or your email"]];
 const CHECKED = ["The banned list: 89 words and phrases.", "Eleven overused words, once each in an email.", "The house dash: a spaced en dash, one to a sentence.",
   "British spelling.", "No exclamation marks and no rhetorical questions.", "No sentence over 35 words.", "Times as 14:00 UK time, dates as 30 April.",
+  "The copy toolkit's vocabulary, in what the agent writes: limited edition print, silkscreen print, signed, matte, launching, time-limited edition, collaboration with, buy, order or collect.",
   "Every number and name is in the details, on a product page or in your email.", "No ten words in a row lifted from a product page.",
   "A tweet: 280 at most, with its link, its title and its date.", "An Instagram caption: “link in bio”, and no URL.", "“Limited edition”, never hyphenated."];
 const PERSON = [["Approve each piece of comms, one at a time.", "There is no way to approve several at once, and no piece goes into Notion until a person has approved it."],

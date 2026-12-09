@@ -105,7 +105,7 @@ function Composer({ rel, pieceId, replies }) {
     ${replies && replies.length ? html`<div class="replies">${replies.map(r => html`<button class=${"pillb" + (r.on ? " on" : "")} onClick=${r.do} disabled=${!!rel.busy}>${r.label}</button>`)}</div>` : null}
     <div class="cbox"><textarea ref=${box} rows="1" aria-label="Message the agent" placeholder=${rel.view.stage === "details" ? "Type your answer, or tell me what to change" : "Ask about this, or tell me what to change"} value=${text}
         onInput=${e => setText(e.target.value)} onKeyDown=${e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); send(); } }}></textarea>
-      <div class="cf"><a href="/v2/rules" onClick=${link("/v2/rules")}>The agent works within the rules, whatever you ask</a><span class="sp"></span>
+      <div class="cf"><span class="sp"></span>
         <button class=${"sendr" + (text.trim() && !rel.busy ? "" : " off")} aria-label="Send" onClick=${send}><svg class="ic" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 11.5v-9M3.5 6 7 2.5 10.5 6"></path></svg></button></div></div>
   </div>`;
 }
@@ -117,6 +117,20 @@ function Exchanges({ rel, stage }) {
     "email.done": "Finish the email", "debrief.done": "Go on to the plan" };
   return items.map((t, i) => t.who === "me" ? html`<${Me}>${t.text}</${Me}>` : html`<${Agent}><${Say} text=${t.text || "…"} />
     ${t.kind === "action" && label[t.action] && i === items.length - 1 ? html`<div><button class="sbtn" onClick=${() => rel.act(t.action, {}).catch(() => {})}>${label[t.action]}</button></div>` : null}</${Agent}>`);
+}
+
+// Start the release's conversation again. The second press says what goes and what stays.
+function Restart({ rel }) {
+  const [ask, setAsk] = useState(false);
+  useEffect(() => { if (!ask) return; const f = (e) => { if (e.key === "Escape") setAsk(false); }; window.addEventListener("keydown", f); return () => window.removeEventListener("keydown", f); }, [ask]);
+  const go = async () => { setAsk(false); try { await rel.act("restart", {}); window.scrollTo({ top: 0 }); } catch (_) {} };
+  return html`<span class="restart">
+    <button class="sbtn quiet" aria-label="Restart this release" title="Start this release again" disabled=${!!rel.busy} onClick=${() => setAsk(!ask)}>
+      <svg class="ic" width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7a4.5 4.5 0 1 0 1.4-3.3M2.3 2v2.2h2.2"></path></svg>Restart</button>
+    ${ask ? html`<div class="pop" role="dialog" aria-label="Restart this release">
+      <p class="small"><b>Start this release again?</b> The conversation goes back to the details, as the campaign in Notion gives them now. What was typed, chosen, edited and approved here is cleared. Rows already written to the plan in Notion stay as they are.</p>
+      <div class="row"><button class="sbtn" onClick=${() => setAsk(false)}>Cancel</button><button class="sbtn danger" onClick=${go}>Start again</button></div></div>` : null}
+  </span>`;
 }
 
 function Release({ cid }) {
@@ -133,7 +147,7 @@ function Release({ cid }) {
   const kind = camp && /\bLE\b/.test(camp.name) ? "le" : "tl";
   return html`<main class="page chat" data-busy=${rel.busy ? "1" : null}>
     <div class="phead"><span class="name">${name[0]}</span><span class="work">${(name[1] || "").replace(/\b(TL|LE)\b.*$/, "").trim()}</span>
-      ${camp ? html`<span class=${"badge " + kind}>${kind.toUpperCase()}</span>` : null}<span class="sp"></span>${v ? html`<${Steps} stage=${v.stage} />` : null}</div>
+      ${camp ? html`<span class=${"badge " + kind}>${kind.toUpperCase()}</span>` : null}<span class="sp"></span>${v ? html`<${Steps} stage=${v.stage} />` : null}${v ? html`<${Restart} rel=${rel} />` : null}</div>
     ${v && (v.stage === "plan" || v.stage === "done") && v.pieces && v.pieces.length ? html`<${Pinbar} rel=${rel} />` : null}
     <div class="thread">
       ${rel.error ? html`<p class="err">${rel.error}</p>` : null}

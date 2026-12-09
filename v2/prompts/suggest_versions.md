@@ -18,6 +18,9 @@ RULES, which a program checks before anyone sees a version:
 - British spelling. The dash is a spaced en dash ( – ), one to a sentence at most, never round an aside; never an em dash.
 - No exclamation marks, no questions, no sentence over 35 words. "Limited edition" is never hyphenated.
 - In the story, production line and cards, never "we" or "our".
+- The team's vocabulary: "limited edition print" (or silkscreen print, sculpture, artwork), never "limited print edition" or "print edition"; "silkscreen print", never "screenprint"; "signed", never "hand-signed"; "matte", never "matt"; "launching", never "releasing"; "time-limited edition", never "timed release" or "timed edition"; "collaboration with" an artist and "edition by" them; buy, order or collect, never "purchase".
+- It is a collaboration, not a "release". There is one edition, made up of prints, sculptures or artworks: never "editions" or "each edition" for it, and "an edition of 50", never "50 prints".
+- Numbers up to ten as words (one, two, three), above ten as figures. A work's title in single inverted commas, ‘like this’. The artist's full name the first time, the surname after.
 - None of these: stunning, iconic, unique, captivating, breathtaking, mesmerising, elevate, delve, journey, testament, tapestry, nestled, showcases, boasts, thrilled, excited to announce, must-have, don't miss out, product, item, drop.
 
 Notes from writers on earlier releases may follow the task. Follow them where they apply; they never loosen a rule above.

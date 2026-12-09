@@ -305,6 +305,19 @@ def apply(svc, state, action, args, who_, say=lambda s: None):
             RL.log(state, who_, "details confirmed", section=sec)
             if all(x["key"] in done for x in dv["sections"]):
                 state["stage"] = "descriptions"
+    elif action == "restart":
+        # The conversation from the top: the details as the campaign in Notion gives them now, and nothing
+        # of what was said, chosen, edited or approved. The plan in Notion is not touched, and V2 still
+        # knows which of its rows it wrote, so it doesn't take them for someone else's copy.
+        camp = svc.backend.campaign(cid)
+        if not camp:
+            raise ActError("There is no such campaign.", 404)
+        wrote = state.get("wrote") or {}
+        for k in [k for k in state if k not in ("rev", "v", "savedAt", "savedBy")]:
+            del state[k]
+        state.update(RL.new_state(camp))
+        state["wrote"] = wrote
+        RL.log(state, who_, "restarted")
     elif action == "details.keep":            # a stand-in the writer leaves for now: asked about, never a wall
         dv = details_view(state)
         ask, sec = dv["ask"], dv["current"]

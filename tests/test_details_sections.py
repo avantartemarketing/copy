@@ -134,3 +134,23 @@ def test_a_title_still_to_come_can_be_left_as_it_is():
     act(st, "details.set", fields={"edition_phrase": "a new limited edition print"})
     act(st, "details.confirm", section="work")
     assert routes.details_view(st)["current"] == "sale"
+
+
+def test_restart_starts_the_conversation_again_and_keeps_what_v2_wrote_to_the_plan():
+    class Backend:
+        def campaign(self, cid):
+            return {"id": "c", "name": "Alec Soth - Dog Days TL 2027", "dates": {"launch": "2027-03-01"}}
+
+    class WithBackend(Svc):
+        backend = Backend()
+
+    st = state()
+    act(st, "details.set", fields={"handle": "alecsoth", "edition_phrase": "a new limited edition print"})
+    act(st, "details.confirm", section="artist")
+    act(st, "details.read", reply="Dog Days, Bogotá")
+    st.update(rev=7, stage="plan", wrote={"row-1": "abc"}, versions=[{"id": "v1"}], chosen="v1")
+    routes.apply(WithBackend(), st, "restart", {}, "tom@example.com")
+    assert st["stage"] == "details" and st["rev"] == 7 and st["wrote"] == {"row-1": "abc"}
+    assert st["facts"]["title_1"] == "Dog Days" and st["facts"]["handle"] == "" and st["facts"]["launch_at"].startswith("2027-03-01")
+    assert st["thread"] == [] and st["versions"] == [] and st["chosen"] is None and not st.get("details_done")
+    assert st["log"][-1]["what"] == "restarted" and routes.details_view(st)["current"] == "artist"

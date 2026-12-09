@@ -112,6 +112,50 @@ def style(text):
     return _dedupe(out)
 
 
+# ------------------------------------------------------------------ the copy toolkit (docs/07-copy-toolkit.md)
+# The team's vocabulary and set phrases, held to what the agent writes: a version of the email, a
+# rewritten tweet, the story in the artist's voice. They are not run on a whole piece, because the
+# templates' own lines (V1's copy) still say some of what the toolkit rules out. (say this, not that, why)
+TOOLKIT = [
+    (r"limited print edition", "limited edition print"), (r"silkscreen print edition", "limited edition silkscreen print"),
+    (r"limited sculpture edition", "limited edition sculpture"), (r"limited artwork edition", "limited edition artwork"),
+    (r"edition of (?:prints|sculptures|artworks)", "edition"), (r"(?:print|sculpture|artwork) editions?", "edition, or print, sculpture, artwork"),
+    (r"collaboration by", "collaboration with"), (r"releasing", "launching"),
+    (r"timed release|timed edition|time-limited release", "time-limited edition"),
+    (r"screen[ -]?print(?:s|ed|ing)?", "silkscreen print"), (r"hand[ -]signed", "signed"),
+    (r"purchas(?:e|es|ed|ing)", "buy, order or collect"), (r"buy now", "“Buy a print”, or the action for this release"),
+    (r"sign up for updates", "“Get updates”"),
+]
+TOOLKIT_NOTES = [
+    (r"(?<![A-Z])\bmatt\b", "“matt”: the toolkit spells it “matte”."),
+    (r"\b(?:the|this|our|a|new|latest|upcoming|next) release\b", "“release”: the toolkit calls it a collaboration, or the edition."),
+    (r"\beach edition\b|\b(?:the|these|both|two|three) editions\b", "“editions”: there is one edition, made up of prints, sculptures or artworks."),
+    (r"\b\d{2,} (?:prints|sculptures|artworks|editions)\b", "A count of prints: the toolkit says “edition of 50”, not “50 prints”."),
+    (r"(?<![\d:.,/×x-])\b(?:[2-9]|10)\b(?![\d:.,/%-]| ?(?:x|×|cm|mm|gsm|January|February|March|April|May|June|July|August|September|October|November|December)\b)",
+     "A number up to ten written as a figure: the toolkit writes it as a word."),
+]
+
+
+def toolkit(text, facts=None):
+    """What the copy toolkit rules out in what the agent wrote: a word or set phrase it has a better one
+    for blocks, and what may be a matter of context (a “release”, “editions”, a small number in figures)
+    is noted. A phrase the details themselves give (a title, the edition phrase the writer typed) is
+    the writer's to keep, and is never held against the agent."""
+    t, out = text or "", []
+    given = " ".join(str(v) for v in D.tidy(facts).values() if isinstance(v, str)).lower() if facts else ""
+    spans = []                                    # "limited print edition" is one fault, not that and "print edition"
+    for pattern, say in TOOLKIT:
+        m = re.search(r"(?<![\w-])(?:" + pattern + r")(?![\w-])", t, re.I)
+        if m and m[0].lower() not in given and not any(a < m.end() and m.start() < b for a, b in spans):
+            spans.append(m.span())
+            out.append(finding("toolkit", f"“{m[0]}”: the copy toolkit says {say}."))
+    for pattern, note in TOOLKIT_NOTES:
+        m = re.search(pattern, t)
+        if m and m[0].lower() not in given:
+            out.append(finding("toolkit-note", note, "warn"))
+    return out
+
+
 def sourced(text, sources):
     """Every number and every capitalised name after a sentence's first word must be in the details,
     a product page or the writer's email (check_bounded, and the page's check against the page, 744)."""
@@ -202,7 +246,7 @@ def check_email_part(key, text, facts, blocks, sources, framed_opener=""):
         if key == "qualifier":
             return []
         return [finding("empty", "Nothing written yet.")]
-    out += style(t) + sourced(t, sources) + lift(t, sources)
+    out += style(t) + sourced(t, sources) + lift(t, sources) + toolkit(t, facts)
     if key != "opener" and re.search(r"\b(we|our|we're|we’re)\b", low):
         out.append(finding("we", "“we” or “our”: the lines around this already say who is speaking."))
     artist = f["artist"].strip()
@@ -379,7 +423,7 @@ def check_rewrite(text, facts, blocks, orig, sources, artist_tweet=False):
     measured and shown, not a rule)."""
     out = [finding("tweet-checklist", c["text"] if not c["text"][0].isdigit() else f"Over X's limit: {c['text']}.")
            for c in tweet_checklist(text, facts, blocks, orig, artist_tweet) if c["need"] and not c["ok"]]
-    out += check_piece(text, "tweet", sources)
+    out += check_piece(text, "tweet", sources) + toolkit(text, facts)
     floor = tweet_floor(facts, blocks, orig, artist_tweet)
     _, _, ceiling = tweet_target(floor)
     n = x_len(text or "")

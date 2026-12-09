@@ -10,10 +10,10 @@ import { html, Agent, Me, Say, Spark, Status, day, slug, settle, follow } from "
 
 const route = () => {
   const p = location.pathname.replace(/\/+$/, "");
-  const m = /^\/v2\/c\/([^/]+)/.exec(p);
+  const m = /^\/c\/([^/]+)/.exec(p);
   if (m) return { page: "release", cid: m[1] };
-  if (p === "/v2/learned") return { page: "learned" };
-  if (p === "/v2/rules") return { page: "rules" };
+  if (p === "/learned") return { page: "learned" };
+  if (p === "/rules") return { page: "rules" };
   return { page: "home" };
 };
 export const go = (path) => { history.pushState(null, "", path); window.dispatchEvent(new Event("popstate")); };
@@ -26,16 +26,17 @@ function Sidenav({ r, camps }) {
   const groups = [["writing", "Writing now"], ["next", "Up next"], ["written", "Written"]];
   const tag = (name) => /\bLE\b/.test(name) ? "le" : "tl";
   return html`<nav class="sidenav" aria-label="Copy Generator">
-    <div style="display:flex;align-items:center;gap:2px;margin-bottom:12px"><a class="nv-row" href="/v2" onClick=${link("/v2")} style="flex:1;font-weight:500"><span class="ws-mark">A</span>Copy Generator</a></div>
-    <a class=${"nv-row" + (r.page === "home" ? " on" : "")} href="/v2" onClick=${link("/v2")}><${Spark} size=${16} />Agent</a>
-    <a class=${"nv-row" + (r.page === "learned" ? " on" : "")} href="/v2/learned" onClick=${link("/v2/learned")}>${Icon.learned}What it has learned</a>
-    <a class=${"nv-row" + (r.page === "rules" ? " on" : "")} href="/v2/rules" onClick=${link("/v2/rules")}>${Icon.rules}Rules</a>
+    <div style="display:flex;align-items:center;gap:2px;margin-bottom:12px"><a class="nv-row" href="/" onClick=${link("/")} style="flex:1;font-weight:500"><span class="ws-mark">A</span>Copy Generator</a></div>
+    <a class=${"nv-row" + (r.page === "home" ? " on" : "")} href="/" onClick=${link("/")}><${Spark} size=${16} />Agent</a>
+    <a class=${"nv-row" + (r.page === "learned" ? " on" : "")} href="/learned" onClick=${link("/learned")}>${Icon.learned}What it has learned</a>
+    <a class=${"nv-row" + (r.page === "rules" ? " on" : "")} href="/rules" onClick=${link("/rules")}>${Icon.rules}Rules</a>
     ${groups.map(([g, label]) => {
       const list = (camps || []).filter(c => c.group === g).slice(0, g === "written" ? 6 : 12);
       return list.length ? html`<div class="nv-gap"></div><div class="nv-head"><span class="nv-lbl">${label}</span></div>
-        ${list.map(c => { const path = `/v2/c/${c.id}/${slug(c.name)}`; return html`<a class=${"nv-row" + (r.cid === c.id ? " on" : "")} href=${path} onClick=${link(path)}>
+        ${list.map(c => { const path = `/c/${c.id}/${slug(c.name)}`; return html`<a class=${"nv-row" + (r.cid === c.id ? " on" : "")} href=${path} onClick=${link(path)}>
           <span class=${"nv-tag " + tag(c.name)}>${tag(c.name).toUpperCase()}</span><span class="nm">${c.name.split(/\s+[-–]\s+/)[0]}</span><span class="nv-when">${day(c.launch)}</span></a>`; })}` : null;
     })}
+    <div class="nv-gap"></div><a class="nv-row" href=${r.cid ? `/v1/c/${r.cid}` : "/v1"} style="color:var(--muted)">Previous version</a>
   </nav>`;
 }
 
@@ -44,7 +45,7 @@ function Home({ camps, error }) {
     <div class="thread"><${Agent}><${Say} text="Which release are you writing? Pick it from the campaigns in Notion, and we'll start from its details." />
       ${error ? html`<p class="err">${error}</p>` : !camps ? html`<p class="small">Reading the campaigns…</p>` : html`<div class="home-list">
         ${camps.filter(c => c.group !== "written").concat(camps.filter(c => c.group === "written").slice(0, 8)).map(c => {
-          const path = `/v2/c/${c.id}/${slug(c.name)}`;
+          const path = `/c/${c.id}/${slug(c.name)}`;
           return html`<a href=${path} onClick=${link(path)}><b style="font-weight:500">${c.name}</b><span class="when">${c.launch ? "launches " + day(c.launch) : ""}</span></a>`; })}
       </div>`}</${Agent}></div></main>`;
 }
@@ -105,7 +106,7 @@ function Composer({ rel, pieceId, replies }) {
     ${replies && replies.length ? html`<div class="replies">${replies.map(r => html`<button class=${"pillb" + (r.on ? " on" : "")} onClick=${r.do} disabled=${!!rel.busy}>${r.label}</button>`)}</div>` : null}
     <div class="cbox"><textarea ref=${box} rows="1" aria-label="Message the agent" placeholder=${rel.view.stage === "details" ? "Type your answer, or tell me what to change" : "Ask about this, or tell me what to change"} value=${text}
         onInput=${e => setText(e.target.value)} onKeyDown=${e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); send(); } }}></textarea>
-      <div class="cf"><a href="/v2/rules" onClick=${link("/v2/rules")}>The agent works within the rules, whatever you ask</a><span class="sp"></span>
+      <div class="cf"><a href="/rules" onClick=${link("/rules")}>The agent works within the rules, whatever you ask</a><span class="sp"></span>
         <button class=${"sendr" + (text.trim() && !rel.busy ? "" : " off")} aria-label="Send" onClick=${send}><svg class="ic" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 11.5v-9M3.5 6 7 2.5 10.5 6"></path></svg></button></div></div>
   </div>`;
 }
@@ -139,7 +140,7 @@ function Release({ cid }) {
       ${rel.error ? html`<p class="err">${rel.error}</p>` : null}
       ${rel.note ? html`<p class="small">${rel.note}</p>` : null}
       ${v === undefined && !rel.error ? html`<p class="small">Reading this release…</p>` : null}
-      ${v === null ? html`<${Agent}><${Say} text=${camp ? `${camp.name}. Nothing has been written for it in V2 yet. Start from the details its campaign in Notion gives.` : ""} />
+      ${v === null ? html`<${Agent}><${Say} text=${camp ? `${camp.name}. Nothing has been written for it here yet. Start from the details its campaign in Notion gives.` : ""} />
         <div><button class="act" onClick=${rel.open}>Start this release</button></div></${Agent}>` : null}
       ${v ? html`<${Stages} rel=${rel} setReplies=${setReplies} />` : null}
       ${v && (v.stage === "plan" || v.stage === "done") ? html`<${Review} rel=${rel} setReplies=${setReplies} setPieceId=${setPieceId} />` : null}

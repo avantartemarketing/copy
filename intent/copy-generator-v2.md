@@ -1,6 +1,8 @@
 # Intent: Copy Generator V2
 Author: Tom Lloyd. Status: design approved, Version B; build plan approved and V2 built, merged to main on 30 November 2026 at his word (copy-generator-v2.plan.md). Date: 2026-11-27, updated 2026-11-30.
 
+From 9 December 2026 V2 is the standard version: it opens at `/`, V1 is kept at `/v1`, and the `/v2/...` addresses redirect to the same place without the `/v2`.
+
 ## Problem
 In V1 the writer writes the announcement email "in three isolated blocks" rather than as an
 email. Copy reaches the comms plan through fixed shapes guessed from each row's name, and

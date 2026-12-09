@@ -216,12 +216,23 @@ def logout():
     return redirect("/login" if GOOGLE_ID else "/")
 
 
-@app.get("/")
-@app.get("/c/<cid>")
-@app.get("/c/<cid>/<slug>")
+@app.get("/v1")
+@app.get("/v1/")
+@app.get("/v1/c/<cid>")
+@app.get("/v1/c/<cid>/<slug>")
 def page(cid="", slug=""):
-    """The one page; a campaign's address (/c/<id>/<name>) serves it too, and the page opens that campaign."""
+    """V1, the previous version, kept at /v1: one page; a campaign's address (/v1/c/<id>/<name>) serves it
+    too, and the page opens that campaign. The addresses it had (/ and /c/...) are now V2's."""
     return send_from_directory(ROOT / "tool", "copy-generator.html")
+
+
+@app.get("/v2")
+@app.get("/v2/")
+@app.get("/v2/<path:rest>")
+def v2_old_address(rest=""):
+    """V2 lived under /v2 while it was being built: a link from then goes to the same place now."""
+    query = request.query_string.decode()
+    return redirect("/" + rest.strip("/") + ("?" + query if query else ""))
 
 
 @app.get("/favicon.ico")
@@ -404,7 +415,7 @@ def api_notion_push():
     return jsonify(result)
 
 
-# ------------------------------------------------------------------ V2, beside V1 at /v2
+# ------------------------------------------------------------------ V2, the standard version, at /
 app.register_blueprint(v2.bp)
 
 

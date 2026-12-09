@@ -1,5 +1,6 @@
-"""V2 is mounted beside V1: its page and assets are served at /v2, behind V1's gate, and the health
-check says what V2 runs on without giving any secret away."""
+"""V2 is the standard version: its page is served at / and its assets at /v2/assets, behind the gate in
+app.py; the addresses it had under /v2 are sent on; V1 is kept at /v1; and the health check says what
+V2 runs on without giving any secret away."""
 import os
 
 import pytest
@@ -13,16 +14,35 @@ def client(monkeypatch):
 
 
 def test_v2_page_is_served_at_every_address(client):
-    for path in ("/v2", "/v2/", "/v2/c/abc", "/v2/c/abc/grayson-perry", "/v2/learned", "/v2/rules"):
+    for path in ("/", "/c/abc", "/c/abc/grayson-perry", "/learned", "/rules"):
         r = client.get(path)
         assert r.status_code == 200, path
-        assert b"Copy Generator V2" in r.data
+        assert b"/v2/assets/app.js" in r.data, path
+        assert b"<title>Copy Generator</title>" in r.data, path
 
 
-def test_v1_is_still_at_the_root(client):
-    r = client.get("/")
-    assert r.status_code == 200
-    assert b"Copy Generator" in r.data
+def test_an_address_from_when_v2_was_at_v2_is_sent_on(client):
+    for old, new in (("/v2", "/"), ("/v2/", "/"), ("/v2/c/abc", "/c/abc"), ("/v2/c/abc/grayson-perry", "/c/abc/grayson-perry"),
+                     ("/v2/learned", "/learned"), ("/v2/rules", "/rules"), ("/v2/c/abc?x=1", "/c/abc?x=1")):
+        r = client.get(old)
+        assert r.status_code == 302, old
+        assert r.headers["Location"] == new, old
+    assert client.get("/v2//evil.example").headers["Location"] == "http://localhost/v2/evil.example"   # never another host
+
+
+def test_v1_is_kept_at_v1(client):
+    for path in ("/v1", "/v1/", "/v1/c/abc", "/v1/c/abc/grayson-perry"):
+        r = client.get(path)
+        assert r.status_code == 200, path
+        assert b"/api/notion/campaigns" in r.data and b"/v2/assets" not in r.data, path
+
+
+def test_signed_out_a_page_goes_to_sign_in_and_comes_back(client, monkeypatch):
+    import app as app_module
+    monkeypatch.setattr(app_module, "GOOGLE_ID", "an-id")
+    assert client.get("/c/abc").headers["Location"] == "/login?next=%2Fc%2Fabc"
+    assert client.get("/v1/c/abc").headers["Location"] == "/login?next=%2Fv1%2Fc%2Fabc"
+    assert client.get("/api/v2/campaigns").status_code == 401
 
 
 def test_assets_stay_inside_tool_v2(client):

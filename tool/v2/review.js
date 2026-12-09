@@ -129,7 +129,7 @@ export function Review({ rel, setReplies, setPieceId }) {
     if (!v.built_at) return null;
     const note = v.rows_note || {};
     return html`<${Agent}><${Say} text=${note.unticked ? `Nothing in this campaign's plan is ticked “Needs copy”, so there is nothing to place. Its ${note.rows} rows can all be shown instead.`
-      : "Nothing in this release's plan has a shape V2 can write."} />${note.unticked ? html`<div><button class="act" disabled=${!!rel.busy} onClick=${() => rel.act("plan.show_all", { on: true }).catch(() => {})}>Show every row</button></div>` : null}</${Agent}>`;
+      : "Nothing in this release's plan has a shape the agent can write."} />${note.unticked ? html`<div><button class="act" disabled=${!!rel.busy} onClick=${() => rel.act("plan.show_all", { on: true }).catch(() => {})}>Show every row</button></div>` : null}</${Agent}>`;
   }
   const approved = pieces.filter(x => x.status === "approved");
   const questions = (v.yours || []).filter(r => r.status === "question");

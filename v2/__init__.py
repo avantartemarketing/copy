@@ -1,4 +1,4 @@
-"""Copy Generator V2: one conversation with an agent, mounted beside V1 at /v2.
+"""Copy Generator V2: one conversation with an agent, the standard version, at / (V1 is kept at /v1).
 
 The agent proposes and the code decides. `rules.py`, `plan.py`, `details.py` and `provenance.py` are
 plain code; `agent.py` and `claude.py` are the only places Claude is called; `store.py` is the only

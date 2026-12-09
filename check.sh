@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The one check, run before anything is pushed: every Python test (V1's golden copy among them) and,
-# once V2 has a front end, the end-to-end run through a release. Exits non-zero on any failure.
+# The one check, run before anything is pushed: every Python test (V1's golden copy among them) and
+# V2's end-to-end run through a release, in a real browser. Exits non-zero on any failure.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PYTHON:-}"

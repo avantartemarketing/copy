@@ -1,20 +1,21 @@
 # Copy Generator
 
 Writes a release's comms copy from its details, its product pages and the writer's own words, and
-puts it into the comms plan in Notion. V1 is the page at `/` (one file, `tool/copy-generator.html`).
-V2, being built, is a conversation with an agent at `/v2` (`v2/`, `tool/v2/`); what was asked for is
-in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v2.plan.md`.
+puts it into the comms plan in Notion. V2 is the standard version: a conversation with an agent at `/`
+(`v2/`, `tool/v2/`); what was asked for is in `intent/copy-generator-v2.md` and how it is built in
+`intent/copy-generator-v2.plan.md`. V1, the previous version, is kept at `/v1` (one file,
+`tool/copy-generator.html`). The code still calls them V1 and V2; the tool itself is just Copy Generator.
 
 ## Commands
 - Set up: `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`
 - Check everything: `./check.sh` (exits non-zero on any failure): pytest, then the browser test in
   `tests/e2e/v2.cjs`, which starts its own server in fake mode. Healthy output ends:
   ```
-  251 passed in 24s
+  253 passed in 24s
   e2e: ok (33 rows written, 46 left to the writer, 28 pieces approved)
   check: ok
   ```
-- Run locally: `.venv/bin/python app.py`, then http://127.0.0.1:8000 for V1 and `/v2` for V2.
+- Run locally: `.venv/bin/python app.py`, then http://127.0.0.1:8000 for V2 and `/v1` for V1.
   `V2_FAKES=1` runs V2 on the releases in `tests/fixtures/` with no keys; `V2_DRY_RUN=1` reads the
   real Notion and keeps every write in memory.
 - Render a sample brief: `.venv/bin/python render.py briefs/<slug>.yaml all`
@@ -29,7 +30,9 @@ in `intent/copy-generator-v2.md` and how it is built in `intent/copy-generator-v
 - `render.py` turns a brief into copy with the templates in `templates/`; `validate.py` checks it;
   `bridge.py` turns the page's state into a brief and splits rendered sets into items; `notion.py`
   reads and writes Notion.
-- `app.py` serves V1 and its API under `/api/`, and mounts V2's blueprint (`v2/`, API under `/api/v2/`).
+- `app.py` serves V1 at `/v1` and its API under `/api/`, and mounts V2's blueprint (`v2/`: pages at `/`,
+  `/c/<id>/<name>`, `/learned` and `/rules`, assets under `/v2/assets/`, API under `/api/v2/`). An address
+  from when V2 lived under `/v2` is redirected to the same place without the `/v2`.
 - V2: the agent proposes, the code decides. Claude is called only from `v2/claude.py`; the rules,
   the placing of rows and the provenance of every word are plain code.
 - Deployed on Render from `main` (`render.yaml`; `gunicorn.conf.py` runs one process of sixteen

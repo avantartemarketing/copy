@@ -293,6 +293,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   <span class="saved" id="who" hidden></span>
   <a class="ghost" id="signout" href="/logout" hidden>Sign out</a>
   <button class="ghost" id="new" title="Start a release outside any campaign">New release</button>
+  <a class="ghost" href="/" title="The Copy Generator as it is now: a conversation with an agent">New version</a>
   <button class="ghost" id="theme" title="Switch theme">Theme</button>
 </header>
 
@@ -2208,13 +2209,13 @@ async function openCampaignNow(c, nav){
 }
 // ---------- addresses: each campaign has its own, with the screen after the #, so a refresh or a shared link lands there ----------
 const VIEWS = ["facts", "write", "page", "out"];
-function pathCampaignId(){ const m = location.pathname.match(/^\/c\/([^/]+)/); try { return m ? decodeURIComponent(m[1]) : ""; } catch (_) { return ""; } }
+function pathCampaignId(){ const m = location.pathname.match(/^\/v1\/c\/([^/]+)/); try { return m ? decodeURIComponent(m[1]) : ""; } catch (_) { return ""; } }
 const slugOf = s => (s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
-const campaignPath = c => c ? `/c/${encodeURIComponent(c.id)}${slugOf(c.name) ? "/" + slugOf(c.name) : ""}` : "/";
+const campaignPath = c => c ? `/v1/c/${encodeURIComponent(c.id)}${slugOf(c.name) ? "/" + slugOf(c.name) : ""}` : "/v1";
 let PUSH = false;                                        // the next change of address is a step in the history: a campaign opened or left
 function syncURL(){
   if (!SERVED) return;
-  const want = S.view === "campaigns" ? "/" : campaignPath(S.campaign) + "#" + S.view, have = location.pathname + location.hash;
+  const want = S.view === "campaigns" ? "/v1" : campaignPath(S.campaign) + "#" + S.view, have = location.pathname + location.hash;
   document.title = S.campaign && S.view !== "campaigns" ? `${S.campaign.name} · Copy Generator` : "Copy Generator";
   if (want !== have) { try { history[PUSH && want.split("#")[0] !== location.pathname ? "pushState" : "replaceState"](null, "", want); } catch (_) {} }
   PUSH = false;

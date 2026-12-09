@@ -34,14 +34,13 @@ TOOL = pathlib.Path(__file__).resolve().parents[1] / "tool" / "v2"
 
 
 # ------------------------------------------------------------------ pages
-@bp.get("/v2")
-@bp.get("/v2/")
-@bp.get("/v2/c/<cid>")
-@bp.get("/v2/c/<cid>/<slug>")
-@bp.get("/v2/learned")
-@bp.get("/v2/rules")
+@bp.get("/")
+@bp.get("/c/<cid>")
+@bp.get("/c/<cid>/<slug>")
+@bp.get("/learned")
+@bp.get("/rules")
 def page(cid="", slug=""):
-    """Every V2 address is the same page; app.js reads the path and shows the right screen."""
+    """Every address is the same page (the addresses it had under /v2 are sent on from app.py); app.js reads the path and shows the right screen."""
     return send_from_directory(TOOL, "index.html", max_age=0)
 
 

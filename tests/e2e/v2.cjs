@@ -32,7 +32,7 @@ async function main() {
     const view = async () => (await (await fetch(`${BASE}/api/v2/c/${CID}`)).json()).view;
     const pinned = async () => (await p.locator('.pinbar > span').nth(1).innerText());
 
-    await p.goto(`${BASE}/v2/c/${CID}/grayson-perry`, { waitUntil: 'networkidle' });
+    await p.goto(`${BASE}/c/${CID}/grayson-perry`, { waitUntil: 'networkidle' });
     await p.getByRole('button', { name: 'Start this release' }).click(); await idle();
     // the details, a section at a time: what is missing is asked for one thing at a time and answered in the chat
     const ask = async () => (await p.locator('.say.ask').last().innerText());

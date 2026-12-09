@@ -72,7 +72,7 @@ export function Rules() {
       <section class="card"><div class="ch">What it may never do<span class="n">${NEVER.length} things</span></div>${NEVER.map(x => Rl(x, "never"))}</section>
       <section class="card"><div class="ch">What it may change, and the limit on each</div><table class="tbl"><thead><tr><th>Tweak</th><th>Only where</th><th>What may change</th><th>The limit</th></tr></thead>
         <tbody>${TWEAKS.map(([n, k, w, c, l]) => html`<tr><td><span class=${"kind " + k}>${n}</span></td><td>${w}</td><td>${c}</td><td>${l}</td></tr>`)}</tbody></table></section>
-      <section class="card"><div class="ch">Checked by the system, whatever the agent says<span class="n">V1's checks, unchanged</span></div>${CHECKED.map(t => html`<div class="rl sys"><span class="i"></span><span>${t}</span></div>`)}
+      <section class="card"><div class="ch">Checked by the system, whatever the agent says<span class="n">the previous version's checks, unchanged</span></div>${CHECKED.map(t => html`<div class="rl sys"><span class="i"></span><span>${t}</span></div>`)}
         <p class="small">A draft or a tweak that fails a check does not reach you. The agent is told which check and tries once more. If that fails too, the row stays as the templates wrote it, and says so; a tweet that the templates make too long for X waits for you.</p></section>
       <section class="card"><div class="ch">What only a person may do</div>${PERSON.map(x => Rl(x, "sys"))}</section>
     </div></main>`;

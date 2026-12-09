@@ -1,5 +1,7 @@
 # Plan: Copy Generator V2 (from intent/copy-generator-v2.md, 30 November 2026)
 
+From 9 December 2026 V2 is the standard version: it opens at `/`, V1 is kept at `/v1`, and the `/v2/...` addresses below redirect to the same place without the `/v2`.
+
 ## Context
 V1 has the writer fill three isolated blocks, places copy into the comms plan by shapes guessed from
 row names, and learns nothing between releases. V2 was designed on the canvas "Copy Generator V2:

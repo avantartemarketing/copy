@@ -67,7 +67,7 @@ class Store:
         except json.JSONDecodeError:
             raise StoreError("This release's saved state is not readable, so nothing will be saved over it.")
         if not isinstance(state, dict) or "rev" not in state:
-            raise StoreError("This release's saved state is not one V2 wrote, so nothing will be saved over it.")
+            raise StoreError("This release's saved state is not one this version wrote, so nothing will be saved over it.")
         return state
 
     def get(self, campaign_id, fresh=False):
